@@ -1,11 +1,11 @@
 {
   "version": 1,
   "baseline": "2026-10-24",
-  "checked": "2026-11-27T08:41:09Z",
+  "checked": "2026-11-28T14:04:18Z",
   "status": {
     "state": "ok"
   },
-  "noteCount": 89,
+  "noteCount": 90,
   "schedule": "Claude checks your RedNote likes and collections every day at 09:39 (Berlin time), through its browser on your computer.",
   "scan": "most recent 790 likes and all 170 collected notes on 24 October 2026; showcases, news and general lists are left out",
   "items": [
@@ -2904,6 +2904,26 @@
           "title": "Pake 可以把任何网站很快变成一个好用应用",
           "author": "Tw93",
           "date": "2026-11-20"
+        }
+      ]
+    },
+    {
+      "id": "idearing",
+      "name": "闪念贝壳 ideaRing",
+      "kind": "hardware",
+      "summary": "AI ring for whisper typing, quick voice notes, meeting summaries and agent tasks.",
+      "link": "https://apps.apple.com/cn/app/%E9%97%AA%E5%BF%B5%E8%B4%9D%E5%A3%B3-ai-%E8%AF%AD%E9%9F%B3%E7%AC%94%E8%AE%B0-%E6%97%A5%E8%AE%B0-%E4%BC%9A%E8%AE%AE/id6476344403",
+      "install": "Pre-sale ring; pairs with the 闪念贝壳 app (iOS App Store)",
+      "note": "Link is the maker's companion app; no official ring product page confirmed.",
+      "confidence": "medium",
+      "found": "2026-11-28",
+      "img": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fapps.apple.com%2Fcn%2Fapp%2F%25E9%2597%25AA%25E5%25BF%25B5%25E8%25B4%259D%25E5%25A3%25B3-ai-%25E8%25AF%25AD%25E9%259F%25B3%25E7%25AC%2594%25E8%25AE%25B0-%25E6%2597%25A5%25E8%25AE%25B0-%25E4%25BC%259A%25E8%25AE%25AE%2Fid6476344403?w=960&h=540",
+      "sources": [
+        {
+          "id": "6b06855a000000002b03079f",
+          "title": "我们做了一枚帮你干活的AI戒指",
+          "author": "闪念贝壳 - AI 思维伙伴",
+          "date": "2026-11-25"
         }
       ]
     }
