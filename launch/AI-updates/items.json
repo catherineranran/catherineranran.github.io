@@ -1,11 +1,11 @@
 {
   "version": 1,
   "baseline": "2026-10-24",
-  "checked": "2026-11-29T13:00:00Z",
+  "checked": "2026-11-30T08:41:46Z",
   "status": {
     "state": "ok"
   },
-  "noteCount": 90,
+  "noteCount": 91,
   "schedule": "Claude checks your RedNote likes and collections every day at 09:39 (Berlin time), through its browser on your computer.",
   "scan": "most recent 790 likes and all 170 collected notes on 24 October 2026; showcases, news and general lists are left out",
   "items": [
@@ -2924,6 +2924,27 @@
           "title": "我们做了一枚帮你干活的AI戒指",
           "author": "闪念贝壳 - AI 思维伙伴",
           "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "freefall",
+      "name": "Freefall",
+      "kind": "open-source",
+      "summary": "Free Apple Vision Pro skydiving game built with Claude; full source on GitHub.",
+      "link": "https://github.com/alanfeiyuchang/freefall",
+      "site": "https://apps.apple.com/app/id6834571083",
+      "install": "Search Freefall on the Vision Pro App Store, or build: `xcodegen generate && open Freefall.xcodeproj`",
+      "note": "Building needs Xcode 27, the visionOS 27 SDK and XcodeGen.",
+      "confidence": "high",
+      "found": "2026-11-30",
+      "img": "/launch/AI-updates/img/freefall.webp",
+      "sources": [
+        {
+          "id": "6b0c50150000000018027200",
+          "title": "AI开发的跳伞游戏，失重感强到脚软，有人敢玩",
+          "author": "则卷小云｜AI 游戏挖掘",
+          "date": "2026-11-30"
         }
       ]
     }
