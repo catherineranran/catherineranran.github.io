@@ -1,14 +1,55 @@
 {
   "version": 1,
   "baseline": "2026-10-24",
-  "checked": "2026-12-01T08:41:43Z",
+  "checked": "2026-12-02T09:41:36Z",
   "status": {
     "state": "ok"
   },
-  "noteCount": 91,
+  "noteCount": 92,
   "schedule": "Claude checks your RedNote likes and collections every day at 09:39 (Berlin time), through its browser on your computer.",
   "scan": "most recent 790 likes and all 170 collected notes on 24 October 2026; showcases, news and general lists are left out",
   "items": [
+    {
+      "id": "kronos",
+      "name": "Kronos",
+      "kind": "open-source",
+      "summary": "Foundation model for financial candlestick data: forecasts prices and volatility, supports fine-tuning.",
+      "link": "https://github.com/shiyu-coder/Kronos",
+      "install": "`git clone https://github.com/shiyu-coder/Kronos` then `pip install -r requirements.txt`",
+      "note": "Research model, not investment advice.",
+      "confidence": "high",
+      "found": "2026-12-02",
+      "img": "/launch/AI-updates/img/kronos.webp",
+      "sources": [
+        {
+          "id": "6af421390000000025009965",
+          "title": "这周 GitHub 上涨星最猛的金融 + AI 仓库，",
+          "author": "kelin的周末",
+          "date": "2026-11-11"
+        }
+      ]
+    },
+    {
+      "id": "day-trader-skill",
+      "name": "Day Trader skill",
+      "kind": "skill",
+      "summary": "11 Claude skills for day trading: scanning, news, entries, exits, risk, backtest replays.",
+      "link": "https://github.com/Jakeschincariol/day-trader-skill",
+      "install": "In Claude Code: `/plugin marketplace add Jakeschincariol/day-trader-skill` then `/plugin install day-trader-skill@day-trader-skill`",
+      "note": "Paper trading by default; not investment advice. Optional broker skill uses an Alpaca key.",
+      "confidence": "high",
+      "found": "2026-12-02",
+      "img": "https://opengraph.githubassets.com/1/Jakeschincariol/day-trader-skill",
+      "sources": [
+        {
+          "id": "6af421390000000025009965",
+          "title": "这周 GitHub 上涨星最猛的金融 + AI 仓库，",
+          "author": "kelin的周末",
+          "date": "2026-11-11"
+        }
+      ],
+      "review": "Collection of 11 skills: ask Claude to package the ones you want"
+    },
     {
       "id": "answer-me-with-html",
       "name": "answer-me-with-html",
@@ -832,6 +873,12 @@
           "title": "AI圈股神能覆盖任何市场",
           "author": "深度学习的Alpha狗",
           "date": "2026-10-07"
+        },
+        {
+          "id": "6af421390000000025009965",
+          "title": "这周 GitHub 上涨星最猛的金融 + AI 仓库，",
+          "author": "kelin的周末",
+          "date": "2026-11-11"
         }
       ],
       "img": "/launch/AI-updates/img/tradingagents.webp"
