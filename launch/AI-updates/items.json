@@ -1,14 +1,36 @@
 {
   "version": 1,
   "baseline": "2026-10-24",
-  "checked": "2026-12-02T09:41:36Z",
+  "checked": "2026-12-03T08:42:39Z",
   "status": {
     "state": "ok"
   },
-  "noteCount": 92,
+  "noteCount": 94,
   "schedule": "Claude checks your RedNote likes and collections every day at 09:39 (Berlin time), through its browser on your computer.",
   "scan": "most recent 790 likes and all 170 collected notes on 24 October 2026; showcases, news and general lists are left out",
   "items": [
+    {
+      "id": "apple-design-skill",
+      "name": "Apple Design Skill",
+      "kind": "skill",
+      "summary": "Agent skill that reviews and improves UI against Apple's 123-page Human Interface Guidelines.",
+      "link": "https://github.com/dickwu/apple-design-skill",
+      "install": "`npx skills add dickwu/apple-design-skill` (works for Claude Code, Codex, Cursor); or open the plugin file Claude sent",
+      "note": "Post says 4K+ stars; one commenter finds the results still plain.",
+      "confidence": "high",
+      "found": "2026-12-03",
+      "img": "https://opengraph.githubassets.com/1/dickwu/apple-design-skill",
+      "sources": [
+        {
+          "id": "6b10200b0000000022032130",
+          "title": "苹果123页UI设计规范被做成AI Skill！",
+          "author": "GeekTech",
+          "date": "2026-12-02"
+        }
+      ],
+      "review": "Reviewed 2026-12-03: no red flags found",
+      "plugin": "2026-12-03"
+    },
     {
       "id": "kronos",
       "name": "Kronos",
@@ -649,6 +671,12 @@
           "title": "GitHub本周暴涨的10个AI项目，建议收藏",
           "author": "AI时倾",
           "date": "2026-10-04"
+        },
+        {
+          "id": "6b08259e000000002b03550b",
+          "title": "配音界的天花板，支持646种国家语言",
+          "author": "硬核网站",
+          "date": "2026-11-26"
         }
       ],
       "img": "/launch/AI-updates/img/voicestudio.webp"
