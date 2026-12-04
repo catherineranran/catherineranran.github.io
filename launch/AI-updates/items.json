@@ -1,14 +1,36 @@
 {
   "version": 1,
   "baseline": "2026-10-24",
-  "checked": "2026-12-03T08:42:39Z",
+  "checked": "2026-12-04T09:51:04Z",
   "status": {
     "state": "ok"
   },
-  "noteCount": 94,
+  "noteCount": 95,
   "schedule": "Claude checks your RedNote likes and collections every day at 09:39 (Berlin time), through its browser on your computer.",
   "scan": "most recent 790 likes and all 170 collected notes on 24 October 2026; showcases, news and general lists are left out",
   "items": [
+    {
+      "id": "pico-intelligent-plugins",
+      "name": "PICO CLI + Intelligent Plugins",
+      "kind": "mcp-plugin",
+      "summary": "PICO's official agent plugins and MCP servers for building PICO Space Pro spatial apps.",
+      "link": "https://github.com/Pico-Developer/PICO-Intelligent-Plugins",
+      "site": "https://developer.picoxr.com",
+      "install": "`npm install -g @picoxr/pico-cli`, then `pico-cli setup --agent-tool claude-code --region row --yes`; per project `pico-cli project configure --platform spatial --project <path> --yes`",
+      "note": "Post (an eye-tracking researcher) says apps get combined gaze pose only, no per-eye data or pupil size; works in the emulator without a headset.",
+      "confidence": "high",
+      "found": "2026-12-04",
+      "img": "https://opengraph.githubassets.com/1/Pico-Developer/PICO-Intelligent-Plugins",
+      "sources": [
+        {
+          "id": "6b1236e400000000260128e2",
+          "title": "眼动研究者拆解：PICO Space Pro 开放什么",
+          "author": "HCI_George",
+          "date": "2026-12-04"
+        }
+      ],
+      "review": "Collection of 106 skills: ask Claude to package the ones you want"
+    },
     {
       "id": "apple-design-skill",
       "name": "Apple Design Skill",
