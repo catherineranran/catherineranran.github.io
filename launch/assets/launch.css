@@ -457,6 +457,34 @@ input[type="date"]::-webkit-calendar-picker-indicator, input[type="time"]::-webk
 .vibe-links { margin-top: 6px; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
+/* Agent Skills developed: a glass table, one row per skill. Below 860px each row stacks into a block. */
+.skills { margin-bottom: 40px; }
+.skills-table { position: relative; width: 100%; border-collapse: collapse; font-size: 14px; }
+.skills-table th, .skills-table td { padding: 14px 18px; text-align: left; vertical-align: top; }
+.skills-table thead th { padding-block: 12px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); white-space: nowrap; }
+.skills-table tbody tr + tr > * { border-top: 1px solid var(--line-2); }
+.skills-table tbody tr { transition: background .2s; }
+.skills-table tbody tr:hover { background: rgba(255, 255, 255, .05); }
+.skills-table tbody th { font-weight: 400; }
+.skill-name { display: block; font: 650 16px/1.25 var(--sans); letter-spacing: -.01em; color: var(--ink); }
+.skill-id { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 6px; background: rgba(255, 255, 255, .10); color: var(--ink-2); font: 12px/1.4 ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
+.skills-table td { color: var(--ink-2); }
+.skills-table td:nth-child(3) { width: 26%; font-size: 13px; color: var(--muted); }
+.skills-table td:nth-child(4) { width: 1%; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) {
+  .skills-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .skills-table, .skills-table tbody { display: block; }
+  .skills-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding: 14px 16px; }
+  .skills-table tbody tr + tr { border-top: 1px solid var(--line-2); }
+  .skills-table tbody tr + tr > * { border-top: 0; }
+  .skills-table tbody th, .skills-table td { display: block; padding: 0; width: auto; }
+  .skills-table td:nth-child(2), .skills-table td:nth-child(3) { grid-column: 1 / -1; width: auto; }
+  .skills-table td:nth-child(3)::before { content: 'Built from'; display: block; margin-bottom: 2px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .skills-table td:nth-child(4) { grid-column: 2; grid-row: 1; align-self: start; width: auto; padding: 2px 9px; border-radius: 999px; background: rgba(255, 255, 255, .10); font-size: 12px; }
+  .skills-table td:nth-child(4)::before { content: 'Made'; margin-right: 4px; color: var(--muted); }
+  .skill-id { white-space: normal; overflow-wrap: anywhere; }
+}
+
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   .glass, .panel, .col, .card, .vibe, .modal, .menu, .tabs, .lock-card { background: rgba(22, 56, 96, .92); }
 }

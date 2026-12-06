@@ -425,6 +425,37 @@
       });
       added.push('vibes-6');
     }
+    if (done.indexOf('vibes-7') === -1) {
+      // 6 Dec 2026: vibecodings that weren't on the list yet (claude.ai artifacts, ranranli.net pages, GitHub repos).
+      // Each card has a fixed id, so two devices running this at the same time add it once. A card is skipped when one
+      // with the same title or link, or one of its other names, is already there, including one that was deleted.
+      var seen = {}, all = Store.doc.vibes || {};
+      var k7 = function (s) { return String(s || '').replace(/^https?:\/\/(www\.)?/i, '').replace(/\/+$/, '').replace(/’/g, "'").toLowerCase(); };
+      Object.keys(all).forEach(function (id) { [all[id].title, all[id].url].forEach(function (s) { if (k7(s)) seen[k7(s)] = true; }); });
+      var site = 'https://github.com/catherineranran/catherineranran.github.io/tree/main/';
+      [
+        { id: 'v7-pleasure-island', also: ['Pleasure Island'], title: 'The Pleasure Island Experiment', url: 'https://ranranli.net/pleasure-island-experiment/', date: '2026-10-05', status: 'live', image: '/assets/pleasure-island-preview.jpg', repo: site + 'pleasure-island-experiment', blurb: 'Hedonism or sustainability? Spend one season on a fragile island, from 2026 to 2051, and see what your choices leave of it. A browser prototype of a VR study.' },
+        { id: 'v7-vibe-shepherding', also: ['Herding Alpacas on the Ili Grassland'], title: 'Vibe-shepherding', url: 'https://ranranli.net/vibe-shepherding/', date: '2026-10-05', status: 'live', image: '/assets/vibe-shepherding-preview.jpg', repo: 'https://github.com/catherineranran/vibe-shepherding', blurb: 'Herding Alpacas on the Ili Grassland: walk an endless river valley in first person while a flock of alpacas follows you. A three.js clone of hyraland/shepherd.' },
+        { id: 'v7-van-gogh-worlds', title: 'Van Gogh Worlds', url: 'https://claude.ai/artifact/9iSkFXEYBNQ48kYmSMxymy', date: '2026-10-02', status: 'live', image: '/assets/vibes/van-gogh-worlds.webp', repo: '', blurb: 'Walk into eight of Van Gogh’s paintings, from The Starry Night to Wheatfield with Crows: each one becomes a 3D world made of brushstrokes. In English and Chinese, and in VR headsets.' },
+        { id: 'v7-irises', title: 'Irises', url: 'https://claude.ai/artifact/XKAdkKcv4VmFqg3gPigUU6', date: '2026-10-03', status: 'live', image: '/assets/vibes/irises.webp', repo: '', blurb: 'Van Gogh’s Irises, painted in his manner and rebuilt as a field you can walk: the wind moves the leaves, the sun turns slowly and butterflies cross the path.' },
+        { id: 'v7-exhibition', also: ['Exhibition | Ranran Li', 'Exhibition Preview', 'A Personal Exhibition of Rants Surviving—and Enjoying—Academia'], nameOnly: true, title: 'Exhibition', url: 'https://ranranli.net/exhibition.html', date: '2026-10-02', status: 'live', image: '/assets/vibes/exhibition.webp', repo: site + 'exhibition.html', blurb: 'A Personal Exhibition of Rants Surviving—and Enjoying—Academia: side-scrolling columns of daily rants, the Vibecoding everyday feed and ideas from the file drawer.' },
+        { id: 'v7-liquid-glass', title: 'Ranran Li Liquid Glass', url: 'https://claude.ai/artifact/PJqrfrM5c3LnLsttYp9vd9', date: '2026-10-12', status: 'preview', image: '/assets/vibes/ranranli-liquid-glass.webp', repo: '', blurb: 'Her homepage redesigned in liquid glass: frosted panels and a floating pill navigation over the starry sky. A full-page design preview; the live site kept the glass for the navigation, contact and footer.' },
+        { id: 'v7-crim-journals', also: ['Psych-Criminology Journal Atlas', 'Criminology Journal Atlas'], title: 'Criminology-journals', url: 'https://ranranli.net/crim-journals/', date: '2026-10-23', status: 'live', image: '/assets/crim-journals-preview.webp', repo: site + 'crim-journals', blurb: 'Journal Atlas: 32 criminology and psychology-and-law journals, compared by standing, impact factor, output, article policy and fit for psychological research.' },
+        { id: 'v7-vr-journals', also: ['VR Journal Atlas'], title: 'VR-journals', url: 'https://ranranli.net/VR-journals/', date: '2026-10-23', status: 'live', image: '/assets/vr-journals-preview.webp', repo: site + 'VR-journals', blurb: 'Journal Atlas: 30 journals that publish virtual reality research in the behavioral sciences, compared by standing, impact factor, output, article policy and how often they take VR work.' },
+        { id: 'v7-personality-journals', also: ['Personality Journal Atlas'], title: 'Personality-journals', url: 'https://ranranli.net/personality-journals/', date: '2026-10-23', status: 'live', image: '/assets/personality-journals-preview.webp', repo: site + 'personality-journals', blurb: 'Journal Atlas: 30 journals for personality and individual-differences research, compared by standing, impact factor, output, article policy and how central personality is to each.' },
+        { id: 'v7-psych101', title: 'Psych101', url: 'https://ranranli.net/psych101/', date: '2026-11-05', status: 'live', image: '/assets/psych101-preview.webp', repo: site + 'psych101', blurb: 'A gentle, illustrated intro to psychology for kids in China, where science meets spirituality: personality, situations and the connections between people. In Chinese and English (见自己 · 见天地 · 见众生).' },
+        { id: 'v7-slides-gallery', also: ['https://ranranli.net/slides-gallary/'], title: 'Slides Gallery', url: 'https://ranranli.net/slides-gallery/', date: '2026-10-18', status: 'live', image: '/assets/vibes/slides-gallery.jpg', repo: site + 'slides-gallery', blurb: 'Six presentation looks for research talks (Liquid Glass, Manuscript, Dark Lab, Riso, Committee, Ink & Paper) and the Berlin Science Week 2026 template: present them in the browser or download them for PowerPoint.' },
+        { id: 'v7-dr-tiffany', also: ['Dr. Tiffany', 'Tiffany'], title: 'Cheers to (to be) Dr. Tiffany', url: 'https://tiffany-dr-to-be.com/', date: '2026-07-06', status: 'live', image: '/assets/vibes/dr-tiffany.webp', repo: 'https://github.com/catherineranran/Tiffany', blurb: 'A PhD celebration page for a friend: friends and colleagues leave congratulations and photos on a shared message wall.' }
+      ].forEach(function (v) {
+        // The Exhibition card shares its link with Tit for Tat (the video lives on that page), so only names count for it.
+        var names = [v.title].concat(v.also || [], v.nameOnly ? [] : [v.url]);
+        if (all[v.id] || names.some(function (s) { return seen[k7(s)]; })) return;
+        var card = {};
+        ['title', 'url', 'date', 'status', 'image', 'repo', 'blurb'].forEach(function (f) { card[f] = v[f]; });
+        Store.setVibe(v.id, card);
+      });
+      added.push('vibes-7');
+    }
     if (added.length) Store.setSettings({ migrations: done.concat(added) });
   }
 

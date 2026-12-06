@@ -9,44 +9,49 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/launch/assets/launch.css?v=40">
+  <link rel="stylesheet" href="/launch/assets/launch.css?v=41">
 </head>
 <body class="locked">
   <main>
-    <div class="vibe-head">
-      <h2>Vibecodings by genius Ranran</h2>
-      <button type="button" class="btn primary" id="addVibe">+ Add a vibecoding</button>
-    </div>
-    <div class="vibes" id="vibes"></div>
-
-    <section aria-labelledby="skillsH" style="margin-top:40px">
+    <section class="skills" aria-labelledby="skillsH">
       <div class="vibe-head">
         <h2 id="skillsH">Agent Skills developed</h2>
       </div>
-      <!-- One <article> per skill: copy one to add another. -->
-      <div class="vibes">
-        <article class="vibe">
-          <div class="vibe-body">
-            <h3>R script style</h3>
-            <div class="vibe-dates"><span><em>Made</em><time datetime="2026-12">Dec 2026</time></span><span><em>Skill</em>ranran-r-style</span></div>
-            <p class="vibe-blurb">Teaches AI agents to write, extend and review R analysis scripts the way Ranran does: sections numbered by hypothesis, packages loaded with pacman, her naming and commenting habits, her usual analysis packages (lavaan, lme4, metafor, psych, apaTables) and her HEXACO plot palette.</p>
-            <p class="small-note muted">Built from about 60 of her own R and R Markdown scripts from her PhD (VU Amsterdam) and postdoc (MPI-CSL).</p>
-          </div>
-        </article>
-        <article class="vibe">
-          <div class="vibe-body">
-            <h3>Academic writing style</h3>
-            <div class="vibe-dates"><span><em>Made</em><time datetime="2026-12">Dec 2026</time></span><span><em>Skill</em>ranran-academic-writing</span></div>
-            <p class="vibe-blurb">Teaches AI agents to draft and revise papers the way Ranran writes and organizes them: hourglass narrative logic, clearly defined terms, how she structures abstracts, introductions and discussions, reviews and frameworks, commentaries and proposals, and her voice.</p>
-            <p class="small-note muted">Built from her 22 published or final papers, preprints, proposals and dissertation.</p>
-          </div>
-        </article>
+      <div class="panel skills-panel">
+        <table class="skills-table">
+          <thead>
+            <tr><th scope="col">Skill</th><th scope="col">What it does</th><th scope="col">Built from</th><th scope="col">Made</th></tr>
+          </thead>
+          <!-- One <tr> per skill: copy one to add another. On phones each row stacks (labels come from launch.css). -->
+          <tbody>
+            <tr>
+              <th scope="row"><span class="skill-name">R script style</span><code class="skill-id">ranran-r-style</code></th>
+              <td>Teaches AI agents to write, extend and review R analysis scripts the way Ranran does: sections numbered by hypothesis, packages loaded with pacman, her naming and commenting habits, her usual analysis packages (lavaan, lme4, metafor, psych, apaTables) and her HEXACO plot palette.</td>
+              <td>About 60 of her own R and R Markdown scripts from her PhD (VU Amsterdam) and postdoc (MPI&#8209;CSL).</td>
+              <td><time datetime="2026-12">Dec 2026</time></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="skill-name">Academic writing style</span><code class="skill-id">ranran-academic-writing</code></th>
+              <td>Teaches AI agents to draft and revise papers the way Ranran writes and organizes them: hourglass narrative logic, clearly defined terms, how she structures abstracts, introductions and discussions, reviews and frameworks, commentaries and proposals, and her voice.</td>
+              <td>Her 22 published or final papers, preprints, proposals and dissertation.</td>
+              <td><time datetime="2026-12">Dec 2026</time></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
+    </section>
+
+    <section aria-labelledby="vibesH">
+      <div class="vibe-head">
+        <h2 id="vibesH">Vibecodings by genius Ranran</h2>
+        <button type="button" class="btn primary" id="addVibe">+ Add a vibecoding</button>
+      </div>
+      <div class="vibes" id="vibes"></div>
     </section>
   </main>
 
   <script src="/launch/assets/config.js?v=36"></script>
-  <script src="/launch/assets/launch.js?v=39"></script>
+  <script src="/launch/assets/launch.js?v=40"></script>
   <script src="/launch/assets/vibes.js?v=36"></script>
 </body>
 </html>
