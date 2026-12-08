@@ -1,14 +1,61 @@
 {
   "version": 1,
   "baseline": "2026-10-24",
-  "checked": "2026-12-07T08:41:01Z",
+  "checked": "2026-12-08T08:43:13Z",
   "status": {
     "state": "ok"
   },
-  "noteCount": 95,
+  "noteCount": 97,
   "schedule": "Claude checks your RedNote likes and collections every day at 09:39 (Berlin time), through its browser on your computer.",
   "scan": "most recent 790 likes and all 170 collected notes on 24 October 2026; showcases, news and general lists are left out",
   "items": [
+    {
+      "id": "sculta",
+      "name": "Sculta",
+      "kind": "mcp-plugin",
+      "summary": "Tiny pure-Rust headless 3D modeling engine for agents; CLI, WASM and MCP server.",
+      "link": "https://github.com/wrong-nebula/sculta",
+      "install": "Run without installing: `npx -y sculta-3d eval --strict --out part.glb script.sculta`; MCP server: `npx -y -p sculta-3d sculta-mcp`",
+      "note": "Formerly named Forma. Commenters say it handles regular, parametric shapes well but is no full Blender replacement.",
+      "confidence": "high",
+      "found": "2026-12-08",
+      "img": "/launch/AI-updates/img/sculta.webp",
+      "sources": [
+        {
+          "id": "6b169cf5000000000d031e90",
+          "title": "Blender又被爆改？1.7MB➡️专门给Agent用?",
+          "author": "CG快报",
+          "date": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "lauren-tan-prompt-rules",
+      "name": "Lauren Tan's 7 prompting rules",
+      "kind": "prompts",
+      "summary": "Seven prompt rules: ambitious goals, restate first, one question at a time, evidence.",
+      "link": "",
+      "note": "Attributed in the video to Lauren Tan (Grok Bot lead); prompt text taken from a comment under the post.",
+      "prompts": [
+        "Set an ambitious goal: no minimal changes and no patch-style fixes.",
+        "Before you start, restate my goal and the problem I want to solve in your own words. Don't execute yet.",
+        "Ask me one question at a time to surface what I haven't said: how I make decisions, where I get information, and how I check results.",
+        "If I'm unclear, first give me 8-12 technical terms an expert in this field would use, then rewrite my request in that professional language.",
+        "Make the task deeper, not bigger: tell me what a top expert would do that I didn't ask for - the primary sources to read, the specific methods and tools, and the objective evidence that would prove the result is right.",
+        "Back every conclusion with evidence I can check, instead of just saying 'done'.",
+        "When the rewrite is finished, turn this prompt into a reusable 'skill'."
+      ],
+      "confidence": "medium",
+      "found": "2026-12-08",
+      "sources": [
+        {
+          "id": "6b11196f0000000004026285",
+          "title": "马斯克公司 Grok Bot 负责人“土豆姐”的提示词心法，一条 4 行字的帖子",
+          "author": "敏霸1024",
+          "date": "2026-12-03"
+        }
+      ]
+    },
     {
       "id": "pico-intelligent-plugins",
       "name": "PICO CLI + Intelligent Plugins",
@@ -3315,6 +3362,12 @@
       "id": "6b13b26b0000000015025dcf",
       "title": "如何将现实世界做成可编辑3D模型？",
       "author": "OOO实验室",
+      "date": "2026-12-05"
+    },
+    {
+      "id": "6b138fe1000000000d032db3",
+      "title": "硅谷最火AI工程师土豆姐的干活方法！",
+      "author": "陈加一",
       "date": "2026-12-05"
     }
   ]
