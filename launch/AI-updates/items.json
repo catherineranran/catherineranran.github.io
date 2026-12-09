@@ -1,14 +1,57 @@
 {
   "version": 1,
   "baseline": "2026-10-24",
-  "checked": "2026-12-08T08:43:13Z",
+  "checked": "2026-12-09T08:43:11Z",
   "status": {
     "state": "ok"
   },
-  "noteCount": 97,
+  "noteCount": 99,
   "schedule": "Claude checks your RedNote likes and collections every day at 09:39 (Berlin time), through its browser on your computer.",
   "scan": "most recent 790 likes and all 170 collected notes on 24 October 2026; showcases, news and general lists are left out",
   "items": [
+    {
+      "id": "stickman-video-director",
+      "name": "Stickman Video Director",
+      "kind": "skill",
+      "summary": "Agent skill turning articles, stories or ideas into narrated, captioned stickman animation videos.",
+      "link": "https://github.com/kaomei/stickman-video-director",
+      "stars": 9000,
+      "install": "`npx skills add kaomei/stickman-video-director --skill directing-stickman-videos`",
+      "note": "About 570 MB with bundled sounds and samples. Code Engine renders locally with ffmpeg; image, voice or video generation needs your own API keys or credits. README promotes paid API partners.",
+      "confidence": "high",
+      "found": "2026-12-09",
+      "img": "/launch/AI-updates/img/stickman-video-director.webp",
+      "review": "Reviewed 2026-12-09: no red flags found",
+      "sources": [
+        {
+          "id": "6b166110000000000d0397dd",
+          "title": "用 ai 做火柴人动画，一句话就行！",
+          "author": "大户AI分享",
+          "date": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "swarm-rebuild",
+      "name": "Swarm Rebuild",
+      "kind": "open-source",
+      "summary": "Chrome extension: multiplayer cursors wipe a webpage and rebuild it live, for demos.",
+      "link": "https://github.com/DhvanilPatel/swarm-cursors",
+      "site": "https://chromewebstore.google.com/detail/swarm-rebuild/diaeaocnhdhbknkbfbnkjikfcgokainm",
+      "install": "Add it from the Chrome Web Store, pin it, then click the icon or press `Alt+Shift+S` on any page",
+      "note": "Matched from the post's description; the post doesn't name it. A tribute to Joel Califa's Swarm site; several look-alike copies exist on GitHub.",
+      "confidence": "medium",
+      "found": "2026-12-09",
+      "img": "/launch/AI-updates/img/swarm-rebuild.webp",
+      "sources": [
+        {
+          "id": "6b129f2c000000001003f62b",
+          "title": "第28期丨刷屏的「AI 光标改网页」",
+          "author": "小戈AI工坊",
+          "date": "2026-12-04"
+        }
+      ]
+    },
     {
       "id": "sculta",
       "name": "Sculta",
