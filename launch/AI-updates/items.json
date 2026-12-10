@@ -1,14 +1,95 @@
 {
   "version": 1,
   "baseline": "2026-10-24",
-  "checked": "2026-12-09T08:43:11Z",
+  "checked": "2026-12-10T08:43:15Z",
   "status": {
     "state": "ok"
   },
-  "noteCount": 99,
+  "noteCount": 106,
   "schedule": "Claude checks your RedNote likes and collections every day at 09:39 (Berlin time), through its browser on your computer.",
   "scan": "most recent 790 likes and all 170 collected notes on 24 October 2026; showcases, news and general lists are left out",
   "items": [
+    {
+      "id": "agent-hud",
+      "name": "Agent HUD",
+      "kind": "open-source",
+      "summary": "One workbench for Claude Code, Codex and other agents, with inter-agent message timeline.",
+      "link": "https://github.com/jazzenchen/agent-hud-open",
+      "site": "https://agenthud.app",
+      "install": "`brew install --cask jazzenchen/tap/agent-hud` (Mac) or `npx @agenthud/install`",
+      "note": "The author named the repo in the note's comments; phone and watch apps are separate.",
+      "confidence": "high",
+      "found": "2026-12-10",
+      "img": "/launch/AI-updates/img/agent-hud.webp",
+      "sources": [
+        {
+          "id": "6b19a7610000000013009c79",
+          "title": "我做了条时间线，一眼看清AI间的对话",
+          "author": "Jazzen Chen",
+          "date": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "happywan",
+      "name": "HappyWan (Alibaba Wan)",
+      "kind": "web-tool",
+      "summary": "Alibaba video model: up to 45-second 1080p clips with sound from one prompt.",
+      "link": "https://help.aliyun.com/en/model-studio/video-generate-edit-model/",
+      "site": "https://fal.ai/happy-wan",
+      "install": "Use it through Alibaba Cloud Model Studio, or hosted on fal.ai",
+      "note": "Released 7 December 2026; link is Alibaba Cloud's video model docs.",
+      "confidence": "medium",
+      "found": "2026-12-10",
+      "img": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Ffal.ai%2Fhappy-wan?w=960&h=540",
+      "sources": [
+        {
+          "id": "6b19e29d0000000012038cd5",
+          "title": "AI 视频系列🫒好好用啊！只要一条提示词🥹",
+          "author": "小饼干🍪lilian.chiuuu",
+          "date": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "variant-gestalt",
+      "name": "Variant (Gestalt)",
+      "kind": "web-tool",
+      "summary": "AI design tool whose Gestalt model tops the Frontier Design Benchmark.",
+      "link": "https://variant.com",
+      "install": "Open the site and describe an app or page; scroll for more design variations",
+      "confidence": "medium",
+      "found": "2026-12-10",
+      "img": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fvariant.com?w=960&h=540",
+      "sources": [
+        {
+          "id": "6b13f632000000000401a4d5",
+          "title": "碾压GPT-6.2Astra和Fable5.2，霸榜神秘模型Gestalt被认领",
+          "author": "赛博奇",
+          "date": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "id": "comfy-desktop",
+      "name": "Comfy Desktop",
+      "kind": "open-source",
+      "summary": "Official desktop app to install, run and manage ComfyUI setups side by side.",
+      "link": "https://github.com/Comfy-Org/Comfy-Desktop",
+      "install": "Download the installer from the repo's Releases (Windows, macOS)",
+      "note": "The note may show a community bundle; this is the official app.",
+      "confidence": "medium",
+      "found": "2026-12-10",
+      "img": "/launch/AI-updates/img/comfy-desktop.webp",
+      "sources": [
+        {
+          "id": "6b06ae31000000002501e392",
+          "title": "开源界的创作利器-ComfyUI桌面发布版来了！",
+          "author": "橘子汽水i",
+          "date": "2026-11-25"
+        }
+      ]
+    },
     {
       "id": "stickman-video-director",
       "name": "Stickman Video Director",
@@ -220,6 +301,12 @@
           "title": "GitHub 3万星，专治AI味网页",
           "author": "Akring",
           "date": "2026-10-23"
+        },
+        {
+          "id": "6b09a2e90000000009020dd5",
+          "title": "AI做的网页，为什么一眼就能认出来",
+          "author": "AI大事纪",
+          "date": "2026-11-27"
         }
       ],
       "img": "/launch/AI-updates/img/hallmark.webp"
@@ -1210,6 +1297,12 @@
           "title": "GitHub本周暴涨的10个AI项目，建议收藏",
           "author": "AI时倾",
           "date": "2026-10-04"
+        },
+        {
+          "id": "6b0acd7c00000000230106eb",
+          "title": "Orca 又出了一个神仙功能，让我效率暴增",
+          "author": "云八云",
+          "date": "2026-11-28"
         }
       ],
       "img": "/launch/AI-updates/img/orca.webp"
@@ -3071,6 +3164,12 @@
           "title": "用Atlas搭建300平米的植物美学空间",
           "author": "Vivi",
           "date": "2026-11-17"
+        },
+        {
+          "id": "6b0a6324000000001803b850",
+          "title": "一张AI图片，竟然可以变成一个三维世界？",
+          "author": "麦当当之当",
+          "date": "2026-11-28"
         }
       ]
     },
