@@ -200,7 +200,7 @@
     var prompts = Array.isArray(it.prompts) ? it.prompts : [];
     var info = [it.install && !cmd ? 'Get it: ' + it.install : '', it.note, it.review,
       it.linkKind === 'search' ? 'No official link confirmed yet; the button searches for it.' : ''].filter(Boolean).join('\n');
-    var noteTip = first ? 'Saved from RedNote: ' + first.title + (first.author ? ' · ' + first.author : '') + (src.length > 1 ? ' (+' + (src.length - 1) + ' more)' : '') : '';
+    var noteTip = first ? (first.via === 'search' ? 'Found by Claude on RedNote (not in your saves): ' : 'Saved from RedNote: ') + first.title + (first.author ? ' · ' + first.author : '') + (src.length > 1 ? ' (+' + (src.length - 1) + ' more)' : '') : '';
     return '<article class="ai-item' + (st.installed ? ' is-installed' : '') + (st.hidden ? ' is-hidden' : '') + '" data-id="' + esc(it.id) + '" style="--k:' + k.c + '">' +
       cover(it, link) +
       '<div class="ai-body">' +
