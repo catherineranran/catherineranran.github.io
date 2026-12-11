@@ -1,13 +1,28 @@
 /* AI updates: skills and tools from Ranran's RedNote likes and collections, checked every day by Claude.
-   The list lives in /launch/AI-updates/items.json (written by the daily check); your own marks
-   (installed, hidden) are saved in the encrypted launch pad like your tasks.
+   The list lives in /launch/AI-updates/items.json (written by the daily check). The two guides on the
+   "Learn skills" and "Coordinate agents" views live in /launch/AI-updates/collections.json: the text is
+   hand-written, and the daily check adds new notes and tools to them. Your own marks (installed, hidden)
+   are saved in the encrypted launch pad like your tasks.
    Cards are picture-first: a preview of the tool, its name and one line; details sit in icon tooltips. */
 (function () {
   'use strict';
   var L = window.Launch, S = L.Store, $ = L.$, esc = L.esc;
   var DATA_URL = '/launch/AI-updates/items.json';
+  var GUIDE_URL = '/launch/AI-updates/collections.json';
+  var GUIDE_CSS = '/launch/assets/ai-guides.css?v=1';
   var FILTER_KEY = 'launch.ai.filter.v1';
+  var VIEW_KEY = 'launch.ai.view.v1';
   var NEW_DAYS = 7;
+
+  // Tabs are swapped in without a reload and only their scripts come along, so this page adds the
+  // guide stylesheet itself (index.html links it too, for a direct visit).
+  (function () {
+    var path = GUIDE_CSS.split('?')[0];
+    var have = Array.prototype.some.call(document.querySelectorAll('link[rel="stylesheet"]'), function (l) {
+      return (l.getAttribute('href') || '').split('?')[0] === path;
+    });
+    if (!have) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = GUIDE_CSS; document.head.appendChild(l); }
+  })();
 
   var KINDS = [
     { k: 'skill', name: 'Skills', one: 'Skill', c: '#86e3a6' },
@@ -16,6 +31,7 @@
     { k: 'web-tool', name: 'AI tools & models', one: 'AI tool', c: '#ffd66e' },
     { k: 'design-resource', name: 'Design resources', one: 'Design', c: '#ffb0cf' },
     { k: 'prompts', name: 'Prompts', one: 'Prompts', c: '#ffa463' },
+    { k: 'guide', name: 'Guides & how-tos', one: 'Guide', c: '#eee3c6' },
     { k: 'hardware', name: 'Hardware', one: 'Hardware', c: '#93e6dc' }
   ];
   var KIND = {};
@@ -35,14 +51,32 @@
     note: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="4" fill="#ff2442"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4.5" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg>'
   };
 
+  // One small picture per way of coordinating agents (collections.json "icon").
+  function glyph(paths) {
+    return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
+  }
+  var GLYPH = {
+    parallel: glyph('<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4.5" cy="6" r="1.5"/><circle cx="4.5" cy="12" r="1.5"/><circle cx="4.5" cy="18" r="1.5"/>'),
+    lead: glyph('<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7.5v9.5M10.4 6.9 6 17.2M13.6 6.9 18 17.2"/>'),
+    review: glyph('<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/><path d="m9.5 12 1.8 1.8 3.4-3.6"/>'),
+    roles: glyph('<circle cx="12" cy="7" r="2.6"/><circle cx="5" cy="10" r="2.1"/><circle cx="19" cy="10" r="2.1"/><path d="M7.5 20v-1.5a4.5 4.5 0 0 1 9 0V20"/><path d="M1.8 19v-1a3.3 3.3 0 0 1 4.4-3.1M22.2 19v-1a3.3 3.3 0 0 0-4.4-3.1"/>'),
+    board: glyph('<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16M15 4v16"/><path d="M5 8h2M11 8h2M11 11h2M17 8h2"/>'),
+    swarm: glyph('<path d="m4 4 5 12 1.6-4.4L15 10z"/><path d="m14 13 3 7 .9-2.6L20.5 16z"/><circle cx="18.5" cy="5.5" r="1.2"/><circle cx="6" cy="19.5" r="1.2"/>'),
+    memory: glyph('<path d="M4 6.5C4 5 7.6 3.5 12 3.5S20 5 20 6.5 16.4 9.5 12 9.5 4 8 4 6.5z"/><path d="M4 6.5v5c0 1.5 3.6 3 8 3s8-1.5 8-3v-5"/><path d="M4 11.5v5c0 1.5 3.6 3 8 3s8-1.5 8-3v-5"/>')
+  };
+
   /* ---------- data ---------- */
-  var data = null, loadError = null, byId = {};
-  function load() {
-    return fetch(DATA_URL, { cache: 'no-cache' }).then(function (r) {
+  var data = null, guide = null, loadError = null, guideError = null, byId = {};
+  function getJSON(url) {
+    return fetch(url, { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
-    }).then(function (j) { data = j; loadError = null; return j; })
-      .catch(function (e) { loadError = e; throw e; });
+    });
+  }
+  function load() {
+    var a = getJSON(DATA_URL).then(function (j) { data = j; loadError = null; }, function (e) { loadError = e; });
+    var b = getJSON(GUIDE_URL).then(function (j) { guide = j; guideError = null; }, function (e) { guideError = e; });
+    return Promise.all([a, b]);
   }
 
   /* ---------- small helpers ---------- */
@@ -68,10 +102,19 @@
   }
   function host(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
   function ghPath(u) { var m = String(u || '').match(/github\.com\/([^\/\s]+\/[^\/\s#?]+)/i); return m ? m[1].replace(/\.git$/, '') : ''; }
-  function linkLabel(u) { var g = ghPath(u); return g ? 'GitHub' : (host(u) || 'Open'); }
+  function linkLabel(u) {
+    if (ghPath(u)) return 'GitHub';
+    var h = host(u);
+    return /(^|\.)xiaohongshu\.com$/.test(h) ? 'RedNote' : (h || 'Open');
+  }
   function noteUrl(n) { return 'https://www.xiaohongshu.com/explore/' + encodeURIComponent(n.id); }
   function newest(it) { var d = ''; (it.sources || []).forEach(function (n) { if (n.date > d) d = n.date; }); return d; }
   function hue(s) { var h = 0; s = String(s); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return h; }
+  function topicOf(it, t) { return Array.isArray(it.topics) && it.topics.indexOf(t) !== -1; }
+  // Guide text: plain text with `code` and **bold** only (escaped first).
+  function fmt(s) {
+    return esc(String(s || '')).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  }
 
   // The install command, when the "install" text has one (in backticks or starting with a known tool).
   var CMD = /^(npx|npm|pnpm|yarn|pip3?|uvx?|brew|git|docker|curl|claude|\/plugin|cargo|go)\b/;
@@ -96,13 +139,20 @@
     return 'https://claude.ai/new?q=' + encodeURIComponent(p);
   }
 
-  /* ---------- filters (remembered on this device) ---------- */
+  /* ---------- filters and view (remembered on this device) ---------- */
   var filter = Object.assign({ q: '', kind: 'all', hidden: false }, L.lsGet(FILTER_KEY) || {});
   function saveFilter() { L.lsSet(FILTER_KEY, { kind: filter.kind, hidden: filter.hidden }); }
 
+  var VIEWS = ['tools', 'learn', 'agents'];
+  var view = 'tools';
+  function viewFromHash() {
+    var h = String(location.hash || '').replace(/^#/, '');
+    return VIEWS.indexOf(h) !== -1 ? h : '';
+  }
+
+  function shownHere(it) { var st = S.aiState(it.id) || {}; return !st.hidden || filter.hidden; }
   function matches(it) {
-    var st = S.aiState(it.id) || {};
-    if (st.hidden && !filter.hidden) return false;
+    if (!shownHere(it)) return false;
     if (filter.kind !== 'all' && kindOf(it) !== filter.kind) return false;
     var q = filter.q.trim().toLowerCase();
     if (!q) return true;
@@ -126,7 +176,7 @@
     return String(a.name).localeCompare(String(b.name));
   }
 
-  /* ---------- rendering ---------- */
+  /* ---------- rendering: tool cards ---------- */
   // A colour poster with the name, for tools without a picture.
   function tile(it) {
     var name = String(it.name).replace(/\s*\([^)]*\)\s*$/, '');
@@ -192,8 +242,9 @@
     var fresh = all.filter(isNew).length;
     var installed = all.filter(function (it) { var s = S.aiState(it.id); return s && s.installed; }).length;
     var checked = data && data.checked ? new Date(data.checked) : null;
+    var tools = all.filter(function (it) { return kindOf(it) !== 'guide'; }).length;
     var tiles = [
-      ['Tools', all.length, 'from ' + ((data && data.noteCount) || 0) + ' saved notes'],
+      ['Tools', tools, 'from ' + ((data && data.noteCount) || 0) + ' saved notes'],
       ['Skills', n('skill'), 'installable in Claude'],
       ['New this week', fresh, fresh ? 'marked New below' : 'nothing new yet'],
       ['Installed', installed, 'marked by you']
@@ -225,8 +276,7 @@
     var box = $('#aiKinds'); if (!box) return;
     var counts = {};
     all.forEach(function (it) {
-      var st = S.aiState(it.id) || {};
-      if (st.hidden && !filter.hidden) return;
+      if (!shownHere(it)) return;
       counts[kindOf(it)] = (counts[kindOf(it)] || 0) + 1;
     });
     var chips = [{ k: 'all', name: 'All' }].concat(KINDS.filter(function (x) { return counts[x.k]; }));
@@ -254,12 +304,132 @@
     }).join('');
   }
 
+  /* ---------- rendering: the two guides ---------- */
+  // A tool from the list as a small pill that opens it.
+  function toolRef(id) {
+    var it = byId[id]; if (!it) return '';
+    var link = L.safeUrl(it.link || it.site), k = KIND[kindOf(it)];
+    var label = '<i></i>' + esc(it.name);
+    var tip = esc(k.one + ' · ' + (it.summary || ''));
+    return link
+      ? '<a class="gd-tool" href="' + esc(link) + '" target="_blank" rel="noopener" style="--k:' + k.c + '" title="' + tip + '">' + label + '</a>'
+      : '<span class="gd-tool" style="--k:' + k.c + '" title="' + tip + '">' + label + '</span>';
+  }
+  function linkRef(l) {
+    var u = L.safeUrl(l && l.url); if (!u) return '';
+    return '<a class="gd-link" href="' + esc(u) + '" target="_blank" rel="noopener" title="' + esc(l.note || host(u)) + '">' + esc(l.label || host(u)) + ' ' + L.ICONS.ext + '</a>';
+  }
+  function noteRef(n) {
+    if (!n || !n.id) return '';
+    var tip = 'Open on RedNote: ' + n.title + (n.author ? ' · ' + n.author : '') + (n.date ? ' · ' + dateOf(n.date) : '') + (n.via === 'search' ? ' (found by Claude, not in your saves)' : '');
+    return '<a class="gd-note' + (n.via === 'search' ? ' found' : '') + '" href="' + esc(noteUrl(n)) + '" target="_blank" rel="noopener" title="' + esc(tip) + '">' + ICON.note +
+      '<span>' + esc(n.title) + '</span>' + (n.author ? '<small>' + esc(n.author) + '</small>' : '') + '</a>';
+  }
+  function refsRow(label, html) {
+    return html ? '<div class="gd-refs"><span class="gd-label">' + esc(label) + '</span><div class="gd-chips">' + html + '</div></div>' : '';
+  }
+  function tryBox(text) {
+    if (!text) return '';
+    var cmd = commandOf(text);
+    return '<div class="gd-try"><span class="gd-label">Try</span><p>' + fmt(text) + '</p>' +
+      (cmd ? '<button type="button" class="icon-btn ai-copy" data-copy="' + esc(cmd) + '" title="Copy: ' + esc(cmd) + '" aria-label="Copy the command">' + ICON.copy + '</button>' : '') + '</div>';
+  }
+  function guidesFor(all, topic) {
+    return all.filter(function (it) { return kindOf(it) === 'guide' && topicOf(it, topic) && shownHere(it); }).sort(sortItems);
+  }
+  function cardsBlock(title, items, emptyText) {
+    return '<section class="ai-group gd-block" style="--k:' + KIND.guide.c + '"><h2><i></i>' + esc(title) + (items.length ? ' <span>' + items.length + '</span>' : '') + '</h2>' +
+      (items.length ? '<div class="ai-grid">' + items.map(card).join('') + '</div>' : '<p class="empty gd-empty">' + esc(emptyText) + '</p>') + '</section>';
+  }
+  function introPanel(g, extra) {
+    return '<section class="panel gd-intro">' +
+      '<div class="gd-intro-text"><p class="ai-eyebrow">' + esc(g.eyebrow || '') + '</p><h2>' + esc(g.title || '') + '</h2>' +
+      (g.lead ? '<p class="gd-lead">' + fmt(g.lead) + '</p>' : '') + '</div>' + (extra || '') + '</section>';
+  }
+  function guideMissing(box) {
+    box.innerHTML = '<p class="empty">' + (guideError ? 'Couldn’t load this guide (' + esc(guideError.message || 'error') + '). Check your connection and reload.' : 'Loading…') + '</p>';
+  }
+
+  function renderLearn(all) {
+    var box = $('#aiLearnBody'); if (!box) return;
+    var g = guide && guide.learn;
+    if (!g) return guideMissing(box);
+    var steps = (g.steps || []).map(function (s, i) {
+      var study = (s.study || []).filter(function (x) { return byId[x.item]; }).map(function (x) {
+        return '<li>' + toolRef(x.item) + '<span>' + fmt(x.why) + '</span></li>';
+      }).join('');
+      return '<li class="panel gd-step" id="learn-' + esc(s.id) + '">' +
+        '<div class="gd-num" aria-hidden="true">' + (i + 1) + '</div>' +
+        '<div class="gd-step-body">' +
+        '<h3>' + esc(s.title) + '</h3>' +
+        '<p>' + fmt(s.body) + '</p>' +
+        (study ? '<ul class="gd-study">' + study + '</ul>' : '') +
+        tryBox(s.try) +
+        refsRow('Read', (s.links || []).map(linkRef).join('')) +
+        refsRow('Your saves', (s.items || []).map(toolRef).join('') + (s.notes || []).map(noteRef).join('')) +
+        '</div></li>';
+    }).join('');
+    var skills = all.filter(function (it) { return kindOf(it) === 'skill'; }).length;
+    var made = Array.isArray(g.made) ? g.made : [];
+    var side = '<div class="gd-facts">' +
+      '<div class="ai-stat"><span>Steps</span><b>' + (g.steps || []).length + '</b><small>from reading to making</small></div>' +
+      '<div class="ai-stat"><span>Skills saved</span><b>' + skills + '</b><small>to learn from</small></div>' +
+      '<div class="ai-stat"><span>Made by you</span><b>' + made.length + '</b><small>' + (made.length ? esc(made.join(', ')) : 'none yet') + '</small></div>' +
+      '</div>';
+    box.innerHTML = introPanel(g, side) +
+      '<ol class="gd-steps">' + steps + '</ol>' +
+      cardsBlock('How-tos you saved', guidesFor(all, 'skills'), g.emptyGuides || 'The daily check adds RedNote how-tos about skills here.');
+  }
+
+  function renderAgents(all) {
+    var box = $('#aiAgentsBody'); if (!box) return;
+    var g = guide && guide.agents;
+    if (!g) return guideMissing(box);
+    var pats = g.patterns || [];
+    var jump = '<div class="gd-jump" role="group" aria-label="Jump to a pattern">' + pats.map(function (p) {
+      return '<button type="button" class="chip gd-jumpchip" data-jump="agents-' + esc(p.id) + '">' + (GLYPH[p.icon] || '') + esc(p.short || p.name) + '</button>';
+    }).join('') + '</div>';
+    var cards = pats.map(function (p) {
+      return '<article class="panel gd-pattern" id="agents-' + esc(p.id) + '">' +
+        '<header><span class="gd-glyph" aria-hidden="true">' + (GLYPH[p.icon] || '') + '</span><div><h3>' + esc(p.name) + '</h3><p class="gd-idea">' + fmt(p.idea) + '</p></div></header>' +
+        (p.how ? '<div class="gd-para"><span class="gd-label">How people do it</span><p>' + fmt(p.how) + '</p></div>' : '') +
+        (p.when ? '<div class="gd-para"><span class="gd-label">Try it for</span><p>' + fmt(p.when) + '</p></div>' : '') +
+        refsRow('Your tools', (p.items || []).map(toolRef).join('')) +
+        refsRow('Read', (p.links || []).map(linkRef).join('')) +
+        refsRow('Posts', (p.notes || []).map(noteRef).join('')) +
+        '</article>';
+    }).join('');
+    // Every tool in this collection: the ones the patterns name, plus any the daily check tagged.
+    var ids = {};
+    pats.forEach(function (p) { (p.items || []).forEach(function (id) { ids[id] = 1; }); });
+    all.forEach(function (it) { if (topicOf(it, 'agents') && kindOf(it) !== 'guide') ids[it.id] = 1; });
+    var tools = Object.keys(ids).map(function (id) { return byId[id]; }).filter(function (it) { return it && shownHere(it); }).sort(sortItems);
+    box.innerHTML = introPanel(g, jump) +
+      '<div class="gd-patterns">' + cards + '</div>' +
+      cardsBlock('How-tos you saved', guidesFor(all, 'agents'), g.emptyGuides || 'The daily check adds RedNote posts on coordinating agents here.') +
+      '<section class="ai-group gd-block" style="--k:#c8b5ff"><h2><i></i>Every tool in this collection <span>' + tools.length + '</span></h2>' +
+      '<div class="ai-grid">' + tools.map(card).join('') + '</div></section>';
+  }
+
   function renderFoot() {
     var f = $('#aiFoot'); if (!f) return;
     f.textContent = (data && data.schedule) || '';
   }
 
+  function paintViews() {
+    VIEWS.forEach(function (v) {
+      var sec = $('#aiView-' + v); if (sec) sec.hidden = v !== view;
+    });
+    var bar = $('#aiViews');
+    if (bar) Array.prototype.forEach.call(bar.querySelectorAll('button[data-view]'), function (b) {
+      var on = b.dataset.view === view;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
   function render() {
+    paintViews();
     if (!data) {
       var wrap = $('#aiList');
       if (wrap && loadError) wrap.innerHTML = '<p class="empty">Couldn’t load the list (' + esc(loadError.message || 'error') + '). Check your connection and reload.</p>';
@@ -270,9 +440,18 @@
     all.forEach(function (it) { byId[it.id] = it; });
     renderStats(all);
     renderBanner();
-    renderChips(all);
-    renderList(all);
+    if (view === 'learn') renderLearn(all);
+    else if (view === 'agents') renderAgents(all);
+    else { renderChips(all); renderList(all); }
     renderFoot();
+  }
+
+  function setView(v) {
+    if (VIEWS.indexOf(v) === -1 || v === view) return;
+    view = v;
+    L.lsSet(VIEW_KEY, v);
+    try { history.replaceState(history.state, '', location.pathname + location.search + (v === 'tools' ? '' : '#' + v)); } catch (e) { /* ignore */ }
+    render();
   }
 
   // A picture that fails to load, or a website screenshot that is still being made, becomes a colour poster.
@@ -304,7 +483,31 @@
     else window.prompt('Copy:', text);
   }
 
+  // Copy buttons, installed/hidden marks and picture retries work the same in every view.
+  function bindCards(box) {
+    if (!box) return;
+    box.addEventListener('click', function (e) {
+      var cp = e.target.closest('.ai-copy');
+      if (cp) { copyText(cp.dataset.copy, cp); return; }
+      var j = e.target.closest('[data-jump]');
+      if (j) { var t = document.getElementById(j.dataset.jump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      var m = e.target.closest('.ai-mark'); if (!m) return;
+      var id = m.closest('.ai-item').dataset.id, st = S.aiState(id) || {}, patch = {};
+      patch[m.dataset.act] = !st[m.dataset.act];
+      S.setAi(id, patch);
+    });
+    box.addEventListener('error', function (e) { if (e.target.tagName === 'IMG') retry(e.target, 1500, 2); }, true);
+    box.addEventListener('load', function (e) {
+      var im = e.target;
+      if (im.tagName !== 'IMG') return;
+      if (im.dataset.shot && im.naturalWidth && im.naturalWidth < 900) retry(im, 8000, 1);
+      else im.classList.remove('ai-wait');
+    }, true);
+  }
+
   L.boot('ai', function () {
+    var saved = L.lsGet(VIEW_KEY);
+    view = viewFromHash() || (VIEWS.indexOf(saved) !== -1 ? saved : 'tools');
     var q = $('#aiQ'), hiddenBtn = $('#aiShowHidden');
     if (q) {
       q.value = filter.q;
@@ -321,24 +524,14 @@
       var c = e.target.closest('.chip'); if (!c) return;
       filter.kind = c.dataset.kind; saveFilter(); render();
     });
-    var list = $('#aiList');
-    if (list) {
-      list.addEventListener('click', function (e) {
-        var cp = e.target.closest('.ai-copy');
-        if (cp) { copyText(cp.dataset.copy, cp); return; }
-        var m = e.target.closest('.ai-mark'); if (!m) return;
-        var id = m.closest('.ai-item').dataset.id, st = S.aiState(id) || {}, patch = {};
-        patch[m.dataset.act] = !st[m.dataset.act];
-        S.setAi(id, patch);
-      });
-      list.addEventListener('error', function (e) { if (e.target.tagName === 'IMG') retry(e.target, 1500, 2); }, true);
-      list.addEventListener('load', function (e) {
-        var im = e.target;
-        if (im.tagName !== 'IMG') return;
-        if (im.dataset.shot && im.naturalWidth && im.naturalWidth < 900) retry(im, 8000, 1);
-        else im.classList.remove('ai-wait');
-      }, true);
-    }
+    var views = $('#aiViews');
+    if (views) views.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-view]'); if (b) setView(b.dataset.view);
+    });
+    L.listen(window, 'hashchange', function () { var v = viewFromHash(); if (v) setView(v); });
+    bindCards($('#aiList'));
+    bindCards($('#aiLearnBody'));
+    bindCards($('#aiAgentsBody'));
 
     render();
     load().then(render, render);

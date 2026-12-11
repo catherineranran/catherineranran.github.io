@@ -1,0 +1,480 @@
+{
+  "version": 1,
+  "updated": "2026-12-11",
+  "about": "The two guide views of the AI updates page. The text is hand-written; the daily check may append tool ids to 'items' and RedNote notes to 'notes' (and adds how-to notes as items of kind 'guide' with topics 'skills' or 'agents'), but leaves the text alone.",
+  "learn": {
+    "eyebrow": "Learning path",
+    "title": "Learn agent skills",
+    "lead": "A skill teaches an agent one way of working, once, and every agent that reads skills can reuse it. You've already written two. These five steps go from reading other people's skills to building and testing your own, using what you've saved on RedNote.",
+    "made": [
+      "R script style",
+      "Academic writing style"
+    ],
+    "emptyGuides": "The daily check adds RedNote how-tos about skills here.",
+    "steps": [
+      {
+        "id": "what",
+        "title": "Know what a skill is",
+        "body": "A skill is a folder with one file that matters: `SKILL.md`. At the top sit a short name and a description of what the skill does and when to use it; below come the instructions, and next to it any scripts, templates or reference files. Agents read only the names and descriptions until a task needs a skill, so you can keep many installed. The format is an open standard, so the same folder works in Claude, Claude Code, Codex and many other agents.",
+        "try": "Open the SKILL.md of Taste Skill on GitHub and find its description line: that one sentence decides when your agent reaches for it.",
+        "links": [
+          {
+            "label": "What skills are (Claude docs)",
+            "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
+          },
+          {
+            "label": "Why Anthropic built them",
+            "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills"
+          },
+          {
+            "label": "The open standard",
+            "url": "https://agentskills.io/specification",
+            "note": "Agent Skills specification: required name and description, naming rules"
+          }
+        ],
+        "items": [
+          "taste-skill"
+        ],
+        "notes": [
+          {
+            "id": "6a48ed6b000000002103f0fc",
+            "title": "howto手搓skill？最大程度用AI摸鱼心得",
+            "author": "小镇青年Mandy",
+            "date": "2026-07-04"
+          }
+        ]
+      },
+      {
+        "id": "find",
+        "title": "Find good ones",
+        "body": "Skill directories rank skills by installs and let you search by task, and RedNote's weekly top-10 posts are a good feed. Before you install one, check three things: a clear README, a `SKILL.md` whose description says when to use it, and no setup script that downloads and runs other code.",
+        "try": "Install find-skills, then ask your agent: “Find a skill that turns my R output into APA-style tables.”",
+        "links": [
+          {
+            "label": "skills.sh directory",
+            "url": "https://skills.sh"
+          },
+          {
+            "label": "Anthropic's example skills",
+            "url": "https://github.com/anthropics/skills"
+          }
+        ],
+        "items": [
+          "skills-sh",
+          "find-skills",
+          "red-skill",
+          "cocoloop"
+        ],
+        "notes": [
+          {
+            "id": "6ac8a16b0000000015015a36",
+            "title": "全球装得最多的10个AI Skills",
+            "author": "AIagent官方-超级实战营",
+            "date": "2026-10-09"
+          },
+          {
+            "id": "6b1937f8000000002a007c43",
+            "title": "这周最火的10个Skill",
+            "author": "Ai万有引力",
+            "date": "2026-12-09"
+          },
+          {
+            "id": "6aa7df66000000000d024693",
+            "title": "Skill 宝藏清单｜写作设计论文开发",
+            "author": "冯冯的AIGC工作室",
+            "date": "2026-09-14"
+          },
+          {
+            "id": "6ac76e38000000001303d144",
+            "title": "这个网站让你的Agent变全能",
+            "author": "锁毅博",
+            "date": "2026-10-08"
+          }
+        ]
+      },
+      {
+        "id": "install",
+        "title": "Install it where you work",
+        "body": "**Claude app:** turn on code execution under Settings › Capabilities, then add the skill as a ZIP under Customize › Skills. **Claude Code:** put the folder in `~/.claude/skills/` for every project, or in `.claude/skills/` inside one project. **Codex** reads `~/.agents/skills`, and so does Grok on your Mac, so one copy there serves both. The `skills` command installs into several agents at once. Agents pick a skill up when a task matches; you can also call it by name (`/name` in Claude Code, `$name` in Codex). Skills can run code on your computer, so read them first, or press **Install with Claude** on a card: Claude reviews the skill before packaging it.",
+        "try": "Install find-skills for all your projects: `npx skills add vercel-labs/skills --skill find-skills -g`",
+        "links": [
+          {
+            "label": "Skills in Claude Code",
+            "url": "https://code.claude.com/docs/en/skills"
+          },
+          {
+            "label": "Skills in the Claude apps",
+            "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+          },
+          {
+            "label": "Skills in Codex",
+            "url": "https://learn.chatgpt.com/docs/build-skills"
+          },
+          {
+            "label": "The skills command",
+            "url": "https://github.com/vercel-labs/skills"
+          }
+        ],
+        "items": [
+          "find-skills",
+          "cc-switch"
+        ],
+        "notes": []
+      },
+      {
+        "id": "study",
+        "title": "Study how good skills are built",
+        "body": "Read a few skills from your list side by side. The good ones share a pattern: a description that names the exact situations to use it; a short step-by-step workflow; a check at the end; long detail moved into reference files; and scripts for the steps that must come out the same every time.",
+        "study": [
+          {
+            "item": "writing-plans",
+            "why": "Forces a written plan before any work starts, a pattern you can copy for analyses."
+          },
+          {
+            "item": "matt-pocock-skills",
+            "why": "Small, sharp skills, one habit each: good models for a short SKILL.md."
+          },
+          {
+            "item": "hallmark",
+            "why": "Builds a page, then checks its own result in a real browser: a skill with a feedback loop."
+          },
+          {
+            "item": "supervisor-skills",
+            "why": "A professor's research know-how split into 12 skills, close to what you'd write."
+          },
+          {
+            "item": "scientific-agent-skills",
+            "why": "About 170 skills in one library: see how a big collection is organised."
+          },
+          {
+            "item": "aris",
+            "why": "Chains skills into an overnight research run, with a second model reviewing each step."
+          }
+        ],
+        "try": "Ask Claude: “Compare the SKILL.md files of writing-plans and Hallmark. What makes each description trigger at the right moment, and what would you copy for a research skill?”",
+        "links": [],
+        "items": [],
+        "notes": [
+          {
+            "id": "6aca190d000000000a01eb02",
+            "title": "科研外挂，这个把导师蒸馏成skill太好用了",
+            "author": "来自赛博坦星球的小Ai",
+            "date": "2026-10-10"
+          },
+          {
+            "id": "6ae9b862000000000f01e49a",
+            "title": "用上这个skill，让你边睡觉边做科研！",
+            "author": "布尔博士",
+            "date": "2026-11-03"
+          }
+        ]
+      },
+      {
+        "id": "make",
+        "title": "Make, test and share your own",
+        "body": "You've written two skills from your own scripts and papers. Next round: let the skill-creator skill draft and test new ones; write three or more test requests, including ones where the skill should stay quiet; keep `SKILL.md` under 500 lines and move detail into reference files; use scripts for steps that must be exact. Keep your skills in one git repo so Claude Code, Codex and Grok share the same copy, and package them as a plugin when you want to hand them to others.",
+        "try": "Ask Claude: “Use skill-creator to turn my preregistration checklist into a skill, then test it on two of my old preregistrations.”",
+        "links": [
+          {
+            "label": "skill-creator",
+            "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator"
+          },
+          {
+            "label": "Authoring best practices",
+            "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices"
+          },
+          {
+            "label": "Share skills as a plugin",
+            "url": "https://code.claude.com/docs/en/plugins/overview"
+          },
+          {
+            "label": "Your two skills",
+            "url": "/launch/vibecodings/",
+            "note": "On your Vibecodings tab"
+          }
+        ],
+        "items": [
+          "lieflat-charts"
+        ],
+        "notes": [
+          {
+            "id": "6a9d442f000000002802a435",
+            "title": "我开源的图表skill在外网爆火了",
+            "author": "躺在废墟里",
+            "date": "2026-09-06"
+          },
+          {
+            "id": "6af6e77f0000000016031978",
+            "title": "一句话+一个Skill=人人都会用的CG效果",
+            "author": "AI里克斯（研发CG Skill中）",
+            "date": "2026-11-13"
+          }
+        ]
+      }
+    ]
+  },
+  "agents": {
+    "eyebrow": "Collection",
+    "title": "How people coordinate agents",
+    "lead": "Seven ways people get several AI agents to work together, from what you've saved on RedNote plus the official guides. Most real setups mix two or three. You already run one: Claude Code, Codex and Grok side by side in Orca, with an AGENTS.md in every project.",
+    "emptyGuides": "The daily check adds RedNote posts about coordinating agents here.",
+    "patterns": [
+      {
+        "id": "parallel",
+        "icon": "parallel",
+        "short": "Side by side",
+        "name": "Run them side by side",
+        "idea": "Several agents work at once, each in its own copy of the project, so nobody overwrites anyone. You compare the results or keep the best.",
+        "how": "Tools give every agent its own git worktree (a separate working folder on its own branch) and show all the sessions in one window. People use this to put Claude, Codex and Grok on the same task and compare, or to split a project into pieces that don't touch each other.",
+        "when": "Three models' takes on the same analysis plan; one agent checking references while another revises the discussion.",
+        "items": [
+          "orca",
+          "agent-hud",
+          "codex-lookout",
+          "google-antigravity"
+        ],
+        "links": [
+          {
+            "label": "Parallel sessions with worktrees",
+            "url": "https://code.claude.com/docs/en/common-workflows",
+            "note": "Claude Code docs: claude --worktree <name>"
+          },
+          {
+            "label": "Conductor (Mac app)",
+            "url": "https://www.conductor.build/"
+          },
+          {
+            "label": "Claude Squad (terminal)",
+            "url": "https://github.com/smtg-ai/claude-squad"
+          }
+        ],
+        "notes": [
+          {
+            "id": "6b0acd7c00000000230106eb",
+            "title": "Orca 又出了一个神仙功能，让我效率暴增",
+            "author": "云八云",
+            "date": "2026-11-28"
+          },
+          {
+            "id": "6b13d18f000000000401977a",
+            "title": "开源神器Orca，了解一下",
+            "author": "山海有灵AI",
+            "date": "2026-12-05"
+          },
+          {
+            "id": "6ab92cbc000000000100be34",
+            "title": "终于有人做了！局域网把 Codex 装进手机",
+            "author": "GitHub分享",
+            "date": "2026-09-27"
+          }
+        ]
+      },
+      {
+        "id": "lead",
+        "icon": "lead",
+        "short": "Lead + helpers",
+        "name": "One lead, many helpers",
+        "idea": "A lead agent plans, hands each piece to a helper that starts with a fresh, clean context, and puts the answers together.",
+        "how": "Helpers (subagents) each search or draft one part and send back a short summary, which keeps the lead's memory uncluttered. Anthropic's research feature works this way: a lead agent with parallel helpers beat a single agent by 90% on their research tests, using about 15 times the tokens of a chat. In Claude Code you define helpers as subagents; the experimental agent teams go further, with teammates messaging each other and sharing one task list.",
+        "when": "Searching many databases at once for a literature review; checking every table in a manuscript against the R output.",
+        "items": [
+          "claude-code-game-studios"
+        ],
+        "links": [
+          {
+            "label": "Subagents in Claude Code",
+            "url": "https://code.claude.com/docs/en/sub-agents"
+          },
+          {
+            "label": "Agent teams (experimental)",
+            "url": "https://code.claude.com/docs/en/agent-teams"
+          },
+          {
+            "label": "How Anthropic built its research agents",
+            "url": "https://www.anthropic.com/research/multi-agent-research-system"
+          }
+        ],
+        "notes": [
+          {
+            "id": "6ac76509000000000a02244f",
+            "title": "游戏创作者的天塌了，一个人做游戏，也能有 AI 团队分工协助",
+            "author": "青青",
+            "date": "2026-10-08"
+          }
+        ]
+      },
+      {
+        "id": "review",
+        "icon": "review",
+        "short": "Writer + checker",
+        "name": "One writes, another checks",
+        "idea": "A second agent, ideally a different model, reviews the first one's work and sends it back until it passes.",
+        "how": "Different models make different mistakes, so people pair Claude with GPT or Codex as each other's reviewer. ARIS runs research overnight with a second model cross-reviewing each step. OpenAI's Codex plugin for Claude Code adds `/codex:review` and an adversarial review, and PAL MCP asks several models for a consensus.",
+        "when": "A hostile read of a manuscript before you submit it; checking R code before you trust its numbers; auditing a preregistration against the analysis.",
+        "items": [
+          "aris"
+        ],
+        "links": [
+          {
+            "label": "Codex plugin for Claude Code",
+            "url": "https://github.com/openai/codex-plugin-cc"
+          },
+          {
+            "label": "PAL MCP (several models, one chat)",
+            "url": "https://github.com/BeehiveInnovations/pal-mcp-server"
+          },
+          {
+            "label": "The evaluator–optimizer pattern",
+            "url": "https://www.anthropic.com/research/building-effective-agents",
+            "note": "Anthropic, Building effective agents"
+          }
+        ],
+        "notes": [
+          {
+            "id": "6ae07da700000000340362ca",
+            "title": "全是干货！我把Claude和GPT工作流打通了",
+            "author": "TT快去搓AI",
+            "date": "2026-10-27"
+          },
+          {
+            "id": "6ae9b862000000000f01e49a",
+            "title": "用上这个skill，让你边睡觉边做科研！",
+            "author": "布尔博士",
+            "date": "2026-11-03"
+          }
+        ]
+      },
+      {
+        "id": "roles",
+        "icon": "roles",
+        "short": "Role team",
+        "name": "A team with job titles",
+        "idea": "Each agent plays a role, such as analyst, critic, manager or teacher, and they debate or pass work along before a decision.",
+        "how": "Role prompts make agents argue from different angles, and a manager role settles disagreements. TradingAgents stages a trading desk where analysts, researchers and a risk team debate each trade; Paperclip runs agents like a company with goals and budgets; OpenMAIC turns a topic into a class with an AI teacher, quizzes and simulated labs.",
+        "when": "Simulating different viewpoints, such as bystanders, jurors or study participants, or stress-testing an argument before reviewers do.",
+        "items": [
+          "tradingagents",
+          "paperclip",
+          "openmaic",
+          "claude-code-game-studios"
+        ],
+        "links": [],
+        "notes": [
+          {
+            "id": "6ab52e2d0000000018013f02",
+            "title": "AI圈股神能覆盖任何市场",
+            "author": "深度学习的Alpha狗",
+            "date": "2026-10-07"
+          },
+          {
+            "id": "6aa0d9fd0000000011036b61",
+            "title": "💥宝藏网站！清华做的一款神仙学习AI网站",
+            "author": "飞飞的AI工具箱",
+            "date": "2026-09-09"
+          }
+        ]
+      },
+      {
+        "id": "board",
+        "icon": "board",
+        "short": "Shared board",
+        "name": "A shared board or group chat",
+        "idea": "Agents and people coordinate through one place everyone can see: a task board, a group chat or a timeline.",
+        "how": "Tasks live on cards that agents pick up and move, or different AIs join one group chat and pass tasks to each other. A timeline of who said what between agents makes the hand-offs easy to follow and to check afterwards.",
+        "when": "Long projects with many moving parts, when you want to see at a glance what each agent is doing and what is waiting for you.",
+        "items": [
+          "paperclip",
+          "reason-network",
+          "agent-hud"
+        ],
+        "links": [
+          {
+            "label": "A2A: agents talking to agents",
+            "url": "https://a2a-protocol.org",
+            "note": "The open Agent2Agent protocol"
+          }
+        ],
+        "notes": [
+          {
+            "id": "6addb114000000002c022045",
+            "title": "分享88：一个人公司《把不同AI拉进工作群》",
+            "author": "skill大王王王王",
+            "date": "2026-10-25"
+          },
+          {
+            "id": "6b19a7610000000013009c79",
+            "title": "我做了条时间线，一眼看清AI间的对话",
+            "author": "Jazzen Chen",
+            "date": "2026-12-09"
+          }
+        ]
+      },
+      {
+        "id": "swarm",
+        "icon": "swarm",
+        "short": "Browser swarm",
+        "name": "Many hands on many screens",
+        "idea": "Dozens of computer-use agents each drive their own browser or cursor at the same time.",
+        "how": "Each agent gets its own browser space so they don't fight over one screen, and a small, fast model often decides each click to keep it cheap. Lightweight headless browsers make running many at once practical.",
+        "when": "Bulk web chores: checking many journals' submission pages, or collecting public information for a study.",
+        "items": [
+          "ego-lite",
+          "jev-ultrafast",
+          "agent-browser",
+          "lightpanda",
+          "swarm-rebuild"
+        ],
+        "links": [],
+        "notes": [
+          {
+            "id": "6aec3b97000000000300bced",
+            "title": "看愣了🤯，100个鼠标Agent同时工作",
+            "author": "量子位",
+            "date": "2026-11-05"
+          },
+          {
+            "id": "6b129f2c000000001003f62b",
+            "title": "第28期丨刷屏的「AI 光标改网页」",
+            "author": "小戈AI工坊",
+            "date": "2026-12-04"
+          },
+          {
+            "id": "6ad4bf6f000000002f039e98",
+            "title": "可能是最适合 AI 使用的浏览器没有之一",
+            "author": "郭瀚森",
+            "date": "2026-10-18"
+          }
+        ]
+      },
+      {
+        "id": "memory",
+        "icon": "memory",
+        "short": "Shared rules",
+        "name": "Shared rules and memory",
+        "idea": "Whatever the setup, agents cooperate better when they read the same rules and can find what the others did.",
+        "how": "An AGENTS.md file in each project tells every agent the house rules, and you keep one in each Orca project. Memory tools let agents recall earlier work, sandboxes stop a busy agent from touching the rest of your computer, and scheduled agents pick up where the last run stopped, like the daily check that fills this page.",
+        "when": "Every project: write the conventions once, and every agent and every run follows them.",
+        "items": [
+          "hindsight",
+          "openshell",
+          "cc-switch"
+        ],
+        "links": [
+          {
+            "label": "AGENTS.md",
+            "url": "https://agents.md",
+            "note": "One instructions file that most coding agents read"
+          }
+        ],
+        "notes": [
+          {
+            "id": "6abb73560000000015011579",
+            "title": "日榜第一：Hindsight， Agent 长期记忆系统",
+            "author": "牛马AI",
+            "date": "2026-09-29"
+          }
+        ]
+      }
+    ]
+  }
+}

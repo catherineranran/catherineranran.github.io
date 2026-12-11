@@ -1,0 +1,112 @@
+/* AI updates: the view switcher and the two guide views ("Learn skills", "Coordinate agents").
+   Loaded by /launch/AI-updates/ (ai.js adds it when the tab is opened from another tab).
+   Builds on the glass recipe and tokens in launch.css. */
+
+/* view switcher */
+.ai-views { display: flex; align-items: center; gap: 10px; margin: 16px 0 0; }
+.ai-views .seg2 { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); max-width: 100%; }
+.ai-views .seg2 button { white-space: nowrap; }
+.ai-views .seg2 button:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 1px; }
+.gd-view { margin-top: 16px; }
+
+/* shared bits */
+.gd-label { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.gd-view code { font: 500 12.5px/1.4 ui-monospace, 'SF Mono', Menlo, monospace; background: rgba(4, 20, 44, .34); border: 1px solid var(--line-2); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+.gd-view strong { font-weight: 650; color: var(--ink); }
+.gd-view p { margin: 0; }
+
+/* intro panel */
+.gd-intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: center; padding: 20px 22px; }
+.gd-intro-text { position: relative; }
+.gd-intro h2 { margin: 0; font: 650 clamp(22px, 2.5vw, 28px)/1.1 var(--sans); letter-spacing: -.025em; }
+.gd-lead { margin-top: 8px !important; color: var(--ink-2); font-size: 14.5px; line-height: 1.55; max-width: 62ch; }
+.gd-facts { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.gd-facts .ai-stat small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gd-jump { position: relative; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.gd-jumpchip { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; }
+.gd-jumpchip svg { width: 15px; height: 15px; flex: none; }
+
+/* learning path */
+.gd-steps { list-style: none; margin: 14px 0 24px; padding: 0; display: grid; gap: 12px; }
+.gd-step { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; padding: 16px 18px; }
+.gd-num {
+  position: relative; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(255, 255, 255, .9); color: var(--accent-ink); font: 700 16px/1 var(--sans); font-variant-numeric: tabular-nums;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+}
+.gd-step-body { position: relative; display: grid; gap: 10px; min-width: 0; }
+.gd-step h3, .gd-pattern h3 { margin: 0; font: 650 18px/1.25 var(--sans); letter-spacing: -.01em; }
+.gd-step-body > p { color: var(--ink-2); font-size: 14.5px; line-height: 1.6; max-width: 78ch; }
+
+.gd-study { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.gd-study li { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: 13.5px; color: var(--ink-2); }
+.gd-study li .gd-tool { justify-self: start; }
+
+.gd-try { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .1); border: 1px solid var(--line-2); }
+.gd-try .gd-label { padding-top: 3px; color: var(--accent); }
+.gd-try p { flex: 1; min-width: 0; font-size: 14px; line-height: 1.55; color: var(--ink); }
+.gd-try .icon-btn { width: 30px; height: 30px; margin: -3px -4px -3px 0; color: var(--ink-2); flex: none; }
+
+/* rows of references: label on the left, pills on the right */
+.gd-refs { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 8px; align-items: start; }
+.gd-refs .gd-label { padding-top: 6px; }
+.gd-chips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.gd-tool, .gd-link, .gd-note {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-width: 0;
+  padding: 4px 11px; border-radius: 999px; font-size: 12.5px; line-height: 1.35; text-decoration: none; color: var(--ink);
+  background: rgba(255, 255, 255, .1); border: 1px solid var(--line);
+  transition: background .15s, border-color .15s;
+}
+a.gd-tool:hover, .gd-link:hover, .gd-note:hover { background: var(--glass-3); border-color: rgba(255, 255, 255, .32); }
+.gd-tool i { width: 8px; height: 8px; border-radius: 50%; background: var(--k, var(--muted)); flex: none; }
+.gd-link svg, .gd-note svg { width: 13px; height: 13px; flex: none; }
+.gd-link { color: var(--accent); }
+.gd-note span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 24em; }
+.gd-note small { color: var(--muted); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 12em; }
+.gd-note.found { border-style: dashed; }
+
+/* coordination patterns */
+.gd-patterns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0 24px; }
+.gd-pattern { display: flex; flex-direction: column; gap: 12px; padding: 16px 18px; scroll-margin-top: 16px; }
+.gd-pattern header { position: relative; display: flex; gap: 12px; align-items: flex-start; }
+.gd-glyph {
+  width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; flex: none; color: #fff;
+  background: linear-gradient(140deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, .08)); border: 1px solid var(--line);
+  box-shadow: var(--edge);
+}
+.gd-idea { margin-top: 4px !important; color: var(--ink-2); font-size: 14px; line-height: 1.5; }
+.gd-para { position: relative; display: grid; gap: 3px; }
+.gd-para p { font-size: 14px; line-height: 1.58; color: var(--ink-2); }
+.gd-pattern .gd-refs { grid-template-columns: 112px minmax(0, 1fr); }
+.gd-step-body .gd-refs, .gd-pattern .gd-refs { position: relative; }
+
+/* card grids inside the guides */
+.gd-block { margin-top: 8px; }
+.gd-empty { padding: 4px 2px; text-shadow: 0 1px 8px rgba(0, 0, 0, .35); }
+
+@media (max-width: 1000px) {
+  .gd-patterns { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .gd-intro { grid-template-columns: 1fr; }
+  .gd-jump { justify-content: flex-start; }
+}
+@media (max-width: 560px) {
+  .ai-views .seg2 button { padding: 5px 10px; font-size: 12.5px; }
+  .gd-intro { padding: 16px; }
+  .gd-step { grid-template-columns: 1fr; gap: 10px; padding: 14px; }
+  .gd-num { width: 30px; height: 30px; font-size: 14px; }
+  .gd-pattern { padding: 14px; }
+  .gd-refs, .gd-pattern .gd-refs { grid-template-columns: 1fr; gap: 4px; }
+  .gd-refs .gd-label { padding-top: 0; }
+  .gd-study li { grid-template-columns: 1fr; gap: 3px; }
+  .gd-facts { gap: 8px; }
+  .gd-facts .ai-stat { padding: 9px 10px; }
+  .gd-facts .ai-stat span { white-space: normal; line-height: 1.25; }
+  .gd-facts .ai-stat small { display: none; }
+  .gd-facts .ai-stat b { font-size: 20px; }
+  .gd-note span { max-width: 15em; }
+}
+@media (max-width: 380px) {
+  .ai-views .seg2 button { padding: 5px 8px; font-size: 12px; }
+}

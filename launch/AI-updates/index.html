@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/launch/assets/launch.css?v=41">
+  <link rel="stylesheet" href="/launch/assets/ai-guides.css?v=1">
 </head>
 <body class="locked">
   <main>
@@ -24,21 +25,38 @@
 
     <div id="aiBanner"></div>
 
-    <div class="board-bar ai-bar">
-      <input type="search" id="aiQ" placeholder="Search tools, notes, tags" aria-label="Search tools">
-      <div class="legend" id="aiKinds" role="group" aria-label="Filter by kind"></div>
-      <span class="spacer"></span>
-      <button type="button" class="btn small ghost" id="aiShowHidden" aria-pressed="false">Show hidden</button>
+    <nav class="ai-views" id="aiViews" aria-label="Views">
+      <div class="seg2">
+        <button type="button" data-view="tools" class="on" aria-pressed="true">All tools</button>
+        <button type="button" data-view="learn" aria-pressed="false">Learn skills</button>
+        <button type="button" data-view="agents" aria-pressed="false">Coordinate agents</button>
+      </div>
+    </nav>
+
+    <div id="aiView-tools">
+      <div class="board-bar ai-bar">
+        <input type="search" id="aiQ" placeholder="Search tools, notes, tags" aria-label="Search tools">
+        <div class="legend" id="aiKinds" role="group" aria-label="Filter by kind"></div>
+        <span class="spacer"></span>
+        <button type="button" class="btn small ghost" id="aiShowHidden" aria-pressed="false">Show hidden</button>
+      </div>
+
+      <div id="aiList" class="ai-list"><p class="empty">Loading your AI updates…</p></div>
     </div>
 
-    <div id="aiList" class="ai-list"><p class="empty">Loading your AI updates…</p></div>
+    <div id="aiView-learn" class="gd-view" hidden>
+      <div id="aiLearnBody"><p class="empty">Loading the guide…</p></div>
+    </div>
 
+    <div id="aiView-agents" class="gd-view" hidden>
+      <div id="aiAgentsBody"><p class="empty">Loading the collection…</p></div>
+    </div>
 
     <p class="ai-foot" id="aiFoot"></p>
   </main>
 
   <script src="/launch/assets/config.js?v=36"></script>
   <script src="/launch/assets/launch.js?v=40"></script>
-  <script src="/launch/assets/ai.js?v=36"></script>
+  <script src="/launch/assets/ai.js?v=37"></script>
 </body>
 </html>
