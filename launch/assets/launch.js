@@ -149,9 +149,10 @@
 
   /* ---------- the document: columns, cards, settings ---------- */
   // card: { id, col, title, link, due, next, note, prio 0-4, done, doneAt, order, at, del }
+  // idea: { id, title, html, created, edited, by, at, del }  (research ideas; see ideas.js and launch/tools/add-idea.mjs)
   function mergeDocs(a, b) {
     var out = { v: 1 };
-    ['cards', 'vibes', 'focus', 'ai'].forEach(function (key) {
+    ['cards', 'vibes', 'focus', 'ai', 'ideas'].forEach(function (key) {
       var A = a[key] || {}, B = b[key] || {}, m = {};
       Object.keys(Object.assign({}, A, B)).forEach(function (id) {
         var x = A[id], y = B[id];
@@ -311,6 +312,19 @@
       this.doc.ai[id] = Object.assign({}, cur, patch, { at: Date.now() });
       this.change();
       return this.doc.ai[id];
+    },
+    // Research ideas, newest first.
+    ideaList: function () {
+      var v = (this.doc && this.doc.ideas) || {};
+      return Object.keys(v).map(function (k) { return v[k]; }).filter(function (x) { return !x.del; })
+        .sort(function (a, b) { return (b.created || 0) - (a.created || 0); });
+    },
+    setIdea: function (id, patch) {
+      if (!this.doc.ideas) this.doc.ideas = {};
+      var cur = this.doc.ideas[id] || { id: id, title: '', html: '', created: Date.now() };
+      this.doc.ideas[id] = Object.assign({}, cur, patch, { at: Date.now() });
+      this.change();
+      return this.doc.ideas[id];
     },
     setColumns: function (cols) { this.doc.columns = cols; this.doc.columnsAt = Date.now(); this.change(); },
     setSettings: function (patch) { this.doc.settings = Object.assign({}, this.doc.settings, patch); this.doc.settingsAt = Date.now(); this.change(); }
@@ -538,6 +552,7 @@
       '  <a href="/launch/calendar/" data-page="calendar" class="tab' + (active === 'calendar' ? ' on' : '') + '">Calendar</a>' +
       '  <a href="/launch/task-list/" data-page="tasks" class="tab' + (active === 'tasks' ? ' on' : '') + '">Tasks</a>' +
       '  <a href="/launch/reading/" data-page="reading" class="tab' + (active === 'reading' ? ' on' : '') + '">Reading</a>' +
+      '  <a href="/launch/research-ideas/" data-page="ideas" class="tab' + (active === 'ideas' ? ' on' : '') + '">Ideas</a>' +
       '  <a href="/launch/positions/" data-page="positions" class="tab' + (active === 'positions' ? ' on' : '') + '">Positions</a>' +
       '  <a href="/launch/vibecodings/" data-page="vibes" class="tab' + (active === 'vibes' ? ' on' : '') + '">Vibecodings</a>' +
       '  <a href="/launch/AI-updates/" data-page="ai" class="tab' + (active === 'ai' ? ' on' : '') + '">AI<span class="tab-long"> updates</span></a>' +
@@ -789,7 +804,7 @@
   var pageScope = [], pages = {}, currentPage = null, shellBuilt = false, navSeq = 0;
   function scoped(off) { pageScope.push(off); }
   function cleanupPage() { var list = pageScope; pageScope = []; list.forEach(function (f) { try { f(); } catch (e) { /* ignore */ } }); }
-  var SCRIPT_PAGE = { 'home.js': 'home', 'calendar.js': 'calendar', 'board.js': 'tasks', 'vibes.js': 'vibes', 'reading.js': 'reading', 'ai.js': 'ai', 'positions.js': 'positions' };
+  var SCRIPT_PAGE = { 'home.js': 'home', 'calendar.js': 'calendar', 'board.js': 'tasks', 'vibes.js': 'vibes', 'reading.js': 'reading', 'ai.js': 'ai', 'positions.js': 'positions', 'ideas.js': 'ideas' };
   var loadedScripts = {};
   Array.prototype.forEach.call(document.querySelectorAll('script[src]'), function (s) { loadedScripts[s.getAttribute('src').split('?')[0]] = true; });
   function runPage(name) {
