@@ -1,14 +1,100 @@
 {
   "version": 1,
   "baseline": "2026-10-24",
-  "checked": "2026-12-10T08:43:15Z",
+  "checked": "2026-12-11T08:42:58Z",
   "status": {
     "state": "ok"
   },
-  "noteCount": 106,
+  "noteCount": 109,
   "schedule": "Claude checks your RedNote likes and collections every day at 09:39 (Berlin time), through its browser on your computer.",
   "scan": "most recent 790 likes and all 170 collected notes on 24 October 2026; showcases, news and general lists are left out",
   "items": [
+    {
+      "id": "inference-sh-skills",
+      "name": "inference.sh skills",
+      "kind": "skill",
+      "summary": "98 agent skills for image, video, LLM and search models through one CLI.",
+      "link": "https://github.com/beltsh/superpowers",
+      "site": "https://inference.sh",
+      "install": "`npx skills add inference-sh/skills` (all) or `npx skills add inference-sh/skills@ai-image-generation`; needs the `belt` CLI and `belt login`",
+      "note": "The post's top 4 on skills.sh come from beltsh/superpowers, which holds the inference.sh skill set (not obra's Superpowers). Model runs are billed by inference.sh.",
+      "confidence": "medium",
+      "found": "2026-12-11",
+      "img": "https://opengraph.githubassets.com/1/beltsh/superpowers",
+      "sources": [
+        {
+          "id": "6b1937f8000000002a007c43",
+          "title": "这周最火的10个Skill",
+          "author": "Ai万有引力",
+          "date": "2026-12-09"
+        }
+      ],
+      "review": "Collection of 98 skills: ask Claude to package the ones you want"
+    },
+    {
+      "id": "find-skills",
+      "name": "find-skills",
+      "kind": "skill",
+      "summary": "Lets your agent search skills.sh and suggest installable skills for a task.",
+      "link": "https://github.com/vercel-labs/skills/tree/main/skills/find-skills",
+      "site": "https://skills.sh",
+      "install": "`npx skills add vercel-labs/skills --skill find-skills`, or open the plugin file",
+      "note": "Installs skills it finds with `npx skills add` once you say yes.",
+      "confidence": "high",
+      "found": "2026-12-11",
+      "img": "https://opengraph.githubassets.com/1/vercel-labs/skills",
+      "sources": [
+        {
+          "id": "6b1937f8000000002a007c43",
+          "title": "这周最火的10个Skill",
+          "author": "Ai万有引力",
+          "date": "2026-12-09"
+        }
+      ],
+      "review": "Reviewed 2026-12-11: no red flags found",
+      "plugin": "2026-12-11"
+    },
+    {
+      "id": "agent-browser",
+      "name": "agent-browser",
+      "kind": "open-source",
+      "summary": "Fast Rust browser-automation CLI for AI agents, with accessibility-tree element refs.",
+      "link": "https://github.com/vercel-labs/agent-browser",
+      "site": "https://agent-browser.dev",
+      "install": "`npm install -g agent-browser` then `agent-browser install`; skill: `npx skills add vercel-labs/agent-browser`",
+      "note": "The skill is a stub that loads its instructions from the installed CLI.",
+      "confidence": "high",
+      "found": "2026-12-11",
+      "img": "https://opengraph.githubassets.com/1/vercel-labs/agent-browser",
+      "sources": [
+        {
+          "id": "6b1937f8000000002a007c43",
+          "title": "这周最火的10个Skill",
+          "author": "Ai万有引力",
+          "date": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "google-antigravity",
+      "name": "Google Antigravity 2.0",
+      "kind": "web-tool",
+      "summary": "Google's agent-first coding app and CLI, mixing Gemini and Claude models.",
+      "link": "https://antigravity.google",
+      "install": "Download the desktop app from antigravity.google and sign in with Google",
+      "note": "The post is a setup tutorial; its prompts are only in the author's group chat.",
+      "confidence": "high",
+      "found": "2026-12-11",
+      "img": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fantigravity.google?w=960&h=540",
+      "sources": [
+        {
+          "id": "6b0fd35e000000003403afa1",
+          "title": "谷歌反重力2.0保姆级教程！3分钟全配齐",
+          "author": "千千千",
+          "date": "2026-12-02"
+        }
+      ]
+    },
     {
       "id": "agent-hud",
       "name": "Agent HUD",
@@ -1303,6 +1389,12 @@
           "title": "Orca 又出了一个神仙功能，让我效率暴增",
           "author": "云八云",
           "date": "2026-11-28"
+        },
+        {
+          "id": "6b13d18f000000000401977a",
+          "title": "开源神器Orca，了解一下",
+          "author": "山海有灵AI",
+          "date": "2026-12-05"
         }
       ],
       "img": "/launch/AI-updates/img/orca.webp"
