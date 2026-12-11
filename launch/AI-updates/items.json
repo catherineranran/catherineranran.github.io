@@ -6,7 +6,8 @@
     "state": "ok"
   },
   "noteCount": 109,
-  "schedule": "Claude checks your RedNote likes, collections and “AI prompts” board every day at 09:39 (Berlin time), through its browser on your computer, and keeps the Learn skills and Coordinate agents guides up to date.",
+  "schedule": "Claude checks your RedNote likes, collections and “AI prompts” board once a week, through its browser on your computer, installs new agent skills it has read and found safe, and keeps the Learn skills and Coordinate agents guides up to date.",
+  "everyDays": 7,
   "scan": "most recent 790 likes and all 170 collected notes on 24 October 2026; showcases, news and general lists are left out",
   "items": [
     {
@@ -29,7 +30,7 @@
           "date": "2026-12-09"
         }
       ],
-      "review": "Collection of 98 skills: ask Claude to package the ones you want"
+      "review": "Not installed: 98 skills that need the belt CLI and a paid inference.sh account. Ask Claude Code on your Mac to install the ones you want"
     },
     {
       "id": "find-skills",
@@ -51,8 +52,7 @@
           "date": "2026-12-09"
         }
       ],
-      "review": "Reviewed 2026-12-11: no red flags found",
-      "plugin": "2026-12-11"
+      "review": "Reviewed 2026-12-11, not installed: it fires on any “how do I…” question and installs the skills it finds without a safety read"
     },
     {
       "id": "agent-browser",
@@ -188,7 +188,7 @@
       "confidence": "high",
       "found": "2026-12-09",
       "img": "/launch/AI-updates/img/stickman-video-director.webp",
-      "review": "Reviewed 2026-12-09: no red flags found",
+      "review": "Reviewed 2026-12-09: no red flags found. Not installed: about 570 MB and needs your own API keys",
       "sources": [
         {
           "id": "6b166110000000000d0397dd",
@@ -286,7 +286,7 @@
           "date": "2026-12-04"
         }
       ],
-      "review": "Collection of 106 skills: ask Claude to package the ones you want"
+      "review": "Not installed: 106 skills that need the PICO CLI and a PICO project"
     },
     {
       "id": "apple-design-skill",
@@ -307,8 +307,9 @@
           "date": "2026-12-02"
         }
       ],
-      "review": "Reviewed 2026-12-03: no red flags found",
-      "plugin": "2026-12-03"
+      "review": "Reviewed 2026-12-11: no red flags found",
+      "plugin": "2026-12-03",
+      "installed": "2026-12-11"
     },
     {
       "id": "kronos",
@@ -349,7 +350,8 @@
           "date": "2026-11-11"
         }
       ],
-      "review": "Collection of 11 skills: ask Claude to package the ones you want"
+      "review": "Reviewed 2026-12-11: 10 skills installed; trader-broker left out, it can place real Alpaca orders without a reliable confirmation",
+      "installed": "2026-12-11"
     },
     {
       "id": "answer-me-with-html",
@@ -369,7 +371,9 @@
           "date": "2026-10-07"
         }
       ],
-      "img": "/launch/AI-updates/img/answer-me-with-html.webp"
+      "img": "/launch/AI-updates/img/answer-me-with-html.webp",
+      "review": "Reviewed 2026-12-11: no red flags found; it is set to answer with HTML pages often, even unasked",
+      "installed": "2026-12-11"
     },
     {
       "id": "hallmark",
@@ -395,7 +399,9 @@
           "date": "2026-11-27"
         }
       ],
-      "img": "/launch/AI-updates/img/hallmark.webp"
+      "img": "/launch/AI-updates/img/hallmark.webp",
+      "review": "Reviewed 2026-12-11: no red flags found; it may add a lint hook to a project’s .claude/settings.json",
+      "installed": "2026-12-11"
     },
     {
       "id": "taste-skill",
@@ -416,7 +422,9 @@
           "date": "2026-10-21"
         }
       ],
-      "img": "/launch/AI-updates/img/taste-skill.webp"
+      "img": "/launch/AI-updates/img/taste-skill.webp",
+      "review": "Reviewed 2026-12-11: no red flags found; installed as design-taste-frontend",
+      "installed": "2026-12-11"
     },
     {
       "id": "supervisor-skills",
@@ -435,7 +443,9 @@
           "date": "2026-10-10"
         }
       ],
-      "img": "https://opengraph.githubassets.com/1/HKUSTDial/Supervisor-Skills"
+      "img": "https://opengraph.githubassets.com/1/HKUSTDial/Supervisor-Skills",
+      "review": "Reviewed 2026-12-11: 11 skills installed (deep-research as literature-review); drawio-reconstruction left out, it needs draw.io",
+      "installed": "2026-12-11"
     },
     {
       "id": "scientific-agent-skills",
@@ -455,7 +465,8 @@
           "date": "2026-10-17"
         }
       ],
-      "img": "https://opengraph.githubassets.com/1/K-Dense-AI/scientific-agent-skills"
+      "img": "https://opengraph.githubassets.com/1/K-Dense-AI/scientific-agent-skills",
+      "review": "Not installed: 177 skills. Ask Claude Code on your Mac to install the ones you want"
     },
     {
       "id": "anatomy",
@@ -475,7 +486,9 @@
           "date": "2026-10-11"
         }
       ],
-      "img": "/launch/AI-updates/img/anatomy.webp"
+      "img": "/launch/AI-updates/img/anatomy.webp",
+      "review": "Reviewed 2026-12-11: no red flags found; it publishes to its gallery only after you say yes",
+      "installed": "2026-12-11"
     },
     {
       "id": "3dviz-pro-max",
@@ -495,7 +508,9 @@
           "date": "2026-09-22"
         }
       ],
-      "img": "/launch/AI-updates/img/3dviz-pro-max.webp"
+      "img": "/launch/AI-updates/img/3dviz-pro-max.webp",
+      "review": "Reviewed 2026-12-11: no red flags found",
+      "installed": "2026-12-11"
     },
     {
       "id": "lieflat-charts",
@@ -515,7 +530,9 @@
           "date": "2026-09-06"
         }
       ],
-      "img": "/launch/AI-updates/img/lieflat-charts.webp"
+      "img": "/launch/AI-updates/img/lieflat-charts.webp",
+      "review": "Reviewed 2026-12-11: no red flags found; it adds a developer credit line to what it makes",
+      "installed": "2026-12-11"
     },
     {
       "id": "matt-pocock-skills",
@@ -535,7 +552,9 @@
           "date": "2026-10-04"
         }
       ],
-      "img": "https://opengraph.githubassets.com/1/mattpocock/skills"
+      "img": "https://opengraph.githubassets.com/1/mattpocock/skills",
+      "review": "Reviewed 2026-12-11: installed, with code-review as matt-code-review; triage (runs outside PRs unasked) and wizard (reads real .env secrets) left out",
+      "installed": "2026-12-11"
     },
     {
       "id": "ponytail",
@@ -555,7 +574,9 @@
           "date": "2026-10-04"
         }
       ],
-      "img": "/launch/AI-updates/img/ponytail.webp"
+      "img": "/launch/AI-updates/img/ponytail.webp",
+      "review": "Reviewed 2026-12-11: 6 skills installed, without its hooks",
+      "installed": "2026-12-11"
     },
     {
       "id": "agent-reach",
@@ -575,7 +596,8 @@
           "date": "2026-10-04"
         }
       ],
-      "img": "https://opengraph.githubassets.com/1/Panniantong/Agent-Reach"
+      "img": "https://opengraph.githubassets.com/1/Panniantong/Agent-Reach",
+      "review": "Not installed: needs its own command-line tool and your browser cookies, which could put your RedNote account at risk"
     },
     {
       "id": "quantskills",
@@ -601,7 +623,8 @@
           "date": "2026-08-12"
         }
       ],
-      "img": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fquantskills.ai?w=960&h=540"
+      "img": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fquantskills.ai?w=960&h=540",
+      "review": "Not installed: needs a PandaData account"
     },
     {
       "id": "humanizer",
@@ -621,7 +644,9 @@
           "date": "2026-09-14"
         }
       ],
-      "img": "https://opengraph.githubassets.com/1/blader/humanizer"
+      "img": "https://opengraph.githubassets.com/1/blader/humanizer",
+      "review": "Reviewed 2026-12-11: no red flags found",
+      "installed": "2026-12-11"
     },
     {
       "id": "writing-plans",
@@ -641,7 +666,9 @@
           "date": "2026-09-14"
         }
       ],
-      "img": "https://opengraph.githubassets.com/1/obra/superpowers"
+      "img": "https://opengraph.githubassets.com/1/obra/superpowers",
+      "review": "Reviewed 2026-12-11: installed with the rest of Superpowers (13 skills), without its start-up hook",
+      "installed": "2026-12-11"
     },
     {
       "id": "hermes-research-paper-writing",
@@ -660,7 +687,8 @@
           "author": "冯冯的AIGC工作室",
           "date": "2026-09-14"
         }
-      ]
+      ],
+      "review": "Reviewed 2026-12-11, not installed: it adds an MCP server to your agent and pushes to git on its own"
     },
     {
       "id": "hermes-arxiv",
@@ -679,7 +707,9 @@
           "author": "冯冯的AIGC工作室",
           "date": "2026-09-14"
         }
-      ]
+      ],
+      "review": "Reviewed 2026-12-11: no red flags found",
+      "installed": "2026-12-11"
     },
     {
       "id": "hermes-claude-design",
@@ -698,7 +728,9 @@
           "author": "冯冯的AIGC工作室",
           "date": "2026-09-14"
         }
-      ]
+      ],
+      "review": "Reviewed 2026-12-11: no red flags found",
+      "installed": "2026-12-11"
     },
     {
       "id": "hermes-popular-web-designs",
@@ -717,7 +749,9 @@
           "author": "冯冯的AIGC工作室",
           "date": "2026-09-14"
         }
-      ]
+      ],
+      "review": "Reviewed 2026-12-11: no red flags found; a few steps use Hermes-only tools",
+      "installed": "2026-12-11"
     },
     {
       "id": "hermes-powerpoint",
@@ -736,7 +770,8 @@
           "author": "冯冯的AIGC工作室",
           "date": "2026-09-14"
         }
-      ]
+      ],
+      "review": "Not installed: no longer in the Hermes repo; Claude’s own pptx skill covers slides"
     },
     {
       "id": "hermes-creative-ideation",
@@ -755,7 +790,9 @@
           "author": "冯冯的AIGC工作室",
           "date": "2026-09-14"
         }
-      ]
+      ],
+      "review": "Reviewed 2026-12-11: no red flags found",
+      "installed": "2026-12-11"
     },
     {
       "id": "hermes-jupyter-notebook",
@@ -774,7 +811,8 @@
           "author": "冯冯的AIGC工作室",
           "date": "2026-09-14"
         }
-      ]
+      ],
+      "review": "Reviewed 2026-12-11, not installed: it runs an unpinned tool from GitHub and starts Jupyter with no password"
     },
     {
       "id": "hermes-sketch",
@@ -793,7 +831,9 @@
           "author": "冯冯的AIGC工作室",
           "date": "2026-09-14"
         }
-      ]
+      ],
+      "review": "Reviewed 2026-12-11: no red flags found; its visual check uses a Hermes-only tool",
+      "installed": "2026-12-11"
     },
     {
       "id": "pdf-to-web-skill",
@@ -812,7 +852,8 @@
           "author": "你的AI阿舟",
           "date": "2026-10-22"
         }
-      ]
+      ],
+      "review": "Not installed: no confirmed source link yet"
     },
     {
       "id": "replica-skill",
@@ -831,7 +872,8 @@
           "author": "AI小白开挂",
           "date": "2026-10-07"
         }
-      ]
+      ],
+      "review": "Not installed: no confirmed source link yet"
     },
     {
       "id": "blender-mcp",
@@ -2805,7 +2847,7 @@
       "confidence": "medium",
       "found": "2026-10-26",
       "img": "https://opengraph.githubassets.com/1/elayadesign/ai-design-skills",
-      "review": "Reviewed 2026-10-26: no red flags found",
+      "review": "Reviewed 2026-12-11: no red flags found; landing-page-design and figma-designer installed",
       "plugin": "2026-10-26",
       "sources": [
         {
@@ -2814,7 +2856,8 @@
           "author": "未来奇点",
           "date": "2026-10-25"
         }
-      ]
+      ],
+      "installed": "2026-12-11"
     },
     {
       "id": "emil-kowalski-skills",
@@ -2827,7 +2870,7 @@
       "confidence": "medium",
       "found": "2026-10-26",
       "img": "https://opengraph.githubassets.com/1/emilkowalski/skills",
-      "review": "Collection of 15 skills: ask Claude to package the ones you want",
+      "review": "Reviewed 2026-12-11: 22 skills installed (apple-design as emil-apple-design, prototype as emil-prototype)",
       "sources": [
         {
           "id": "6ade0dd2000000002a01f45f",
@@ -2835,7 +2878,8 @@
           "author": "未来奇点",
           "date": "2026-10-25"
         }
-      ]
+      ],
+      "installed": "2026-12-11"
     },
     {
       "id": "filee",
@@ -3070,7 +3114,7 @@
       "confidence": "high",
       "found": "2026-11-03",
       "img": "https://opengraph.githubassets.com/1/oso95/scroll-world",
-      "review": "Reviewed 2026-11-03: no red flags found",
+      "review": "Reviewed 2026-12-11, not installed: needs paid Higgsfield and Monid accounts, and installs the higgsfield program by itself",
       "plugin": "2026-11-03",
       "sources": [
         {
@@ -3093,7 +3137,7 @@
       "confidence": "high",
       "found": "2026-11-04",
       "img": "/launch/AI-updates/img/aris.webp",
-      "review": "Collection of 87 skills: ask Claude to package the ones you want",
+      "review": "Not installed: a large collection with its own setup step. Ask Claude Code on your Mac to install the ones you want",
       "sources": [
         {
           "id": "6ae9b862000000000f01e49a",

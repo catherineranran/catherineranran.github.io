@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updated": "2026-12-11",
-  "about": "The two guide views of the AI updates page. The text is hand-written; the daily check may append tool ids to 'items' and RedNote notes to 'notes' (and adds how-to notes as items of kind 'guide' with topics 'skills' or 'agents'), but leaves the text alone.",
+  "about": "The two guide views of the AI updates page. The text is hand-written; the weekly check may append tool ids to 'items' and RedNote notes to 'notes' (and adds how-to notes as items of kind 'guide' with topics 'skills' or 'agents'), but leaves the text alone.",
   "learn": {
     "eyebrow": "Learning path",
     "title": "Learn agent skills",
@@ -10,7 +10,7 @@
       "R script style",
       "Academic writing style"
     ],
-    "emptyGuides": "The daily check adds RedNote how-tos about skills here.",
+    "emptyGuides": "Claude's weekly check adds RedNote how-tos about skills here.",
     "steps": [
       {
         "id": "what",
@@ -48,7 +48,7 @@
         "id": "find",
         "title": "Find good ones",
         "body": "Skill directories rank skills by installs and let you search by task, and RedNote's weekly top-10 posts are a good feed. Before you install one, check three things: a clear README, a `SKILL.md` whose description says when to use it, and no setup script that downloads and runs other code.",
-        "try": "Install find-skills, then ask your agent: “Find a skill that turns my R output into APA-style tables.”",
+        "try": "Search without installing anything: `npx skills find \"APA tables\"`, or ask Claude: “Find a skill that turns my R output into APA-style tables, review it, and install it if it’s safe.”",
         "links": [
           {
             "label": "skills.sh directory",
@@ -95,8 +95,8 @@
       {
         "id": "install",
         "title": "Install it where you work",
-        "body": "**Claude app:** turn on code execution under Settings › Capabilities, then add the skill as a ZIP under Customize › Skills. **Claude Code:** put the folder in `~/.claude/skills/` for every project, or in `.claude/skills/` inside one project. **Codex** reads `~/.agents/skills`, and so does Grok on your Mac, so one copy there serves both. The `skills` command installs into several agents at once. Agents pick a skill up when a task matches; you can also call it by name (`/name` in Claude Code, `$name` in Codex). Skills can run code on your computer, so read them first, or press **Install with Claude** on a card: Claude reviews the skill before packaging it.",
-        "try": "Install find-skills for all your projects: `npx skills add vercel-labs/skills --skill find-skills -g`",
+        "body": "**Claude app:** turn on code execution under Settings › Capabilities, then add the skill as a ZIP under Customize › Skills. **Claude Code:** put the folder in `~/.claude/skills/` for every project, or in `.claude/skills/` inside one project. **Codex** reads `~/.agents/skills`, and so does Grok on your Mac, so one copy there serves both. The `skills` command installs into several agents at once. Agents pick a skill up when a task matches; you can also call it by name (`/name` in Claude Code, `$name` in Codex). Skills can run code on your computer, so read them first, or press **Install with Claude** on a card: Claude reviews the skill first, then installs it for Claude Code and Codex.",
+        "try": "See what’s installed for both agents: `npx skills list -g`. Remove one with `npx skills remove -g <name>`.",
         "links": [
           {
             "label": "Skills in Claude Code",
@@ -217,7 +217,7 @@
     "eyebrow": "Collection",
     "title": "How people coordinate agents",
     "lead": "Seven ways people get several AI agents to work together, from what you've saved on RedNote plus the official guides. Most real setups mix two or three. You already run one: Claude Code, Codex and Grok side by side in Orca, with an AGENTS.md in every project.",
-    "emptyGuides": "The daily check adds RedNote posts about coordinating agents here.",
+    "emptyGuides": "Claude's weekly check adds RedNote posts about coordinating agents here.",
     "patterns": [
       {
         "id": "parallel",
@@ -452,7 +452,7 @@
         "short": "Shared rules",
         "name": "Shared rules and memory",
         "idea": "Whatever the setup, agents cooperate better when they read the same rules and can find what the others did.",
-        "how": "An AGENTS.md file in each project tells every agent the house rules, and you keep one in each Orca project. Memory tools let agents recall earlier work, sandboxes stop a busy agent from touching the rest of your computer, and scheduled agents pick up where the last run stopped, like the daily check that fills this page.",
+        "how": "An AGENTS.md file in each project tells every agent the house rules, and you keep one in each Orca project. Memory tools let agents recall earlier work, sandboxes stop a busy agent from touching the rest of your computer, and scheduled agents pick up where the last run stopped, like the weekly check that fills this page.",
         "when": "Every project: write the conventions once, and every agent and every run follows them.",
         "items": [
           "hindsight",

@@ -1,7 +1,8 @@
-/* AI updates: skills and tools from Ranran's RedNote likes and collections, checked every day by Claude.
-   The list lives in /launch/AI-updates/items.json (written by the daily check). The two guides on the
+/* AI updates: skills and tools from Ranran's RedNote likes and collections, checked every week by Claude.
+   The list lives in /launch/AI-updates/items.json (written by the weekly check, which also installs the
+   skills it has read and found safe and marks them "installed"). The two guides on the
    "Learn skills" and "Coordinate agents" views live in /launch/AI-updates/collections.json: the text is
-   hand-written, and the daily check adds new notes and tools to them. Your own marks (installed, hidden)
+   hand-written, and the weekly check adds new notes and tools to them. Your own marks (installed, hidden)
    are saved in the encrypted launch pad like your tasks.
    Cards are picture-first: a preview of the tool, its name and one line; details sit in icon tooltips. */
 (function () {
@@ -131,7 +132,7 @@
     if (kindOf(it) === 'skill') {
       p = 'Please install the agent skill "' + it.name + '" for me' + (link ? ': ' + link : '.') + '\n\n' +
         'First review it for safety: read its SKILL.md and every script or file it ships, and tell me if anything runs remote code, reads credentials or keys, or sends data elsewhere. If the repo holds several skills, list them and ask which ones I want.\n\n' +
-        'If it is clean, package it as a Claude plugin file I can install (skills copied unchanged, valid plugin manifest) and send it to me. Also give me the one-line command to add it to Claude Code on my Mac.';
+        'If it is clean, install it on my Mac for both Claude Code and Codex, pinned to the commit you reviewed: npx skills add OWNER/REPO@COMMIT --skill NAME -g -a claude-code -a codex -y (rename a skill whose name is already taken). If you can’t run commands on my Mac from this chat, give me that exact command to paste into Claude Code.';
     } else {
       p = 'Help me set up "' + it.name + '"' + (link ? ' (' + link + ')' : '') + ' with Claude. ' +
         'First check what it needs and review it for safety (remote code, credentials, data sent elsewhere), then walk me through connecting it, or package it as a plugin if that applies.';
@@ -193,6 +194,7 @@
 
   function card(it) {
     var k = KIND[kindOf(it)], st = S.aiState(it.id) || {};
+    var done = st.installed || !!it.installed; // it.installed: Claude installed it on her Mac
     var link = L.safeUrl(it.link || it.site);
     var stars = fmtStars(it.stars), src = it.sources || [], first = src[0];
     var canInstall = (k.k === 'skill' || k.k === 'mcp-plugin') && !!(it.link || it.site);
@@ -201,31 +203,31 @@
     var info = [it.install && !cmd ? 'Get it: ' + it.install : '', it.note, it.review,
       it.linkKind === 'search' ? 'No official link confirmed yet; the button searches for it.' : ''].filter(Boolean).join('\n');
     var noteTip = first ? (first.via === 'search' ? 'Found by Claude on RedNote (not in your saves): ' : 'Saved from RedNote: ') + first.title + (first.author ? ' · ' + first.author : '') + (src.length > 1 ? ' (+' + (src.length - 1) + ' more)' : '') : '';
-    return '<article class="ai-item' + (st.installed ? ' is-installed' : '') + (st.hidden ? ' is-hidden' : '') + '" data-id="' + esc(it.id) + '" style="--k:' + k.c + '">' +
+    return '<article class="ai-item' + (done ? ' is-installed' : '') + (st.hidden ? ' is-hidden' : '') + '" data-id="' + esc(it.id) + '" style="--k:' + k.c + '">' +
       cover(it, link) +
       '<div class="ai-body">' +
       '<div class="ai-item-top">' +
       '<span class="ai-kind">' + esc(k.one) + '</span>' +
       (isNew(it) ? '<span class="ai-tag new">New</span>' : '') +
-      (st.installed ? '<span class="ai-tag done">Installed</span>' : '') +
-      (it.plugin ? '<span class="ai-tag sent" title="Packaged as a plugin by the daily check">Plugin ready</span>' : '') +
+      (done ? '<span class="ai-tag done"' + (it.installed ? ' title="Installed on your Mac by Claude on ' + esc(it.installed) + ', for Claude Code and Codex"' : '') + '>Installed</span>' : '') +
+      (it.plugin && !done ? '<span class="ai-tag sent" title="Packaged as a plugin by Claude’s check">Plugin ready</span>' : '') +
       '<span class="spacer"></span>' +
       (stars ? '<span class="ai-stars" title="GitHub stars as reported in the RedNote post">★ ' + esc(stars) + '</span>' : '') +
       '<span class="ai-marks">' +
-      '<button type="button" class="icon-btn ai-mark" data-act="installed" aria-pressed="' + (st.installed ? 'true' : 'false') + '" title="' + (st.installed ? 'Marked as installed — click to undo' : 'Mark as installed') + '" aria-label="Mark ' + esc(it.name) + ' as installed">' + ICON.check + '</button>' +
+      (it.installed ? '' : '<button type="button" class="icon-btn ai-mark" data-act="installed" aria-pressed="' + (st.installed ? 'true' : 'false') + '" title="' + (st.installed ? 'Marked as installed — click to undo' : 'Mark as installed') + '" aria-label="Mark ' + esc(it.name) + ' as installed">' + ICON.check + '</button>') +
       '<button type="button" class="icon-btn ai-mark" data-act="hidden" aria-pressed="' + (st.hidden ? 'true' : 'false') + '" title="' + (st.hidden ? 'Show again' : 'Not interested — hide') + '" aria-label="' + (st.hidden ? 'Show ' : 'Hide ') + esc(it.name) + '">' + (st.hidden ? ICON.show : ICON.hide) + '</button>' +
       '</span>' +
       '</div>' +
       '<h3>' + (link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(it.name) + '</a>' : esc(it.name)) + '</h3>' +
       (it.summary ? '<p class="ai-sum" title="' + esc(it.summary) + '">' + esc(it.summary) + '</p>' : '') +
       '<div class="ai-actions">' +
-      (canInstall
-        ? '<a class="btn small primary" href="' + esc(claudeUrl(it)) + '" target="_blank" rel="noopener" title="Opens a new Claude chat that reviews it and packages it for you">' + (k.k === 'skill' ? 'Install with Claude' : 'Set up with Claude') + '</a>'
+      (canInstall && !done
+        ? '<a class="btn small primary" href="' + esc(claudeUrl(it)) + '" target="_blank" rel="noopener" title="Opens a new Claude chat that reviews it and installs it for you">' + (k.k === 'skill' ? 'Install with Claude' : 'Set up with Claude') + '</a>'
         : (link ? (it.linkKind === 'search'
           ? '<a class="btn small ghost" href="' + esc(link) + '" target="_blank" rel="noopener">Search ' + L.ICONS.ext + '</a>'
           : '<a class="btn small" href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(linkLabel(link)) + ' ' + L.ICONS.ext + '</a>') : '')) +
       '<span class="ai-icons">' +
-      (canInstall && link ? '<a class="icon-btn" href="' + esc(link) + '" target="_blank" rel="noopener" title="Open ' + esc(linkLabel(link) === 'GitHub' ? 'on GitHub' : linkLabel(link)) + '" aria-label="Open ' + esc(it.name) + '">' + L.ICONS.ext + '</a>' : '') +
+      (canInstall && !done && link ? '<a class="icon-btn" href="' + esc(link) + '" target="_blank" rel="noopener" title="Open ' + esc(linkLabel(link) === 'GitHub' ? 'on GitHub' : linkLabel(link)) + '" aria-label="Open ' + esc(it.name) + '">' + L.ICONS.ext + '</a>' : '') +
       (cmd ? '<button type="button" class="icon-btn ai-copy" data-copy="' + esc(cmd) + '" title="Copy install command: ' + esc(cmd) + '" aria-label="Copy install command">' + ICON.copy + '</button>' : '') +
       (prompts.length ? '<button type="button" class="icon-btn ai-copy" data-copy="' + esc(prompts.join('\n\n')) + '" title="Copy all ' + prompts.length + ' prompts" aria-label="Copy the prompts">' + ICON.copy + '</button>' : '') +
       (info ? '<span class="icon-btn ai-info" tabindex="0" role="img" title="' + esc(info) + '" aria-label="' + esc(info) + '">' + ICON.info + '</span>' : '') +
@@ -240,14 +242,14 @@
     var box = $('#aiStats'); if (!box) return;
     var n = function (k) { return all.filter(function (it) { return kindOf(it) === k; }).length; };
     var fresh = all.filter(isNew).length;
-    var installed = all.filter(function (it) { var s = S.aiState(it.id); return s && s.installed; }).length;
+    var installed = all.filter(function (it) { var s = S.aiState(it.id); return it.installed || (s && s.installed); }).length;
     var checked = data && data.checked ? new Date(data.checked) : null;
     var tools = all.filter(function (it) { return kindOf(it) !== 'guide'; }).length;
     var tiles = [
       ['Tools', tools, 'from ' + ((data && data.noteCount) || 0) + ' saved notes'],
       ['Skills', n('skill'), 'installable in Claude'],
       ['New this week', fresh, fresh ? 'marked New below' : 'nothing new yet'],
-      ['Installed', installed, 'marked by you']
+      ['Installed', installed, 'by Claude or by you']
     ];
     box.innerHTML = tiles.map(function (t) {
       return '<div class="ai-stat"><span>' + esc(t[0]) + '</span><b>' + esc(t[1]) + '</b><small>' + esc(t[2]) + '</small></div>';
@@ -264,10 +266,10 @@
     var b = $('#aiBanner'); if (!b) return;
     var msg = '';
     var st = data && data.status;
-    if (st && st.state && st.state !== 'ok') msg = st.message || 'The last daily check didn’t finish.';
+    if (st && st.state && st.state !== 'ok') msg = st.message || 'The last check didn’t finish.';
     else if (data && data.checked) {
       var age = Math.floor((Date.now() - new Date(data.checked).getTime()) / 86400000);
-      if (age >= 2) msg = 'The last check was ' + age + ' days ago. Your computer may have been off, or RedNote logged out of Claude’s browser. The next check catches up on everything you saved in between.';
+      if (age >= ((data.everyDays || 1) + 1)) msg = 'The last check was ' + age + ' days ago. Your computer may have been off, or RedNote logged out of Claude’s browser. The next check catches up on everything you saved in between.';
     }
     b.innerHTML = msg ? '<div class="ai-banner" role="status">' + esc(msg) + '</div>' : '';
   }
@@ -378,7 +380,7 @@
       '</div>';
     box.innerHTML = introPanel(g, side) +
       '<ol class="gd-steps">' + steps + '</ol>' +
-      cardsBlock('How-tos you saved', guidesFor(all, 'skills'), g.emptyGuides || 'The daily check adds RedNote how-tos about skills here.');
+      cardsBlock('How-tos you saved', guidesFor(all, 'skills'), g.emptyGuides || 'Claude’s weekly check adds RedNote how-tos about skills here.');
   }
 
   function renderAgents(all) {
@@ -399,14 +401,14 @@
         refsRow('Posts', (p.notes || []).map(noteRef).join('')) +
         '</article>';
     }).join('');
-    // Every tool in this collection: the ones the patterns name, plus any the daily check tagged.
+    // Every tool in this collection: the ones the patterns name, plus any the weekly check tagged.
     var ids = {};
     pats.forEach(function (p) { (p.items || []).forEach(function (id) { ids[id] = 1; }); });
     all.forEach(function (it) { if (topicOf(it, 'agents') && kindOf(it) !== 'guide') ids[it.id] = 1; });
     var tools = Object.keys(ids).map(function (id) { return byId[id]; }).filter(function (it) { return it && shownHere(it); }).sort(sortItems);
     box.innerHTML = introPanel(g, jump) +
       '<div class="gd-patterns">' + cards + '</div>' +
-      cardsBlock('How-tos you saved', guidesFor(all, 'agents'), g.emptyGuides || 'The daily check adds RedNote posts on coordinating agents here.') +
+      cardsBlock('How-tos you saved', guidesFor(all, 'agents'), g.emptyGuides || 'Claude’s weekly check adds RedNote posts on coordinating agents here.') +
       '<section class="ai-group gd-block" style="--k:#c8b5ff"><h2><i></i>Every tool in this collection <span>' + tools.length + '</span></h2>' +
       '<div class="ai-grid">' + tools.map(card).join('') + '</div></section>';
   }
