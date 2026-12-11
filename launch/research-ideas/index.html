@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Launch Pad · Research ideas</title>
+  <link rel="icon" href="/assets/icons/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/launch/assets/launch.css?v=42">
+</head>
+<body class="locked">
+  <main>
+    <!-- The ideas themselves are never in this file: they live in the encrypted launch pad vault
+         and are decrypted in the browser after unlocking (see launch/assets/ideas.js). -->
+    <div class="rd-page id-page" id="idPage">
+      <aside class="rd-side" id="idSide" aria-label="Research ideas">
+        <section class="panel rd-outline">
+          <div class="panel-head">
+            <h2>Research ideas</h2>
+            <span class="rd-count" id="idCount"></span>
+            <button type="button" class="rd-toggle" id="idToggle" aria-expanded="false" aria-controls="idList"></button>
+          </div>
+          <div class="rd-search"><input type="search" id="idQ" placeholder="Search your ideas" aria-label="Search your ideas" autocomplete="off"></div>
+          <nav class="rd-list" id="idList" aria-label="Ideas"></nav>
+        </section>
+      </aside>
+
+      <section class="rd-main" aria-label="Ideas log">
+        <div class="rd-bar id-bar">
+          <button type="button" class="btn small primary" id="idNew">+ New idea</button>
+          <div class="id-tools" id="idTools" role="toolbar" aria-label="Formatting">
+            <button type="button" data-cmd="h2" title="Heading" aria-label="Heading">H1</button>
+            <button type="button" data-cmd="h3" title="Subheading" aria-label="Subheading">H2</button>
+            <span class="id-sep" aria-hidden="true"></span>
+            <button type="button" data-cmd="bold" title="Bold (⌘B)" aria-label="Bold"><b>B</b></button>
+            <button type="button" data-cmd="italic" title="Italic (⌘I)" aria-label="Italic"><i>I</i></button>
+            <button type="button" data-cmd="link" title="Link (⌘K)" aria-label="Link"></button>
+            <span class="id-sep" aria-hidden="true"></span>
+            <button type="button" data-cmd="ul" title="Bulleted list" aria-label="Bulleted list"></button>
+            <button type="button" data-cmd="ol" title="Numbered list" aria-label="Numbered list"></button>
+            <button type="button" data-cmd="quote" title="Block quote" aria-label="Block quote"></button>
+          </div>
+          <span class="spacer"></span>
+          <span class="rd-status" id="idStatus" role="status" aria-live="polite"></span>
+        </div>
+        <article class="rd-paper" id="idPaper"></article>
+      </section>
+    </div>
+  </main>
+
+  <script src="/launch/assets/config.js?v=36"></script>
+  <script src="/launch/assets/launch.js?v=41"></script>
+  <script src="/launch/assets/ideas.js?v=1"></script>
+</body>
+</html>
