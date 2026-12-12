@@ -1,11 +1,11 @@
 {
   "version": 1,
   "baseline": "2026-10-24",
-  "checked": "2026-12-11T08:42:58Z",
+  "checked": "2026-12-12T12:58:43Z",
   "status": {
     "state": "ok"
   },
-  "noteCount": 109,
+  "noteCount": 117,
   "schedule": "Claude checks your RedNote likes, collections and “AI prompts” board once a week, through its browser on your computer, installs new agent skills it has read and found safe, and keeps the Learn skills and Coordinate agents guides up to date.",
   "everyDays": 7,
   "scan": "most recent 790 likes and all 170 collected notes on 24 October 2026; showcases, news and general lists are left out",
@@ -92,6 +92,24 @@
           "title": "谷歌反重力2.0保姆级教程！3分钟全配齐",
           "author": "千千千",
           "date": "2026-12-02"
+        },
+        {
+          "id": "6b17f0c7000000000b039d12",
+          "title": "大多数人用 Antigravity，只用到了三成功力",
+          "author": "睡觉不爱闭眼",
+          "date": "2026-12-08"
+        },
+        {
+          "id": "6b13e5ed0000000006024f9c",
+          "title": "卧槽！Antigravity用户全体起立！！",
+          "author": "AI评测G皮皮",
+          "date": "2026-12-05"
+        },
+        {
+          "id": "6b13c310000000001203f30d",
+          "title": "Antigravity的swarm模式是神吗？？？",
+          "author": "搬砖公主",
+          "date": "2026-12-05"
         }
       ]
     },
@@ -642,6 +660,12 @@
           "title": "Skill 宝藏清单｜写作设计论文开发",
           "author": "冯冯的AIGC工作室",
           "date": "2026-09-14"
+        },
+        {
+          "id": "6b097e85000000002a028c8c",
+          "title": "谷歌放大招 反重力必装SKILL",
+          "author": "LIBO-BIZ",
+          "date": "2026-11-27"
         }
       ],
       "img": "https://opengraph.githubassets.com/1/blader/humanizer",
@@ -1437,6 +1461,18 @@
           "title": "开源神器Orca，了解一下",
           "author": "山海有灵AI",
           "date": "2026-12-05"
+        },
+        {
+          "id": "6b1268c8000000000e002e49",
+          "title": "Orca必装：Cua + ego(lite)",
+          "author": "laopang",
+          "date": "2026-12-04"
+        },
+        {
+          "id": "6b0e48d3000000002303b36b",
+          "title": "Orca用了一周，建议配上这俩工具",
+          "author": "拓亦Neo",
+          "date": "2026-12-01"
         }
       ],
       "img": "/launch/AI-updates/img/orca.webp"
@@ -1746,6 +1782,18 @@
           "title": "可能是最适合 AI 使用的浏览器没有之一",
           "author": "郭瀚森",
           "date": "2026-10-18"
+        },
+        {
+          "id": "6b1268c8000000000e002e49",
+          "title": "Orca必装：Cua + ego(lite)",
+          "author": "laopang",
+          "date": "2026-12-04"
+        },
+        {
+          "id": "6b0e48d3000000002303b36b",
+          "title": "Orca用了一周，建议配上这俩工具",
+          "author": "拓亦Neo",
+          "date": "2026-12-01"
         }
       ],
       "img": "/launch/AI-updates/img/ego-lite.webp"
@@ -3369,6 +3417,227 @@
           "date": "2026-11-30"
         }
       ]
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "name": "UI UX Pro Max",
+      "kind": "skill",
+      "summary": "Design-intelligence skills: searchable UI styles, palettes, font pairings, design systems, brand and slides.",
+      "link": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "stars": 155000,
+      "install": "In Claude Code: `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill` then `/plugin install ui-ux-pro-max@ui-ux-pro-max-skill`",
+      "note": "Needs Python 3. Its optional logo and icon generators send prompts to Gemini or third-party image APIs with your own key.",
+      "confidence": "high",
+      "found": "2026-12-12",
+      "img": "/launch/AI-updates/img/ui-ux-pro-max.webp",
+      "sources": [
+        {
+          "id": "6b097e85000000002a028c8c",
+          "title": "谷歌放大招 反重力必装SKILL",
+          "author": "LIBO-BIZ",
+          "date": "2026-11-27"
+        }
+      ],
+      "review": "Reviewed 2026-12-12: no red flags found",
+      "plugin": "2026-12-12"
+    },
+    {
+      "id": "caveman",
+      "name": "Caveman",
+      "kind": "skill",
+      "summary": "Skills that make agents talk tersely, cutting filler to save tokens and usage quota.",
+      "link": "https://github.com/JuliusBrussee/caveman",
+      "stars": 123000,
+      "install": "`npx skills add JuliusBrussee/caveman -g`, or in Claude Code: `/plugin marketplace add JuliusBrussee/caveman` then `/plugin install caveman@caveman`",
+      "confidence": "high",
+      "found": "2026-12-12",
+      "img": "/launch/AI-updates/img/caveman.webp",
+      "sources": [
+        {
+          "id": "6b097e85000000002a028c8c",
+          "title": "谷歌放大招 反重力必装SKILL",
+          "author": "LIBO-BIZ",
+          "date": "2026-11-27"
+        }
+      ],
+      "review": "Collection of 22 skills: ask Claude to package the ones you want"
+    },
+    {
+      "id": "addy-agent-skills",
+      "name": "Addy Osmani's Agent Skills",
+      "kind": "skill",
+      "summary": "Production engineering skills from Google's Addy Osmani: code review, TDD, requirements interviews.",
+      "link": "https://github.com/addyosmani/agent-skills",
+      "stars": 121000,
+      "install": "`npx skills add addyosmani/agent-skills` (all), or `npx skills add addyosmani/agent-skills --list` to pick",
+      "confidence": "high",
+      "found": "2026-12-12",
+      "img": "https://opengraph.githubassets.com/1/addyosmani/agent-skills",
+      "sources": [
+        {
+          "id": "6b097e85000000002a028c8c",
+          "title": "谷歌放大招 反重力必装SKILL",
+          "author": "LIBO-BIZ",
+          "date": "2026-11-27"
+        }
+      ],
+      "review": "Collection of 26 skills: ask Claude to package the ones you want"
+    },
+    {
+      "id": "impeccable",
+      "name": "Impeccable",
+      "kind": "skill",
+      "summary": "Front-end design taste skill and detector that removes generic AI look from interfaces.",
+      "link": "https://github.com/pbakaus/impeccable",
+      "site": "https://impeccable.style",
+      "stars": 118000,
+      "install": "`npx impeccable install`",
+      "confidence": "high",
+      "found": "2026-12-12",
+      "img": "/launch/AI-updates/img/impeccable.webp",
+      "sources": [
+        {
+          "id": "6b097e85000000002a028c8c",
+          "title": "谷歌放大招 反重力必装SKILL",
+          "author": "LIBO-BIZ",
+          "date": "2026-11-27"
+        }
+      ],
+      "review": "Flagged 2026-12-12: its launcher downloads a prebuilt engine binary from GitHub releases and runs it (checksum-pinned), and offers to add Codex hooks"
+    },
+    {
+      "id": "archify",
+      "name": "Archify",
+      "kind": "skill",
+      "summary": "Turns code or plain English into verifiable, shareable architecture diagrams and explainer pages.",
+      "link": "https://github.com/tt-a1i/archify",
+      "site": "https://archify.si",
+      "stars": 101000,
+      "install": "`npx -y skills@latest add https://archify.si --skill archify --skill archify-pr --agent claude-code --global --copy --yes`",
+      "note": "Needs Node.js. Reading PRs uses your GH_TOKEN with the GitHub API only.",
+      "confidence": "high",
+      "found": "2026-12-12",
+      "img": "/launch/AI-updates/img/archify.webp",
+      "sources": [
+        {
+          "id": "6b097e85000000002a028c8c",
+          "title": "谷歌放大招 反重力必装SKILL",
+          "author": "LIBO-BIZ",
+          "date": "2026-11-27"
+        }
+      ],
+      "review": "Reviewed 2026-12-12: no red flags found",
+      "plugin": "2026-12-12"
+    },
+    {
+      "id": "last30days",
+      "name": "last30days",
+      "kind": "skill",
+      "summary": "Research skill that digs up the last 30 days on any topic across Reddit, X, YouTube.",
+      "link": "https://github.com/mvanhorn/last30days-skill",
+      "stars": 76000,
+      "install": "In Claude Code: `/plugin marketplace add mvanhorn/last30days-skill` then `/plugin install last30days`; other agents: `npx skills add mvanhorn/last30days-skill -g`",
+      "confidence": "high",
+      "found": "2026-12-12",
+      "img": "/launch/AI-updates/img/last30days.webp",
+      "sources": [
+        {
+          "id": "6b097e85000000002a028c8c",
+          "title": "谷歌放大招 反重力必装SKILL",
+          "author": "LIBO-BIZ",
+          "date": "2026-11-27"
+        }
+      ],
+      "review": "Flagged 2026-12-12: with your consent it reads your X login cookies from the browser or keychain, and sends searches to third-party scrapers (ScrapeCreators)"
+    },
+    {
+      "id": "wshobson-agents",
+      "name": "wshobson/agents",
+      "kind": "mcp-plugin",
+      "summary": "Huge Claude Code plugin marketplace: 93 plugins of subagents, skills and commands by role.",
+      "link": "https://github.com/wshobson/agents",
+      "stars": 43000,
+      "install": "In Claude Code: `/plugin marketplace add wshobson/agents` then e.g. `/plugin install python-development@claude-code-workflows`",
+      "confidence": "high",
+      "found": "2026-12-12",
+      "img": "https://opengraph.githubassets.com/1/wshobson/agents",
+      "sources": [
+        {
+          "id": "6b097e85000000002a028c8c",
+          "title": "谷歌放大招 反重力必装SKILL",
+          "author": "LIBO-BIZ",
+          "date": "2026-11-27"
+        }
+      ],
+      "review": "Collection of 185 skills: ask Claude to package the ones you want"
+    },
+    {
+      "id": "cua",
+      "name": "Cua (Cua Driver)",
+      "kind": "open-source",
+      "summary": "Open-source computer-use stack; Cua Driver lets agents operate desktop apps in the background.",
+      "link": "https://github.com/trycua/cua",
+      "site": "https://cua.ai",
+      "install": "Cua Driver on macOS: `/bin/bash -c \"$(curl -fsSL https://cua.ai/driver/install.sh)\"`, then connect it to your agent as an MCP server",
+      "note": "macOS 14+ needs Accessibility and Screen Recording permissions.",
+      "confidence": "high",
+      "found": "2026-12-12",
+      "img": "/launch/AI-updates/img/cua.webp",
+      "sources": [
+        {
+          "id": "6b1268c8000000000e002e49",
+          "title": "Orca必装：Cua + ego(lite)",
+          "author": "laopang",
+          "date": "2026-12-04"
+        },
+        {
+          "id": "6b0e48d3000000002303b36b",
+          "title": "Orca用了一周，建议配上这俩工具",
+          "author": "拓亦Neo",
+          "date": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "id": "game-anything",
+      "name": "Game-Anything",
+      "kind": "open-source",
+      "summary": "HKU agent harness that turns any topic into a playable learning game, with RL environments.",
+      "link": "https://github.com/HKUDS/Game-Anything",
+      "stars": 3000,
+      "install": "`git clone https://github.com/HKUDS/Game-Anything.git game-anything`, open it in Claude Code and say \"Use `ga-start` to make a game about …\"",
+      "note": "The installer also downloads Chromium for checking builds.",
+      "confidence": "high",
+      "found": "2026-12-12",
+      "img": "/launch/AI-updates/img/game-anything.webp",
+      "sources": [
+        {
+          "id": "6b182698000000000f030ce3",
+          "title": "这个绝对是潜力无限的宝藏项目！！",
+          "author": "沐阳",
+          "date": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "gpt-6-astra",
+      "name": "GPT-6 Astra",
+      "kind": "web-tool",
+      "summary": "OpenAI model with strong 3D skills: builds scenes, Blender models and videos from prompts.",
+      "link": "https://openai.com/index/gpt-6-astra-next-generation-work",
+      "install": "Use it in ChatGPT or Codex (Pro plans)",
+      "note": "The post calls it \"6.3 Astra\"; only GPT-6 Astra could be confirmed.",
+      "confidence": "medium",
+      "found": "2026-12-12",
+      "img": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fopenai.com%2Findex%2Fgpt-6-astra-next-generation-work?w=960&h=540",
+      "sources": [
+        {
+          "id": "6b1ceadc000000001003fcd1",
+          "title": "一句话用6.3Astra生成的雪地飞车视频！🥹",
+          "author": "鲨鱼小豆（AI版）",
+          "date": "2026-12-12"
+        }
+      ]
     }
   ],
   "unpinned": [
@@ -3647,6 +3916,12 @@
       "title": "硅谷最火AI工程师土豆姐的干活方法！",
       "author": "陈加一",
       "date": "2026-12-05"
+    },
+    {
+      "id": "6b193425000000001203d2ce",
+      "title": "大佬用AI的方式，已经进化到普通人看不懂的地步了",
+      "author": "王震惊",
+      "date": "2026-12-09"
     }
   ]
 }
