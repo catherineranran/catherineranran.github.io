@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Talk to Ranran Li.II, the AI twin of personality psychologist Ranran Li. Ask about Ranran's research, papers and background, or leave Ranran a message." />
+    <meta name="theme-color" content="#0b1027" />
+    <link rel="icon" href="../assets/icons/favicon.png" type="image/x-icon">
+    <title>Talk to Ranran Li.II | Ranran Li</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../custom_css/style.css?v=20260831tulip">
+    <link rel="stylesheet" type="text/css" href="../custom_css/liquid-glass.css?v=20261031f">
+    <!-- Ranran Li.II chat widget, served by the FutureRanran project on Vercel.
+         If the Vercel address changes, update it here and in the <script> at the bottom. -->
+    <link rel="stylesheet" href="https://futureranran.vercel.app/ranran-ii.css">
+    <link rel="stylesheet" type="text/css" href="../custom_css/starry-sky.css?v=20261012">
+    <style>
+        .talk-main {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 840px;
+            margin: 0 auto;
+            padding: clamp(2.25rem, 6vw, 4rem) 16px 0;
+        }
+        .talk-intro { text-align: center; margin-bottom: 1.75rem; }
+        .talk-intro h1 {
+            font: 400 clamp(2.1rem, 6.5vw, 3rem)/1.15 Georgia, "Times New Roman", serif;
+            letter-spacing: -0.01em;
+            color: #f7fafc;
+        }
+        .talk-lede {
+            max-width: 36rem;
+            margin: 0.9rem auto 0;
+            color: #cbd5e0;
+            font-size: 1.05rem;
+            line-height: 1.65;
+        }
+        .talk-fallback { padding: 2rem; text-align: center; color: #cbd5e0; }
+        .talk-fallback a { color: #8de4d8; text-decoration: underline; }
+    </style>
+</head>
+
+<body class="bg">
+
+    <!-- Starry night sky, drawn by script/starry-sky.js -->
+    <div id="particles-bg" data-content-width="860"></div>
+
+    <!-- Liquid-glass refraction map (used by Chromium; other browsers fall back to blur) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <filter id="lg-refraction" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.008 0.03" numOctaves="2" seed="7" result="noise" />
+            <feGaussianBlur in="noise" stdDeviation="2" result="soft" />
+            <feDisplacementMap in="SourceGraphic" in2="soft" scale="26" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+    </svg>
+
+    <div class="sky-glow" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <!-- Navbar: floating glass capsule -->
+    <div class="glass-nav-wrap">
+        <nav class="glass-nav" aria-label="Main">
+            <div class="glass-nav-track">
+                <span class="glass-nav-thumb" aria-hidden="true"></span>
+                <a href="../index.html#Home" class="glass-nav-item glass-nav-brand">Ranran Li</a>
+                <span class="glass-nav-sep" aria-hidden="true"></span>
+                <a href="../index.html#Research" class="glass-nav-item">Research</a>
+                <a href="../index.html#Blogs" class="glass-nav-item">Blogs</a>
+                <a href="#talk" class="glass-nav-item">Ranran Li.II</a>
+                <a href="../assets/CV_RanranLi.pdf" class="glass-nav-item">CV<span class="glass-nav-ext" aria-hidden="true">&#8599;</span></a>
+            </div>
+        </nav>
+    </div>
+
+    <main id="talk" class="talk-main">
+        <header class="talk-intro">
+            <h1>Talk to <span class="flowing-profile-tagline">Ranran Li.II</span></h1>
+            <p class="talk-lede">
+                My AI twin. It knows my research, papers and CV, is happy to think through research questions with you,
+                and can pass a message on to me.
+            </p>
+        </header>
+
+        <div id="ranran-ii" data-avatar="../assets/profile-pic.png">
+            <p class="talk-fallback">
+                Ranran Li.II is waking up… If nothing appears, you can always email me at
+                <a href="mailto:r.li@csl.mpg.de">r.li@csl.mpg.de</a>.
+            </p>
+        </div>
+    </main>
+
+    <!-- Footer part -->
+    <footer class="glass-panel max-w-screen-lg text-white py-6 mx-auto mt-16">
+        <div class="container mx-auto px-2 flex flex-col items-center text-center">
+            <p class="text-sm uppercase">Ranran Li &dash; 2026 &copy;</p>
+            <p class="mt-3 text-sm text-gray-400 leading-relaxed">
+                「遵循热爱，承担使命，被自由意志铸造的生命将不断演化，生生不息」
+            </p>
+            <p class="mt-1 text-sm text-gray-400 italic leading-relaxed max-w-xl">
+                “Follow your passion, shoulder your mission; a life forged by free will
+            </p>
+            <p class="mt-1 text-sm text-gray-400 italic leading-relaxed max-w-xl">
+                will keep evolving, endlessly and ceaselessly.”
+            </p>
+        </div>
+    </footer>
+
+    <script src="../script/starry-sky.js?v=20261012"></script>
+    <script src="../script/navbar.js?v=20261011"></script>
+    <script src="https://futureranran.vercel.app/ranran-ii.js" defer></script>
+</body>
+
+</html>
