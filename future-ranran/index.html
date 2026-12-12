@@ -39,6 +39,66 @@
         }
         .talk-fallback { padding: 2rem; text-align: center; color: #cbd5e0; }
         .talk-fallback a { color: #8de4d8; text-decoration: underline; }
+        /* Title capsule, same as the exhibition page (custom_css/exhibition-glass.css) */
+        .exhibition-titlebar-wrap {
+            position: sticky; top: 14px; z-index: 50;
+            display: flex; justify-content: center;
+            padding: 0 12px; pointer-events: none;
+        }
+        .exhibition-titlebar {
+            pointer-events: auto; position: relative;
+            display: flex; flex-direction: column; align-items: center;
+            max-width: 100%; padding: 10px 30px 11px;
+            border-radius: 999px; text-align: center;
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015)),
+                rgba(8, 12, 28, 0.62);
+            -webkit-backdrop-filter: blur(12px) saturate(140%);
+            backdrop-filter: blur(12px) saturate(140%);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-top-color: rgba(255, 255, 255, 0.2);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.42),
+                inset 0 -1px 1px rgba(255, 255, 255, 0.06),
+                0 18px 50px rgba(5, 10, 25, 0.32);
+            transition: transform 300ms cubic-bezier(0.32, 1.32, 0.48, 1), background 200ms ease;
+        }
+        .exhibition-titlebar::before {
+            content: ""; position: absolute; inset: 0;
+            border-radius: inherit; pointer-events: none;
+            background:
+                radial-gradient(120% 70% at 12% -20%, rgba(255, 255, 255, 0.12), transparent 55%),
+                radial-gradient(80% 60% at 100% 120%, rgba(147, 197, 253, 0.06), transparent 60%);
+            mix-blend-mode: screen;
+        }
+        .exhibition-titlebar:hover {
+            transform: translateY(1px);
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03)),
+                rgba(8, 12, 28, 0.62);
+        }
+        .exhibition-titlebar:focus-visible { outline: 2px solid #6ee7b7; outline-offset: 3px; }
+        .exhibition-titlebar-title {
+            position: relative; color: #f8fafc;
+            font-size: 1.05rem; font-weight: 600; letter-spacing: 0.01em; line-height: 1.35;
+            text-shadow: 0 1px 2px rgba(8, 14, 30, 0.45);
+        }
+        .exhibition-titlebar-by {
+            position: relative; margin-top: 2px;
+            color: rgba(203, 213, 225, 0.78);
+            font-size: 0.72rem; letter-spacing: 0.2em;
+        }
+        @media (max-width: 767px) {
+            .exhibition-titlebar-wrap { top: 10px; padding: 0 10px; }
+            .exhibition-titlebar { border-radius: 22px; padding: 9px 18px 10px; }
+            .exhibition-titlebar-title { font-size: 0.95rem; }
+        }
+        @media (prefers-reduced-transparency: reduce) {
+            .exhibition-titlebar {
+                -webkit-backdrop-filter: none; backdrop-filter: none;
+                background: rgba(22, 30, 48, 0.96);
+            }
+        }
     </style>
 </head>
 
@@ -58,20 +118,13 @@
 
     <div class="sky-glow" aria-hidden="true"><span></span><span></span><span></span></div>
 
-    <!-- Navbar: floating glass capsule -->
-    <div class="glass-nav-wrap">
-        <nav class="glass-nav" aria-label="Main">
-            <div class="glass-nav-track">
-                <span class="glass-nav-thumb" aria-hidden="true"></span>
-                <a href="../index.html#Home" class="glass-nav-item glass-nav-brand">Ranran Li</a>
-                <span class="glass-nav-sep" aria-hidden="true"></span>
-                <a href="../index.html#Research" class="glass-nav-item">Research</a>
-                <a href="../index.html#Blogs" class="glass-nav-item">Blogs</a>
-                <a href="#talk" class="glass-nav-item">Ranran Li.II</a>
-                <a href="../assets/CV_RanranLi.pdf" class="glass-nav-item">CV<span class="glass-nav-ext" aria-hidden="true">&#8599;</span></a>
-            </div>
-        </nav>
-    </div>
+    <!-- Title: floating glass capsule, like the exhibition page -->
+    <nav class="exhibition-titlebar-wrap" aria-label="Back to the homepage">
+        <a href="../index.html#Home" class="exhibition-titlebar">
+            <span class="exhibition-titlebar-title">Chat with Ranran's AI agent</span>
+            <span class="exhibition-titlebar-by">Ranran Li</span>
+        </a>
+    </nav>
 
     <main id="talk" class="talk-main">
         <header class="talk-intro">
@@ -90,24 +143,8 @@
         </div>
     </main>
 
-    <!-- Footer part -->
-    <footer class="glass-panel max-w-screen-lg text-white py-6 mx-auto mt-16">
-        <div class="container mx-auto px-2 flex flex-col items-center text-center">
-            <p class="text-sm uppercase">Ranran Li &dash; 2026 &copy;</p>
-            <p class="mt-3 text-sm text-gray-400 leading-relaxed">
-                「遵循热爱，承担使命，被自由意志铸造的生命将不断演化，生生不息」
-            </p>
-            <p class="mt-1 text-sm text-gray-400 italic leading-relaxed max-w-xl">
-                “Follow your passion, shoulder your mission; a life forged by free will
-            </p>
-            <p class="mt-1 text-sm text-gray-400 italic leading-relaxed max-w-xl">
-                will keep evolving, endlessly and ceaselessly.”
-            </p>
-        </div>
-    </footer>
 
     <script src="../script/starry-sky.js?v=20261012"></script>
-    <script src="../script/navbar.js?v=20261011"></script>
     <script src="https://futureranran.vercel.app/ranran-ii.js" defer></script>
 </body>
 
