@@ -1,11 +1,11 @@
 {
   "version": 1,
   "baseline": "2026-10-24",
-  "checked": "2026-12-12T12:58:43Z",
+  "checked": "2026-12-13T08:41:20Z",
   "status": {
     "state": "ok"
   },
-  "noteCount": 117,
+  "noteCount": 119,
   "schedule": "Claude checks your RedNote likes, collections and “AI prompts” board once a week, through its browser on your computer, installs new agent skills it has read and found safe, and keeps the Learn skills and Coordinate agents guides up to date.",
   "everyDays": 7,
   "scan": "most recent 790 likes and all 170 collected notes on 24 October 2026; showcases, news and general lists are left out",
@@ -3636,6 +3636,32 @@
           "title": "一句话用6.3Astra生成的雪地飞车视频！🥹",
           "author": "鲨鱼小豆（AI版）",
           "date": "2026-12-12"
+        },
+        {
+          "id": "6b1d2125000000000d031bf6",
+          "title": "GPT6.3 Astra简直是个视频模型啊啊啊！",
+          "author": "林可link",
+          "date": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "corporate-headshot-prompt",
+      "name": "Professional headshot from a selfie",
+      "kind": "prompts",
+      "summary": "ChatGPT image prompt turning any portrait into a polished corporate-style headshot.",
+      "link": "",
+      "prompts": [
+        "Convert the uploaded portrait into an American-style professional headshot in corporate photography style, while preserving the original person's facial features and identity.\nRequirements: half-body portrait, blue textured studio background, soft natural studio lighting, high-definition clarity, realistic skin tones, clean and elegant composition.\nThe person should wear a sleeveless grey dress, minimalist and elegant design, modern and professional style.\nExpression should be relaxed, confident, and natural with bright, engaging eyes and a genuine smile.\nKeep sharp focus on the face, with a slightly blurred background for depth, overall polished and professional."
+      ],
+      "confidence": "high",
+      "found": "2026-12-13",
+      "sources": [
+        {
+          "id": "6b124b4b000000000f032098",
+          "title": "Chat老师让我无痛拥有高智证件照😝",
+          "author": "只是一个地球人",
+          "date": "2026-12-04"
         }
       ]
     }
