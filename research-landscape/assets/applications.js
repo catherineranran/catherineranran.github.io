@@ -360,6 +360,7 @@
     if (f) f.focus({ preventScroll: true });
   }
   function popFoot() {
+    if (!pop.col) return;  // a re-render can close the popover (see reanchor)
     var n = state.sel[pop.col.k].size;
     popEl.querySelector('.col-pop-n').textContent = n ? n + ' selected' : 'Showing all';
     popEl.querySelector('[data-act="clear"]').disabled = !n;
@@ -377,6 +378,13 @@
     pop.anchor = document.querySelector('[data-filter="' + pop.col.id + '"]');
     if (!pop.anchor) { closePop(false); return; }
     pop.anchor.setAttribute('aria-expanded', 'true');
+    // a re-render (e.g. the row of filter chips appearing) can push the column header out of view: bring it back
+    // instead of letting place() close the popover; not on phones, where the popover is a bottom sheet
+    var r = pop.anchor.getBoundingClientRect();
+    if (window.innerWidth > 560 && (r.top < 0 || r.bottom > window.innerHeight)) {
+      var d = r.top < 0 ? r.top - 12 : r.bottom - window.innerHeight + 12, root = document.documentElement, sb = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto'; window.scrollBy(0, d); root.style.scrollBehavior = sb;  // instant: the page scrolls smoothly by default
+    }
     place();
   }
   function place() {
