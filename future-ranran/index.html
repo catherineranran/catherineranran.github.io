@@ -22,7 +22,7 @@
             width: 100%;
             max-width: 840px;
             margin: 0 auto;
-            padding: clamp(2.25rem, 6vw, 4rem) 16px 0;
+            padding: clamp(2.25rem, 6vw, 4rem) 16px clamp(3rem, 8vw, 5rem);
         }
         .talk-intro { text-align: center; margin-bottom: 1.75rem; }
         .talk-intro h1 {
@@ -141,11 +141,19 @@
                 <a href="mailto:future.ranran@gmail.com">future.ranran@gmail.com</a>.
             </p>
         </div>
+
+        <!-- 留言板: research ideas (left) and ideas for new functions (right), drawn by ranran-ii-boards.js.
+             The "Export this chat" button above them comes from ranran-ii.js. -->
+        <div class="rr2-boards">
+            <section data-rr2-board="research"></section>
+            <section data-rr2-board="features"></section>
+        </div>
     </main>
 
 
     <script src="../script/starry-sky.js?v=20261012"></script>
     <script src="https://futureranran.vercel.app/ranran-ii.js" defer></script>
+    <script src="https://futureranran.vercel.app/ranran-ii-boards.js" defer></script>
 </body>
 
 </html>
