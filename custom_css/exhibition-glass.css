@@ -350,3 +350,19 @@
     letter-spacing: 0.02em;
     opacity: 0.9;
 }
+
+/* Hidden rants, decrypted only on Ranran's own browser (see tools/rants-hide.mjs):
+   dashed amber edge and a small badge, so they are never mistaken for public ones. */
+.exhibition-page .exhibition-sticker.is-hidden-rant {
+    border: 1px dashed rgba(251, 191, 36, 0.55);
+    background: linear-gradient(180deg, rgba(251, 191, 36, 0.09), rgba(251, 191, 36, 0.025));
+}
+.exhibition-page .exhibition-hidden-badge {
+    margin-left: 0.45rem;
+    padding: 0.05rem 0.45rem;
+    border-radius: 999px;
+    background: rgba(251, 191, 36, 0.18);
+    color: #fde68a;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
