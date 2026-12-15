@@ -1,15 +1,58 @@
 {
   "version": 1,
   "baseline": "2026-10-24",
-  "checked": "2026-12-14T08:41:32Z",
+  "checked": "2026-12-15T08:42:08Z",
   "status": {
     "state": "ok"
   },
-  "noteCount": 119,
+  "noteCount": 122,
   "schedule": "Claude checks your RedNote likes, collections and “AI prompts” board once a week, through its browser on your computer, installs new agent skills it has read and found safe, and keeps the Learn skills and Coordinate agents guides up to date.",
   "everyDays": 7,
   "scan": "most recent 790 likes and all 170 collected notes on 24 October 2026; showcases, news and general lists are left out",
   "items": [
+    {
+      "id": "code-animation-prompts",
+      "name": "Code Animation Prompts",
+      "kind": "skill",
+      "summary": "341 animation style prompts, 98 inspired by Oscar films, for coding HTML animations and MP4s.",
+      "link": "https://github.com/XiaoyeCodes/code-animation-prompts",
+      "install": "`git clone https://github.com/XiaoyeCodes/code-animation-prompts.git`, then in that folder `python scripts/install_skill.py --target claude`; or open the plugin file",
+      "note": "Prompts and instructions are mostly in Chinese. MP4 export needs Python, Playwright and FFmpeg. Free to share, not to sell.",
+      "confidence": "high",
+      "found": "2026-12-15",
+      "img": "/launch/AI-updates/img/code-animation-prompts.webp",
+      "sources": [
+        {
+          "id": "6b1be326000000002903f7e8",
+          "title": "拥有奥斯卡电影审美的开源动画skill",
+          "author": "拜托了谭同学",
+          "date": "2026-12-11"
+        }
+      ],
+      "review": "Reviewed 2026-12-15: no red flags found",
+      "plugin": "2026-12-15"
+    },
+    {
+      "id": "concat",
+      "name": "Concat",
+      "kind": "open-source",
+      "summary": "Free local video editor and CapCut alternative that AI agents can drive through MCP.",
+      "link": "https://github.com/jub0t/Concat",
+      "site": "https://concatapp.com",
+      "install": "Download the app from concatapp.com or GitHub Releases; for agents, its MCP server runs with `concat --mcp`",
+      "note": "The post doesn't name the tool; a comment under it does. Use only the official site or GitHub: lookalike download sites exist.",
+      "confidence": "medium",
+      "found": "2026-12-15",
+      "img": "/launch/AI-updates/img/concat.webp",
+      "sources": [
+        {
+          "id": "6af430840000000009023812",
+          "title": "不花一分钱，让AI替我把片剪完",
+          "author": "慧用OPC大可",
+          "date": "2026-11-11"
+        }
+      ]
+    },
     {
       "id": "inference-sh-skills",
       "name": "inference.sh skills",
@@ -568,6 +611,12 @@
           "title": "GitHub本周暴涨的10个AI项目，建议收藏",
           "author": "AI时倾",
           "date": "2026-10-04"
+        },
+        {
+          "id": "6b1f6cb7000000001203fae9",
+          "title": "地表最强Skill！一定要给AI装上！",
+          "author": "小武哥AI_Channel",
+          "date": "2026-12-14"
         }
       ],
       "img": "https://opengraph.githubassets.com/1/mattpocock/skills",
