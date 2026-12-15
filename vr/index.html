@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Survey video in VR</title>
+    <script>
+        // Short address that survey respondents type into their VR headset's browser:
+        // forwards to Survey Studio's headset page, keeping a code (/vr/?ABCDE) and a
+        // direct video link (#v=…) if there is one.
+        (function () {
+            var q = location.search.replace(/^\?/, '');
+            var code = /^[A-Za-z0-9]{5}$/.test(q) ? '=' + q.toUpperCase() : '';
+            location.replace('/survey-studio/?vr' + code + location.hash);
+        })();
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/survey-studio/?vr"></noscript>
+</head>
+<body>
+    <p><a href="/survey-studio/?vr">Open the survey video page</a></p>
+</body>
+</html>

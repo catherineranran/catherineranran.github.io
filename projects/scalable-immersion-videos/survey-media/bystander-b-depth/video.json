@@ -1,0 +1,25 @@
+{
+  "format": "survey-studio-video/1",
+  "type": "video/mp4",
+  "parts": [
+    "part-1-2eb028ea95.bin",
+    "part-2-c8d06f6ac6.bin",
+    "part-3-fd5338e964.bin",
+    "part-4-8c810ab810.bin"
+  ],
+  "encrypted": true,
+  "bytes": 53718370,
+  "duration": 89,
+  "width": 1440,
+  "height": 2160,
+  "view": "wrap",
+  "span": 180,
+  "fov": 90,
+  "title": "Bystander scenario, 180°, 3D",
+  "depth": {
+    "rows": 720,
+    "near": 0.65,
+    "far": 2.96
+  },
+  "check": "N9aTAb_0xf93MYLki7MMNfUMjuy6WtRTQZ9iz-ovp_gsJ3EoK-KO47r-YYBpdFU"
+}

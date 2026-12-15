@@ -1,0 +1,17 @@
+{
+  "format": "survey-studio-video/1",
+  "type": "video/mp4",
+  "parts": [
+    "part-1-bef150e03a.bin"
+  ],
+  "encrypted": true,
+  "bytes": 845541,
+  "duration": 10,
+  "width": 2048,
+  "height": 2048,
+  "view": "wrap",
+  "span": 180,
+  "fov": 90,
+  "title": "Headset test",
+  "check": "lbJR3u_Yy83NKjIlw336N33SEXhXj1eUvEtjdUwXyn2q8jkMKrBDh7XkZjVZnRw"
+}
