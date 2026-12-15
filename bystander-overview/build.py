@@ -48,9 +48,10 @@ def zotero_index():
 def ris(p):
     out = ["TY  - JOUR", f"TI  - {p['title']}"]
     for name in (p.get("authors_full") or "").replace(" et al.", "").split(", "):
-        if name:
-            parts = name.split()
-            out.append(f"AU  - {parts[-1]}, {' '.join(parts[:-1])}" if len(parts) > 1 else f"AU  - {name}")
+        if name and name != extract.NA:
+            fam = extract.split_display(name)  # keeps particles: "van Gelder"
+            given = name[: len(name) - len(fam)].strip()
+            out.append(f"AU  - {fam}, {given}" if given else f"AU  - {name}")
     if p.get("year"):
         out.append(f"PY  - {p['year']}")
     if p.get("journal") and p["journal"] != extract.NA:
@@ -78,7 +79,17 @@ def main():
     rejected = [c["id"] for c in cands if c["status"] == "reject"]
     remaining = [c for c in cands if c["status"] == "pending"]
 
+    replaced = {}
     for c in accepted:
+        old_id = c.pop("replaces", None)
+        old = next((p for p in data["papers"] if p["id"] == old_id), None)
+        if old:  # journal version of a preprint already listed: keep its key/Zotero/theme decisions
+            for k in ("key", "zotero", "in_zotero_before", "theme"):
+                if old.get(k):
+                    c[k] = old[k]
+            c["refs"] = sorted(set(c.get("refs") or []) | set(old.get("refs") or []))
+            c["merged"] = (old.get("merged") or []) + [old_id]
+            replaced[old_id] = c["id"]
         for k in ("status", "query", "found"):
             c.pop(k, None)
         c["strand"] = extract.THEME_STRAND[c["theme"]]
@@ -87,6 +98,14 @@ def main():
         c.setdefault("in_zotero_before", False)
         c.setdefault("findings_source", "abstract" if c.get("findings") != extract.NA else extract.NA)
         data["papers"].append(c)
+    if replaced:
+        data["papers"] = [p for p in data["papers"] if p["id"] not in replaced]
+        for p in data["papers"]:
+            if p.get("refs"):
+                p["refs"] = sorted({replaced.get(r, r) for r in p["refs"]} - {p["id"]})
+        with open(EXCLUDED, "a") as f:
+            for o, n in replaced.items():
+                f.write(f"{o}  # duplicate of {n} (preprint replaced by the published version)\n")
     if accepted:
         data["meta"]["updated"] = today
 
@@ -101,7 +120,7 @@ def main():
 
     if rejected:
         old = open(EXCLUDED).read() if os.path.exists(EXCLUDED) else "# reviewed and off-topic\n"
-        have = set(old.split())
+        have = {l.split("#")[0].strip() for l in old.splitlines()}
         with open(EXCLUDED, "a") as f:
             for r in rejected:
                 if r not in have:

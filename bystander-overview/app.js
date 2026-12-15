@@ -201,6 +201,8 @@
     P.forEach((p) => (p._on = match(p)));
     filtered = P.filter((p) => p._on); state.page = 0;
     $("#count").textContent = `${fmt(filtered.length)} of ${fmt(P.length)} papers`;
+    const td = state.theme && THEME[state.theme].desc;
+    $("#theme-desc").hidden = !td; $("#theme-desc").textContent = td ? `${THEME[state.theme].label}: ${td}` : "";
     renderTable(); draw();
   }
 
@@ -327,6 +329,7 @@
     filtered.sort((a, b) => {
       let x = a[k], y = b[k];
       if (k === "theme") { x = THEME[a.theme].label; y = THEME[b.theme].label; }
+      if (k === "authors") { x = a.author_sort || a.authors; y = b.author_sort || b.authors; }
       if (x == null || x === NA) return 1; if (y == null || y === NA) return -1;
       if (typeof x === "string") return x.localeCompare(y) * d;
       return ((x > y) - (x < y)) * d || (b.cites || 0) - (a.cites || 0);

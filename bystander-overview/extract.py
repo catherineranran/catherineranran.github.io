@@ -5,6 +5,7 @@ abstract. A field that the abstract does not state is set to "n/a"; nothing is
 inferred beyond the text. Standard library only.
 """
 import re
+import unicodedata
 
 NA = "n/a"
 
@@ -377,18 +378,229 @@ def discipline(venue, field):
     return f or NA
 
 
-def short_authors(names):
-    fam = [n.split()[-1] if n else "?" for n in names]
-    if not fam:
-        return NA
-    if len(fam) == 1:
-        return fam[0]
-    if len(fam) == 2:
-        return fam[0] + " & " + fam[1]
-    return fam[0] + " et al."
+# ---------- author names ----------
+# Family names keep their particles (van Gelder, de Gelder, van der Ploeg, Di Nucci).
+# Order of sources: Crossref "family" field (when the DOI has one), then the
+# OpenAlex raw author name in "Family, Given" form, then a particle-aware split of
+# the OpenAlex display name. Names in all capitals are put in normal case.
+PARTICLES = {"van", "von", "der", "den", "de", "del", "della", "delle", "di", "da", "dal", "dos", "das", "do",
+             "du", "la", "le", "lo", "ter", "ten", "te", "zu", "vom", "zur", "dei", "degli", "het", "van't", "'t", "op", "in", "y"}
 
 
-def record_from_openalex(w, cls=None, theme=None):
+def _plain(s):
+    return "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c)).lower()
+
+
+def fixcase(s):
+    def w(t):
+        letters = [c for c in t if c.isalpha()]
+        if len(letters) >= 2 and all(c.isupper() for c in letters):
+            return "-".join(x[:1].upper() + x[1:].lower() if x else x for x in t.split("-"))
+        return t
+    return " ".join(w(t) for t in (s or "").split(" ")).replace("i\u0307", "i")
+
+
+def split_display(n):
+    t = n.split()
+    if not t:
+        return "?"
+    i = len(t) - 1
+    while i > 1 and _plain(t[i - 1]) in PARTICLES:
+        i -= 1
+    return " ".join(t[i:])
+
+
+def norm_display(n):
+    """'Carlisle, Riley' -> ('Riley Carlisle', 'Carlisle'); 'Jean-Louis van Gelder' -> (same, None)."""
+    n = (n or "").strip()
+    if "," in n:
+        f, g = [x.strip() for x in n.split(",", 1)]
+        if f and g and not re.search(r"ph\.?d|dba|\bmd\b|\bjr", g.lower()):
+            return fixcase(g + " " + f), fixcase(f)
+        n = f
+    return fixcase(n), None
+
+
+def _respell(fam, dt):
+    """Use the display-name spelling (accents, capitals) when it is the same name.
+    Hyphens follow the given family name."""
+    fam = unicodedata.normalize("NFC", fam)
+    D = unicodedata.normalize("NFC", " ".join(dt))
+    key = _plain(fam.replace("-", " "))
+    n = len(fam)
+    for s in range(0, len(D) - n + 1):
+        if s and D[s - 1] not in " -":
+            continue
+        seg = D[s:s + n]
+        if _plain(seg.replace("-", " ")) == key and (s + n == len(D) or D[s + n] in " -"):
+            return fixcase("".join(fc if fc in " -" else sc for sc, fc in zip(seg, fam)))
+    return fam
+
+
+def _crossref_family(a, disp):
+    fam = re.sub(r"\s+", " ", (a.get("family") or "").strip())
+    if not fam or "," in fam:
+        return None
+    g = (a.get("given") or "").split()
+    pre = []
+    while g and _plain(g[-1]) in PARTICLES and g[-1][:1].islower():
+        pre.insert(0, g.pop())
+    if pre:
+        fam = " ".join(pre) + " " + fam
+    dt, ft = disp.split(), fam.split()
+    if dt and _plain(ft[0]) not in PARTICLES:
+        idx = [k for k, x in enumerate(dt) if _plain(x) == _plain(ft[-1])]
+        if idx:
+            k = idx[-1] - len(ft) + 1
+            pre = []
+            while k - 1 > 0 and _plain(dt[k - 1]) in PARTICLES:
+                pre.insert(0, dt[k - 1]); k -= 1
+            if pre:
+                fam = " ".join(pre) + " " + fam
+    ft = fam.split()
+    while len(ft) > 1 and re.match(r"^[A-Za-z]\.?$", ft[0]):
+        ft = ft[1:]
+    if len(ft) > 1 and dt and (_plain(dt[0]) in [_plain(x) for x in ft] or any(re.match(r"^[A-Z]\.$", x) for x in ft)):
+        return None  # Crossref put given names into the family field
+    return " ".join(ft)
+
+
+def family_name(disp, raw="", crossref=None, i=0):
+    """Family name for one author. disp is already normalised (see norm_display)."""
+    dt = disp.split()
+    for a in ([crossref[i]] if crossref and i < len(crossref) else []) + [a for j, a in enumerate(crossref or []) if j != i]:
+        fm = _crossref_family(a, disp)
+        if not fm:
+            continue
+        toks = [_plain(x) for x in fm.replace("-", " ").split()]
+        key = " ".join(toks)
+        dw = _plain(disp).split()  # display words; hyphenated words stay whole
+        tail = any(" ".join(dw[-m:]).replace("-", " ") == key for m in range(1, len(dw) + 1))
+        head = any(" ".join(dw[:m]).replace("-", " ") == key for m in range(1, len(dw)))  # family first: "Sun Ping"
+        if head and not tail and caps_family(raw) and caps_family(raw) != toks[0]:
+            head = False
+        if tail or head:
+            fm = _respell(fm, dt)
+            k = len(fm.split())
+            if k > 1 and _plain(fm.split()[0]) not in PARTICLES:
+                idx = [s for s in range(len(dt)) if _plain(" ".join(dt[s:s + k]).replace("-", " ")) == _plain(fm.replace("-", " "))]
+                if idx and idx[0] > 0 and all(re.match(r"^[A-Z]\.?$", x) for x in dt[:idx[0]]):
+                    break  # "D. Lynn Hawkins": Lynn is a given name
+            return fixcase(fm)
+    return _raw_or_split(disp, raw)
+
+
+def caps_family(raw):
+    """In 'ZHOU Yanyun' or 'Fatih ARSLAN' the all-capitals token is the family name."""
+    t = (raw or "").split()
+    caps = [x for x in t if len([c for c in x if c.isalpha()]) >= 2 and x.isupper()]
+    return _plain(caps[0]) if len(caps) == 1 and len(t) > 1 else ""
+
+
+def _raw_or_split(disp, raw):
+    dt = disp.split()
+    if raw and "," in raw:
+        rf = raw.split(",")[0].strip()
+        rt = [_plain(x) for x in rf.split()]
+        if rf and dt and rt[-1] in _plain(disp).replace("-", " ").split() + [_plain(dt[-1])] and len(rt) <= 3 and (len(rt) == 1 or _plain(dt[0]) not in rt):
+            return _respell(fixcase(rf), dt)
+    return split_display(disp)
+
+
+def author_fields(authorships, crossref=None):
+    """authors (short), authors_full and author_sort from OpenAlex authorships (+ Crossref authors)."""
+    disp, fams = [], []
+    for i, au in enumerate(authorships or []):
+        name = (au.get("author") or {}).get("display_name") or au.get("raw_author_name") or ""
+        if not name.strip():
+            continue
+        d, comma_fam = norm_display(name)
+        disp.append(d)
+        if len(fams) < 3:
+            fams.append(comma_fam or family_name(d, au.get("raw_author_name") or "", crossref, i))
+    if not fams:
+        return NA, NA, ""
+    short = fams[0] if len(disp) == 1 else (fams[0] + " & " + fams[1] if len(disp) == 2 else fams[0] + " et al.")
+
+    def sk(f):
+        t = f.split()
+        while len(t) > 1 and _plain(t[0]) in PARTICLES:
+            t = t[1:]
+        return _plain(" ".join(t))
+    full = ", ".join(disp[:12]) + (" et al." if len(disp) > 12 else "")
+    return short, full, " ".join(sk(f) for f in fams)
+
+
+def crossref_work(doi):
+    """Crossref record for a DOI, or None. Plain anonymous request; no e-mail address is sent."""
+    import urllib.request, urllib.parse, json
+    try:
+        req = urllib.request.Request("https://api.crossref.org/works/" + urllib.parse.quote(doi),
+                                     headers={"User-Agent": "bystander-overview-update/1.0"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)["message"]
+    except Exception:
+        return None
+
+
+def _dp(x):
+    try:
+        return [int(v) for v in x["date-parts"][0] if v]
+    except Exception:
+        return []
+
+
+PREPRINT_PREFIXES = ("10.21428/", "10.31234/", "10.31235/", "10.31219/", "10.17605/", "10.2139/", "10.5281/",
+                     "10.21203/", "10.48550/", "10.2196/preprints", "10.20944/", "10.1101/", "10.32942/", "10.35542/")
+
+
+def is_preprint_doi(doi):
+    return (doi or "").lower().startswith(PREPRINT_PREFIXES)
+
+
+def published_doi(cr):
+    """Journal DOI that a preprint record points to (Crossref relation), or None."""
+    rel = (cr or {}).get("relation") or {}
+    for k in ("is-preprint-of", "is-version-of"):
+        for x in rel.get(k, []):
+            if x.get("id-type") == "doi" and not is_preprint_doi(x.get("id")):
+                return x["id"].lower()
+    return None
+
+
+def _iso(d):
+    return "-".join("%02d" % v if i else str(v) for i, v in enumerate(d))
+
+
+def _today():
+    import datetime
+    return datetime.date.today().isoformat()
+
+
+def citation_year(cr, fallback, today=None):
+    """Year as cited: the journal issue year (Crossref published-print), else Crossref issued,
+    else OpenAlex. OpenAlex often gives the online-first or preprint year instead.
+    A date still in the future (an issue announced for next year) is not used."""
+    today = today or _today()
+    for k in ("published-print", "issued"):
+        d = _dp((cr or {}).get(k))
+        if d and _iso(d) <= today:
+            return d[0]
+    return fallback
+
+
+def first_date(cr, fallback, today=None):
+    """Date the published version first appeared (Crossref issued), used for "New this week" order.
+    Replaces an OpenAlex date that is older than the published version (a preprint date)."""
+    today = today or _today()
+    d = _dp((cr or {}).get("issued"))
+    if not d or _iso(d) > today:
+        return fallback
+    iso = _iso(d)
+    return iso if not fallback or fallback[:4] < iso[:4] else fallback
+
+
+def record_from_openalex(w, cls=None, theme=None, cr=None):
     """Turn an OpenAlex work into a papers.json record (without Zotero key / links)."""
     t = w.get("title") or w.get("display_name") or ""
     a = abstract_text(w.get("abstract_inverted_index"))
@@ -402,18 +614,27 @@ def record_from_openalex(w, cls=None, theme=None):
     venue = src.get("display_name") or ""
     topic = (w.get("primary_topic") or (w.get("topics") or [None])[0] or {})
     field = ((topic or {}).get("field") or {}).get("display_name", "")
-    names = [(au.get("author") or {}).get("display_name", "") for au in (w.get("authorships") or [])]
     doi = (w.get("doi") or "").replace("https://doi.org/", "")
-    year = w.get("publication_year")
+    if cr is None and doi:
+        cr = crossref_work(doi)
+    preprint_doi = None
+    if is_preprint_doi(doi) and published_doi(cr):
+        # OpenAlex often files the journal article under its preprint DOI (CrimRxiv, PsyArXiv, SSRN)
+        pub = crossref_work(published_doi(cr))
+        if pub:
+            preprint_doi, doi, cr = doi, published_doi(cr), pub
+    short, full, sortkey = author_fields(w.get("authorships"), (cr or {}).get("author"))
+    year = citation_year(cr, w.get("publication_year"))
     return {
         "id": w["id"].split("/")[-1],
         "doi": doi or None,
         "url": ("https://doi.org/" + doi) if doi else (loc.get("landing_page_url") or w["id"]),
         "title": t,
         "year": year,
-        "date": w.get("publication_date"),
-        "authors": short_authors(names),
-        "authors_full": ", ".join(names[:12]) + (" et al." if len(names) > 12 else ""),
+        "date": first_date(cr, w.get("publication_date")),
+        "authors": short,
+        "authors_full": full,
+        "author_sort": sortkey,
         "journal": venue or NA,
         "discipline": discipline(venue, field),
         "type": paper_type(t, a, w.get("type")),
@@ -428,4 +649,5 @@ def record_from_openalex(w, cls=None, theme=None):
         "key": False,
         "zotero": None,
         "refs_oa": [r.split("/")[-1] for r in (w.get("referenced_works") or [])],
+        **({"preprint_doi": preprint_doi} if preprint_doi else {}),
     }

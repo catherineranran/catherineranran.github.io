@@ -113,9 +113,13 @@ def main():
 
     data = json.load(open(PAPERS))
     have_ids = {p["id"] for p in data["papers"]}
-    have_doi = {(p.get("doi") or "").lower() for p in data["papers"] if p.get("doi")}
+    have_doi = {(p.get(k) or "").lower() for p in data["papers"] for k in ("doi", "preprint_doi") if p.get(k)}
     have_title = {norm_title(p["title"]) for p in data["papers"]}
-    excluded = {l.strip() for l in open(EXCLUDED) if l.strip() and not l.startswith("#")} \
+    # preprints in papers.json, by title: a later journal version replaces them (see build.py)
+    preprints = {norm_title(p["title"]): p["id"] for p in data["papers"]
+                 if extract.is_preprint_doi(p.get("doi")) or re.search(r"preprint|rxiv|ssrn|proceedings",
+                                                                        (p.get("journal") or "").lower())}
+    excluded = {l.split("#")[0].strip() for l in open(EXCLUDED) if l.split("#")[0].strip()} \
         if os.path.exists(EXCLUDED) else set()
     cands = json.load(open(CAND_JSON)) if os.path.exists(CAND_JSON) else []
     cand_ids = {c["id"] for c in cands}
@@ -130,12 +134,19 @@ def main():
             for w in res:
                 wid = w["id"].split("/")[-1]
                 doi = (w.get("doi") or "").replace("https://doi.org/", "").lower()
+                nt = norm_title(w.get("title"))
+                replaces = preprints.get(nt) if (doi and not extract.is_preprint_doi(doi)
+                                                 and (w.get("type") == "article")) else None
                 if wid in have_ids or wid in excluded or wid in cand_ids or (doi and doi in have_doi) \
-                        or norm_title(w.get("title")) in have_title:
+                        or (nt in have_title and not replaces):
                     continue
                 rec = extract.record_from_openalex(w)
                 if rec is None:
                     continue
+                if (rec.get("doi") or "").lower() in have_doi:
+                    continue  # the journal version of a preprint we already list
+                if replaces:
+                    rec["replaces"] = replaces
                 rec["refs"] = [r for r in rec.pop("refs_oa") if r in have_ids]
                 rec.update({"status": "pending", "query": label, "found": today, "key": False})
                 kept.append(rec)
@@ -161,7 +172,9 @@ def write_md(cands):
              "`key: true`), then run `python3 build.py`.", ""]
     for c in sorted(cands, key=lambda c: (c["status"] != "pending", c["theme"], -(c.get("cites") or 0))):
         lines.append(f"- [{c['status']}] **{c['title']}** - {c['authors']} ({c['year']}), *{c['journal']}*. "
-                     f"Theme: {themes.get(c['theme'], c['theme'])}. {c['url']} `{c['id']}`")
+                     f"Theme: {themes.get(c['theme'], c['theme'])}. {c['url']} `{c['id']}`"
+                     + (f" (published version of `{c['replaces']}`; accepting it replaces that record)"
+                        if c.get("replaces") else ""))
         if c.get("findings") and c["findings"] != extract.NA:
             lines.append(f"  - {c['findings']}")
     open(CAND_MD, "w").write("\n".join(lines) + "\n")

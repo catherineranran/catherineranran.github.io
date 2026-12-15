@@ -237,3 +237,10 @@ W7242271657
 W7245664597
 W7245678313
 W7247417205
+W7214241737  # duplicate of W4394716647 (preprint/proceedings/repository copy)
+W4200509594  # duplicate of W4286208825 (preprint/proceedings/repository copy)
+W4286622202  # duplicate of W4280529538 (preprint/proceedings/repository copy)
+W7169601822  # duplicate of W7212262126 (preprint/proceedings/repository copy)
+W4400444548  # duplicate of W4414303475 (preprint/proceedings/repository copy)
+W2105978242  # duplicate of W4205102978 (preprint/proceedings/repository copy)
+W7127222496  # duplicate of W4414338027 (preprint/proceedings/repository copy)
