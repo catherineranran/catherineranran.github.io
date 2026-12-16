@@ -1,15 +1,78 @@
 {
   "version": 1,
   "baseline": "2026-10-24",
-  "checked": "2026-12-15T08:42:08Z",
+  "checked": "2026-12-16T08:42:22Z",
   "status": {
     "state": "ok"
   },
-  "noteCount": 122,
+  "noteCount": 124,
   "schedule": "Claude checks your RedNote likes, collections and “AI prompts” board once a week, through its browser on your computer, installs new agent skills it has read and found safe, and keeps the Learn skills and Coordinate agents guides up to date.",
   "everyDays": 7,
   "scan": "most recent 790 likes and all 170 collected notes on 24 October 2026; showcases, news and general lists are left out",
   "items": [
+    {
+      "id": "tailremote",
+      "name": "TailRemote",
+      "kind": "open-source",
+      "summary": "Half-megabyte remote desktop: control your computer from any browser, no viewer app needed.",
+      "link": "https://github.com/LewisOrton/tailremote",
+      "site": "https://tailremote.com",
+      "stars": 2506,
+      "install": "Download the Mac, Windows or Linux installer from GitHub Releases, then open its link or scan the QR code on your other device",
+      "note": "Mac host needs Apple Silicon. Away from home it needs Tailscale with HTTPS certificates on. Use the official installer; the post warns that hand-made command-line links broke self-update.",
+      "confidence": "high",
+      "found": "2026-12-16",
+      "img": "/launch/AI-updates/img/tailremote.webp",
+      "sources": [
+        {
+          "id": "6b1fae43000000002a00ed2d",
+          "title": "TailRemote：半兆开源远控直连",
+          "author": "硬核星榜",
+          "date": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "freefall-mac-agent",
+      "name": "Freefall (Mac agent)",
+      "kind": "open-source",
+      "summary": "Open-source Skydive alternative: talk, and it clicks around your Mac, with any AI model.",
+      "link": "https://github.com/walidboulanouar/freefall",
+      "site": "https://walidboulanouar.github.io/freefall/",
+      "install": "Download the DMG from GitHub Releases and start in Dry-run mode; for Claude Code, `claude mcp add freefall -- freefall mcp`",
+      "note": "Streams your screen and voice to the model you pick. Not signed with an Apple Developer ID yet. The post names Freefall but gives no link; several projects share the name.",
+      "confidence": "medium",
+      "found": "2026-12-16",
+      "img": "/launch/AI-updates/img/freefall-mac-agent.webp",
+      "sources": [
+        {
+          "id": "6b214e44000000000f0298b1",
+          "title": "软件已死！OpenAI发布30分钟就被人做出开源版，Skydive护城河蒸发",
+          "author": "赛博吴同学",
+          "date": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "openai-skydive",
+      "name": "OpenAI Skydive",
+      "kind": "web-tool",
+      "summary": "ChatGPT operates your Mac in real time from spoken or typed requests.",
+      "link": "https://openai.com/index/meet-skydive/",
+      "install": "Built into the ChatGPT desktop app for macOS, for Pro users",
+      "note": "At launch (14 December 2026) not available in the EEA, UK or Switzerland, so not in Germany yet.",
+      "confidence": "high",
+      "found": "2026-12-16",
+      "img": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fopenai.com%2Findex%2Fmeet-skydive%2F?w=960&h=540",
+      "sources": [
+        {
+          "id": "6b214e44000000000f0298b1",
+          "title": "软件已死！OpenAI发布30分钟就被人做出开源版，Skydive护城河蒸发",
+          "author": "赛博吴同学",
+          "date": "2026-12-15"
+        }
+      ]
+    },
     {
       "id": "code-animation-prompts",
       "name": "Code Animation Prompts",
@@ -4003,6 +4066,12 @@
       "title": "一张草图，Claude变出咖啡馆",
       "author": "咕噜咕噜886",
       "date": "2026-12-13"
+    },
+    {
+      "id": "6b1cf826000000000e002b76",
+      "title": "vibecoding新年礼物｜“把回忆装进时间胶囊”",
+      "author": "布鲁布鲁托Pluto",
+      "date": "2026-12-12"
     }
   ]
 }
