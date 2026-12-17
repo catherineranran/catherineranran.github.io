@@ -1,15 +1,140 @@
 {
   "version": 1,
   "baseline": "2026-10-24",
-  "checked": "2026-12-16T08:42:22Z",
+  "checked": "2026-12-17T10:50:51Z",
   "status": {
     "state": "ok"
   },
-  "noteCount": 124,
+  "noteCount": 130,
   "schedule": "Claude checks your RedNote likes, collections and “AI prompts” board once a week, through its browser on your computer, installs new agent skills it has read and found safe, and keeps the Learn skills and Coordinate agents guides up to date.",
   "everyDays": 7,
   "scan": "most recent 790 likes and all 170 collected notes on 24 October 2026; showcases, news and general lists are left out",
   "items": [
+    {
+      "id": "motionsites-web-builder",
+      "name": "MotionSites Web Builder",
+      "kind": "skill",
+      "summary": "Builds cinematic landing pages from 16 real designs, then screenshots and fixes its own work.",
+      "link": "https://github.com/Motionsites-AI/claude-skill",
+      "site": "https://motionsites.ai",
+      "install": "`/plugin marketplace add Motionsites-AI/claude-skill`, then `/plugin install motionsites-web-builder@motionsites`; or open the plugin file",
+      "note": "Free sample: 16 designs and 76 background videos; the full library needs a paid MotionSites plan. Pages link to videos on MotionSites’ servers, and Claude adds one MotionSites credit line in chat. The post says 700 sites; its name came from a comment.",
+      "confidence": "medium",
+      "found": "2026-12-17",
+      "img": "/launch/AI-updates/img/motionsites-web-builder.webp",
+      "sources": [
+        {
+          "id": "6b20eb97000000000d039c93",
+          "title": "有人把700个网站打包成了skill",
+          "author": "SUnmy教你玩AI",
+          "date": "2026-12-16"
+        }
+      ],
+      "review": "Reviewed 2026-12-17: no red flags found",
+      "plugin": "2026-12-17"
+    },
+    {
+      "id": "editroom",
+      "name": "Editroom",
+      "kind": "open-source",
+      "summary": "Tiny free Mac video editor with 4K, color and audio tools; Claude can edit too.",
+      "link": "https://github.com/robbietilton/Editroom",
+      "stars": 2200,
+      "install": "Download the DMG from GitHub Releases and drag Editroom to Applications; connect Claude in Settings › Magic",
+      "note": "Needs macOS 14 or later and an Apple Silicon Mac.",
+      "confidence": "high",
+      "found": "2026-12-17",
+      "img": "/launch/AI-updates/img/editroom.webp",
+      "sources": [
+        {
+          "id": "6b2279b90000000004018ed1",
+          "title": "我把剪映卸载了，换成7.5MB+定制化编辑器",
+          "author": "哈工大AI全栈工程师Peter",
+          "date": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "vibe-trading",
+      "name": "Vibe-Trading",
+      "kind": "open-source",
+      "summary": "Research agent from Hong Kong University that turns finance questions into reports and backtests.",
+      "link": "https://github.com/HKUDS/Vibe-Trading",
+      "site": "https://vibetrading.wiki",
+      "install": "`pip install vibe-trading-ai`, then `vibe-trading init` and `vibe-trading`",
+      "note": "Needs Python 3.11 or later and an AI model provider. It can place live trades if you authorize a broker; paper portfolios avoid that. Not investment advice.",
+      "confidence": "high",
+      "found": "2026-12-17",
+      "img": "https://opengraph.githubassets.com/1/HKUDS/Vibe-Trading",
+      "sources": [
+        {
+          "id": "6b2273e0000000000901b6f7",
+          "title": "演都不演了！港大直接开源交易智能体！",
+          "author": "AI 产品小马",
+          "date": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "toolknit-desktop",
+      "name": "ToolKnit",
+      "kind": "open-source",
+      "summary": "92 desktop tools for PDFs, images, audio and text, plus a no-install web version.",
+      "link": "https://github.com/ZihangDong/toolknit-desktop",
+      "site": "https://toolknit.com",
+      "install": "On a Mac, use the web version at toolknit.com; command line and MCP: `npm install --global @toolknit/cli`",
+      "note": "The desktop app is Windows only. The Chinese README carries an ad for resold GPT accounts; skip that link.",
+      "confidence": "high",
+      "found": "2026-12-17",
+      "img": "/launch/AI-updates/img/toolknit-desktop.webp",
+      "sources": [
+        {
+          "id": "6b11907b000000000b03b9bb",
+          "title": "GitHub又来一个逆天工具箱",
+          "author": "辰辰优选",
+          "date": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "visual-qr-codes",
+      "name": "Visual QR Codes",
+      "kind": "web-tool",
+      "summary": "Free tool that blends your photo or illustration into a working QR code.",
+      "link": "https://visualcodes.aleksandra.design/",
+      "install": "Open the site, upload a picture, paste your link and adjust the dots",
+      "note": "Test the code with your phone before printing it.",
+      "confidence": "high",
+      "found": "2026-12-17",
+      "img": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fvisualcodes.aleksandra.design%2F?w=960&h=540",
+      "sources": [
+        {
+          "id": "6b152bd50000000029012b46",
+          "title": "新收录｜把二维码做成小海报的免费工具",
+          "author": "南京在逃烤鸭（5000粉丝版）",
+          "date": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "firework-studio",
+      "name": "Firework Studio",
+      "kind": "design-resource",
+      "summary": "Curated library of 479 design references, 90 design tools, design skills and a motion dictionary.",
+      "link": "https://studiofirework.com/",
+      "note": "In Chinese, with an English switch.",
+      "confidence": "high",
+      "found": "2026-12-17",
+      "img": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fstudiofirework.com%2F?w=960&h=540",
+      "sources": [
+        {
+          "id": "6b152bd50000000029012b46",
+          "title": "新收录｜把二维码做成小海报的免费工具",
+          "author": "南京在逃烤鸭（5000粉丝版）",
+          "date": "2026-12-06"
+        }
+      ]
+    },
     {
       "id": "tailremote",
       "name": "TailRemote",
@@ -680,6 +805,12 @@
           "title": "地表最强Skill！一定要给AI装上！",
           "author": "小武哥AI_Channel",
           "date": "2026-12-14"
+        },
+        {
+          "id": "6b220b03000000002903dd01",
+          "title": "地表最强skill，一定要给ai装上！",
+          "author": "姚一AI",
+          "date": "2026-12-16"
         }
       ],
       "img": "https://opengraph.githubassets.com/1/mattpocock/skills",
