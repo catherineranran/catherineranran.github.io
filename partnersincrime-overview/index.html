@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Partners in crime: peer influence, cheating together and co-offending. A literature map | Ranran Li</title>
+<meta name="description" content="An interactive map of research on peer selection and influence (social psychology), cheating and dishonesty in pairs and groups, and co-offending and delinquent peers (criminology): knowledge map, timeline and a searchable table of papers.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Partners in crime: peer influence, cheating together and co-offending">
+<meta property="og:description" content="Three traditions, one question: when people break rules together, how much is choosing partners and how much is influence? Papers mapped by theme, year and citation links.">
+<meta property="og:url" content="https://ranranli.net/partnersincrime-overview/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://ranranli.net/partnersincrime-overview/">
+<link rel="icon" href="../assets/icons/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="wrap">
+  <nav class="toplinks" aria-label="Site">
+    <a href="/">← Ranran Li</a>
+    <span class="atlases"><a href="/crim-journals/">Criminology Journal Atlas →</a><a href="/research-landscape/">Research landscape →</a></span>
+  </nav>
+
+  <header>
+    <span class="eyebrow" id="eyebrow">Literature map · peer influence · cheating together · co-offending</span>
+    <h1>Partners in crime: peers, partners and rule-breaking together</h1>
+    <p id="lede">Loading papers…</p>
+  </header>
+
+  <section class="story" aria-labelledby="story-h">
+    <h2 id="story-h">How the field developed</h2>
+    <p class="sub">Most crime in adolescence is committed with others, most cheating experiments can be run with partners, and most friends resemble each other. Three research traditions study this with different tools. Social psychologists ask how people choose friends and how groups change behaviour; behavioural ethicists and experimental economists ask whether people lie more when they lie together; criminologists ask why delinquents have delinquent friends and how co-offenders find each other. Click a milestone to open the paper.</p>
+    <div class="strands">
+      <div class="strand s-psy">
+        <h3><span class="dot"></span>Peers and relationships <small>social and developmental psychology</small></h3>
+        <ol class="miles" data-strand="psy"></ol>
+      </div>
+      <div class="strand s-cheat">
+        <h3><span class="dot"></span>Cheating together <small>behavioural ethics, experimental economics</small></h3>
+        <ol class="miles" data-strand="cheat"></ol>
+      </div>
+      <div class="strand s-crim">
+        <h3><span class="dot"></span>Co-offending and delinquent peers <small>criminology</small></h3>
+        <ol class="miles" data-strand="crim"></ol>
+      </div>
+    </div>
+    <div class="converge" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="question">
+      <span class="eyebrow">Shared open question</span>
+      <p>When people take risks, cheat or offend together, how much of their similarity comes from <strong>choosing</strong> like-minded partners (selection) and how much from what partners <strong>do to each other</strong> in the moment (influence), and which people are most open to that influence?</p>
+      <p class="bridge-note"><span class="dot s-bridge-dot"></span><strong>Bridges:</strong> network studies can separate selection from influence over months, and laboratory games show dishonesty rising in pairs, but neither observes peer influence on real delinquent choices as it happens. The <a href="https://csl.mpg.de/en/projects/peer-dynamics-project">Peer Dynamics (Partners in Crime) project</a> of van Gelder's MAXLab at MPI-CSL builds virtual-reality situations for this (Yikang Zhang, Linda Rosar, Wade Jacobsen, and Frank Weerman and Evelien Hoeben of the NSCR; VR studies preregistered in 2025). Related online and vignette experiments by Zhang and van Gelder already show that people cheat more next to a dishonest peer and pick peers who behave like themselves, and that co-offending history and power in a friendship, more than closeness, predict giving in to a friend's deviant request. A second bridge is the person: self-control, short-term mindsets (van Gelder and Frankenhuis) and susceptibility to peer influence decide who follows the group. Ranran's trait–state work on <a href="/bystander-overview/">bystander intervention</a> asks the same person-by-situation question about intervening; here it would ask who resists or joins a partner's rule-breaking.</p>
+    </div>
+    <figure class="trend">
+      <figcaption>Papers in this map per year, by strand (1960–2026)</figcaption>
+      <div id="trend" role="img" aria-label="Line chart of papers per year by strand"></div>
+    </figure>
+  </section>
+
+  <section class="newweek" aria-labelledby="new-h">
+    <h2 id="new-h">New this week</h2>
+    <p class="sub" id="new-sub"></p>
+    <ul id="newlist" class="newlist"></ul>
+  </section>
+
+  <section class="explore" aria-labelledby="map-h">
+    <h2 id="map-h">Explore</h2>
+    <div class="scope chips" role="group" aria-label="Which papers to show">
+      <button class="chip big" id="scope-key" aria-pressed="true">Key literature <span id="n-key"></span></button>
+      <button class="chip big" id="scope-all" aria-pressed="false">All papers <span id="n-all"></span></button>
+      <span class="scope-note" id="scope-note"></span>
+    </div>
+    <div class="filters" role="group" aria-label="Filters for the map and the table">
+      <div class="chips" id="strandchips" aria-label="Strand"></div>
+      <select id="theme" aria-label="Theme"><option value="">All themes</option></select>
+      <select id="ptype" aria-label="Paper type"><option value="">All types</option></select>
+      <label class="yr">Years <input id="y0" type="number" min="1900" max="2026" value="1940" aria-label="From year"> – <input id="y1" type="number" min="1900" max="2026" value="2026" aria-label="To year"></label>
+      <input type="search" id="q" placeholder="Search title, author, journal, findings" aria-label="Search">
+      <button class="chip" id="reset" type="button">Reset</button>
+      <span class="count" id="count"></span>
+    </div>
+    <p class="theme-desc" id="theme-desc" hidden></p>
+
+    <div class="mapbar">
+      <div class="chips" role="group" aria-label="Map view">
+        <button class="chip" data-view="clusters" aria-pressed="true">Knowledge map</button>
+        <button class="chip" data-view="timeline" aria-pressed="false">Timeline (year × theme)</button>
+      </div>
+      <label class="chk">Citation links <select id="links" aria-label="Citation links">
+        <option value="sel">for the selected paper</option>
+        <option value="key">among key papers</option>
+        <option value="all">all (faint)</option>
+      </select></label>
+      <span class="legend" id="legend"></span>
+    </div>
+    <div class="mapwrap">
+      <canvas id="map" aria-label="Knowledge map: papers as dots clustered by theme, sized by citations. Use the table below for an accessible list."></canvas>
+      <div class="tip" id="tip" hidden></div>
+      <p class="maphint">Dot size = citations (OpenAlex). Ringed dots = key literature. Scroll to zoom, drag to pan, click a dot for details.</p>
+    </div>
+
+    <h2 id="table-h" class="th2">Summary table</h2>
+    <p class="sub">Method, sample and findings are taken from each paper's abstract by rule (findings are verbatim sentences); "n/a" means the abstract does not state it. Click a row for details.</p>
+    <div class="ledger">
+      <table id="tbl">
+        <thead><tr>
+          <th data-k="year" aria-sort="descending"><button>Year</button></th>
+          <th data-k="authors"><button>Authors</button></th>
+          <th data-k="title"><button>Title</button></th>
+          <th data-k="journal"><button>Journal</button></th>
+          <th data-k="discipline"><button>Discipline</button></th>
+          <th data-k="type"><button>Type</button></th>
+          <th data-k="method"><button>Method</button></th>
+          <th data-k="sample"><button>Sample</button></th>
+          <th>Key findings</th>
+          <th data-k="theme"><button>Theme</button></th>
+          <th data-k="cites"><button>Cited</button></th>
+          <th data-k="key"><button>Key</button></th>
+          <th>Links</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="pager"><button class="chip" id="prev">← Previous</button><span id="pageinfo"></span><button class="chip" id="next">Next →</button></div>
+  </section>
+
+  <section class="notes" aria-labelledby="notes-h">
+    <h2 id="notes-h">About this map</h2>
+    <p><strong>Sources.</strong> OpenAlex searches (titles, or titles and abstracts) on peer influence and peer selection, homophily, peer pressure and peer presence, deviant peers and peer contagion, conformity and social norms in rule-breaking, friendships and romantic partners in delinquency, collaborative and group dishonesty, cheating with peers, partners or groups, academic cheating and peers, co-offending and accomplices, delinquent peers and peer effects, differential association and social learning, unstructured socializing, network studies of selection and influence, gangs and group processes, and virtual-reality or experimental studies of peers. To these were added the 250 works most often cited by the relevant search hits, MAXLab and MPI-CSL publications on peers, and classics located through Crossref and fetched by DOI. Two planned searches (online peers; self-control and peers) could not run because the free OpenAlex quota was used up; their topics are covered by the other searches and the named works.</p>
+    <p><strong>Filtering.</strong> Keyword rules (in <code>extract.py</code>) remove other senses of the search words, such as "peer review", "Lie groups", biomedical "partners in crime" and "accomplices", and health-only peer research (smoking, drinking, diet) unless it concerns delinquency. About 260 further hits were removed by hand (<code>excluded.txt</code>). Papers before 2018 need at least 30 citations and papers from 2018–2023 at least 8; papers from 2024 onward and works added by name have no citation floor. Classics are papers before 2018; recent papers are 2018–2026.</p>
+    <p><strong>Themes and key papers.</strong> Themes are assigned by keyword rules on titles and abstracts and corrected by hand for the key papers and for classics without abstracts; a paper sits in one theme only. Key literature means founding works of each theme, meta-analyses and major reviews, field-defining studies in core journals, and the MAXLab and NSCR work this map is built around. Each key paper's DOI, authors, year, title and venue were checked against Crossref. Findings are verbatim sentences from the abstract; "n/a" means the abstract does not state them or there is no abstract. Citation counts and links come from OpenAlex and are incomplete for books and very recent papers.</p>
+    <p id="updated"></p>
+  </section>
+</div>
+
+<aside class="panel" id="panel" hidden aria-labelledby="p-title">
+  <button class="close" id="pclose" aria-label="Close details">×</button>
+  <div id="pbody"></div>
+</aside>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
