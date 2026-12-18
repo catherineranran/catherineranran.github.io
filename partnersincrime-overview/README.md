@@ -25,7 +25,7 @@ The page is built from one file, `papers.json`. To update the page, update that 
 
 All scripts use only the Python standard library and send no e-mail address with any request. Run them from the repository root, for example `python3 partnersincrime-overview/update.py`.
 
-**Page rules (Ranran, 18 Dec 2026).** The page has no "About this map" section, and nothing on it (page text, Bridges note, nav links, text rendered by `app.js`, `papers.json` meta) may link to, cite or mention the bystander map. Weekly updates must keep it that way; papers that study bystanders are fine.
+**Page rules (Ranran, 18 Dec 2026).** The page has no "About this map" section, and nothing on it (page text, Bridges note, nav links, text rendered by `app.js`, `papers.json` meta) may link to, cite or mention the bystander map. Nothing on it may link to Generative Immersion either: not to generative-immersion.com, not to its research landscape, not to the Generative Immersion Journal Atlas (Ranran, 18 Dec 2026). Weekly updates must keep it that way; papers that study bystanders are fine.
 
 ## Weekly procedure
 
