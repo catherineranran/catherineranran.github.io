@@ -108,7 +108,7 @@ body {
 
 .bribe {
   margin: 1rem auto 0;
-  max-width: 38rem;
+  max-width: 40rem;
   font-size: clamp(1.02rem, 2.4vw, 1.18rem);
   color: var(--ink-soft);
   text-wrap: balance;
@@ -376,7 +376,7 @@ h2::after {
 /* ---------- Closing wish ---------- */
 .wish {
   margin: clamp(2.5rem, 6vw, 3.5rem) auto 0;
-  max-width: 34rem;
+  max-width: 42rem;
   text-align: center;
   font-size: 0.88rem;
   font-style: italic;
@@ -404,3 +404,5 @@ h2::after {
   font-size: 0.85rem;
   color: #c3cddb;
 }
+
+.nowrap { white-space: nowrap; }
