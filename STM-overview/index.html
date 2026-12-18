@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Short-term mindsets: antecedents and consequences across the behavioural sciences, a literature map | Ranran Li</title>
+<meta name="description" content="An interactive map of research on short-term mindsets and related constructs (time perspective, future orientation, self-control, delay discounting, present bias, scarcity, life history) in psychology, economics and criminology: knowledge map, timeline and a searchable table of papers.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Short-term mindsets: a literature map">
+<meta property="og:description" content="Psychology, economics and criminology on why people focus on the present: antecedents and consequences of short-term mindsets, mapped by theme, year and citation links.">
+<meta property="og:url" content="https://ranranli.net/STM-overview/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://ranranli.net/STM-overview/">
+<link rel="icon" href="../assets/icons/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="wrap">
+  <nav class="toplinks" aria-label="Site">
+    <a href="/">← Ranran Li</a>
+    <span class="atlases"><a href="/bystander-overview/">Bystander literature map →</a><a href="/crim-journals/">Criminology Journal Atlas →</a><a href="/research-landscape/">Research landscape →</a></span>
+  </nav>
+
+  <header>
+    <span class="eyebrow" id="eyebrow">Literature map · short-term mindsets · time perspective · discounting · self-control</span>
+    <h1>Short-term mindsets: antecedents and consequences</h1>
+    <p id="lede">Loading papers…</p>
+  </header>
+
+  <section class="story" aria-labelledby="story-h">
+    <h2 id="story-h">How the field developed</h2>
+    <p class="sub">Three disciplines have studied the same tendency under different names. Psychologists measured <em>time perspective</em>, <em>future orientation</em> and <em>self-control</em>; economists modelled <em>discounting</em> and <em>present bias</em> and asked how <em>scarcity</em> changes choices; criminologists treated <em>low self-control</em> as a cause of crime. Recent work on <em>short-term mindsets</em> brings these lines together and treats a present focus as a state that responds to harsh and unpredictable environments. Click a milestone to open the paper.</p>
+    <div class="strands">
+      <div class="strand s-psy">
+        <h3><span class="dot"></span>Psychology <small>time perspective, future orientation, self-control</small></h3>
+        <ol class="miles" data-strand="psy"></ol>
+      </div>
+      <div class="strand s-econ">
+        <h3><span class="dot"></span>Economics &amp; decision science <small>discounting, present bias, scarcity</small></h3>
+        <ol class="miles" data-strand="econ"></ol>
+      </div>
+      <div class="strand s-crim">
+        <h3><span class="dot"></span>Criminology <small>self-control theory, short-term mindsets, offending</small></h3>
+        <ol class="miles" data-strand="crim"></ol>
+      </div>
+    </div>
+    <div class="converge" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="question">
+      <span class="eyebrow">Shared open question</span>
+      <p>Is a focus on the present a stable <strong>trait</strong>, a failure of <strong>self-regulation</strong>, or a <strong>state</strong> calibrated to harsh and unpredictable environments, and which of its antecedents and consequences can be changed?</p>
+      <p class="bridge-note"><span class="dot s-bridge-dot"></span><strong>Bridges:</strong> life-history and evolutionary accounts of harsh and unpredictable environments (Ellis, Frankenhuis, Nettle and colleagues), and research on the <em>future self</em>, including the MAXLab's vividness, virtual-reality and smartphone interventions with adolescents and convicted offenders (van Gelder and colleagues). Short-Term Mindsets Theory (van Gelder &amp; Frankenhuis, 2024; van Gelder, Li, Wiechert &amp; Frankenhuis, 2025) separates time perspective from self-regulatory ability. Li, de Vries and van Gelder (2026) place short-term mindsets in a person–situation framework of delinquency, as the proximal state through which traits and situations affect behaviour.</p>
+    </div>
+    <figure class="trend">
+      <figcaption>Papers in this map per year, by strand (1965–2026)</figcaption>
+      <div id="trend" role="img" aria-label="Line chart of papers per year by strand"></div>
+    </figure>
+  </section>
+
+  <section class="newweek" aria-labelledby="new-h">
+    <h2 id="new-h">New this week</h2>
+    <p class="sub" id="new-sub"></p>
+    <ul id="newlist" class="newlist"></ul>
+  </section>
+
+  <section class="explore" aria-labelledby="map-h">
+    <h2 id="map-h">Explore</h2>
+    <div class="scope chips" role="group" aria-label="Which papers to show">
+      <button class="chip big" id="scope-key" aria-pressed="true">Key literature <span id="n-key"></span></button>
+      <button class="chip big" id="scope-all" aria-pressed="false">All papers <span id="n-all"></span></button>
+      <span class="scope-note" id="scope-note"></span>
+    </div>
+    <div class="filters" role="group" aria-label="Filters for the map and the table">
+      <div class="chips" id="strandchips" aria-label="Strand"></div>
+      <select id="theme" aria-label="Theme"><option value="">All themes</option></select>
+      <select id="ptype" aria-label="Paper type"><option value="">All types</option></select>
+      <label class="yr">Years <input id="y0" type="number" min="1900" max="2026" value="1960" aria-label="From year"> – <input id="y1" type="number" min="1900" max="2026" value="2026" aria-label="To year"></label>
+      <input type="search" id="q" placeholder="Search title, author, journal, findings" aria-label="Search">
+      <button class="chip" id="reset" type="button">Reset</button>
+      <span class="count" id="count"></span>
+    </div>
+    <p class="theme-desc" id="theme-desc" hidden></p>
+
+    <div class="mapbar">
+      <div class="chips" role="group" aria-label="Map view">
+        <button class="chip" data-view="clusters" aria-pressed="true">Knowledge map</button>
+        <button class="chip" data-view="timeline" aria-pressed="false">Timeline (year × theme)</button>
+      </div>
+      <label class="chk">Citation links <select id="links" aria-label="Citation links">
+        <option value="sel">for the selected paper</option>
+        <option value="key">among key papers</option>
+        <option value="all">all (faint)</option>
+      </select></label>
+      <span class="legend" id="legend"></span>
+    </div>
+    <div class="mapwrap">
+      <canvas id="map" aria-label="Knowledge map: papers as dots clustered by theme, sized by citations. Use the table below for an accessible list."></canvas>
+      <div class="tip" id="tip" hidden></div>
+      <p class="maphint">Dot size = citations (OpenAlex). Ringed dots = key literature. Scroll to zoom, drag to pan, click a dot for details.</p>
+    </div>
+
+    <h2 id="table-h" class="th2">Summary table</h2>
+    <p class="sub">Method, sample and findings are taken from each paper's abstract by rule (findings are verbatim sentences); "n/a" means the abstract does not state it. Click a row for details.</p>
+    <div class="ledger">
+      <table id="tbl">
+        <thead><tr>
+          <th data-k="year" aria-sort="descending"><button>Year</button></th>
+          <th data-k="authors"><button>Authors</button></th>
+          <th data-k="title"><button>Title</button></th>
+          <th data-k="journal"><button>Journal</button></th>
+          <th data-k="discipline"><button>Discipline</button></th>
+          <th data-k="type"><button>Type</button></th>
+          <th data-k="method"><button>Method</button></th>
+          <th data-k="sample"><button>Sample</button></th>
+          <th>Key findings</th>
+          <th data-k="theme"><button>Theme</button></th>
+          <th data-k="cites"><button>Cited</button></th>
+          <th data-k="key"><button>Key</button></th>
+          <th>Links</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="pager"><button class="chip" id="prev">← Previous</button><span id="pageinfo"></span><button class="chip" id="next">Next →</button></div>
+  </section>
+
+  <section class="notes" aria-labelledby="notes-h">
+    <h2 id="notes-h">About this map</h2>
+    <p><strong>Sources.</strong> Papers come from four sources: (1) 15 OpenAlex title and abstract searches, each run for all years and for 2018 onwards, sorted by citations; (2) 12 Semantic Scholar searches, whose hits were then fetched as OpenAlex records; (3) about 125 named classics, looked up by DOI in Crossref and checked against title, first author and year; and (4) the 700 works most often cited by the relevant papers. Authors, citation year and the journal DOI of key papers and of papers first filed as preprints were checked against Crossref. The search ran on 18 December 2026.</p>
+    <p><strong>Search terms.</strong> Short-term mindset(s); future orientation; consideration of future consequences; time perspective, temporal orientation and temporal focus; delay, temporal and time discounting; time preference; present bias and hyperbolic discounting; intertemporal choice; scarcity and poverty with cognitive function, bandwidth or decision-making; self-control, impulsivity and low self-control with crime, delinquency or life outcomes; the general theory of crime; life-history strategy; harsh and unpredictable environments and childhood adversity; delay of gratification and the marshmallow test; subjective life expectancy and anticipated early death; the future self, future self-continuity and episodic future thinking.</p>
+    <p><strong>Filtering.</strong> Rules in <code>extract.py</code> keep papers that name a time-orientation construct in the title, or that name a broader construct (self-control, impulsivity, life history, scarcity) together with a behavioural outcome or antecedent. They drop "STM" in the sense of short-term memory, working memory, animal and plant life-history research, corporate short-termism, clinical drug trials and non-English records. Papers before 2018 need at least 50 citations; papers from 2018 to 2024 need at least 8; papers from 2025–2026 need at least 2. Named classics and all short-term-mindset papers are kept regardless. Records with the same title are merged, and journal versions replace preprints.</p>
+    <p><strong>Themes and key papers.</strong> Themes are assigned by keyword rules on titles and abstracts; a paper sits in one theme only, and the themes of all key papers were checked by hand. Key literature is the founding work of each theme, the main meta-analyses and reviews, highly cited studies in core journals, and the short-term-mindsets work of van Gelder, Frankenhuis and colleagues. Method, sample and findings are taken from the abstract by rule; findings are verbatim sentences, and "n/a" means the abstract does not state it or OpenAlex has no abstract. Citation counts and links come from OpenAlex and are incomplete for books and very recent papers.</p>
+    <p id="updated"></p>
+  </section>
+</div>
+
+<aside class="panel" id="panel" hidden aria-labelledby="p-title">
+  <button class="close" id="pclose" aria-label="Close details">×</button>
+  <div id="pbody"></div>
+</aside>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

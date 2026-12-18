@@ -1,0 +1,4 @@
+# OpenAlex IDs reviewed and judged off-topic (or duplicates of a listed paper). harvest.py, update.py and build.py skip these.
+W7113632276  # OSF project/preregistration page (Deitzer et al. 2024), not a paper
+W7165450246  # OSF project/preregistration page (Kübel et al. 2024), not a paper
+W7111474385  # OSF project page (Deitzer 2021), not a paper
