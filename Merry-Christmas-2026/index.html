@@ -26,17 +26,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Charmonman:wght@400;700&display=swap">
-  <link rel="stylesheet" href="/Merry-Christmas-2026/style.css?v=1">
+  <link rel="stylesheet" href="/Merry-Christmas-2026/style.css?v=2">
+  <!-- the homepage's starry sky (shared, loaded last as it asks) -->
+  <link rel="stylesheet" href="/custom_css/starry-sky.css?v=20261012">
 </head>
 <body>
-  <div class="sky" aria-hidden="true"></div>
+  <!-- Starry night sky from the homepage, drawn by /script/starry-sky.js -->
+  <div id="particles-bg" data-content-width="928"></div>
+  <div class="sky-glow" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="decor" id="decor" aria-hidden="true"></div>
 
   <main class="page">
     <header class="greeting">
       <h1>Happy holidays and a Merry Christmas!</h1>
       <p class="bribe">Bribe me if you'd like to learn how to realize these (chocolates would be fine :)).</p>
-      <p class="signoff">Best, Ranran</p>
+      <p class="signoff">Regards, Ranran</p>
+      <p class="date">18-12-2026</p>
     </header>
 
     <section class="landscape" aria-labelledby="landscape-h">
@@ -97,10 +102,13 @@
         <li><a href="https://ranranli.net/personality-journals/">Personality-journals</a></li>
       </ul>
     </section>
+
+    <p class="wish">Fancy new functions on your research landscape, etc? Feel free to make wishes to <a href="https://ranranli.net/future-ranran/">Ranran's AI twin</a>!</p>
   </main>
 
   <footer class="foot">Ranran Li ‐ 2026 Christmas ©</footer>
 
-  <script src="/Merry-Christmas-2026/decor.js?v=1" defer></script>
+  <script src="/script/starry-sky.js?v=20261012"></script>
+  <script src="/Merry-Christmas-2026/decor.js?v=2" defer></script>
 </body>
 </html>

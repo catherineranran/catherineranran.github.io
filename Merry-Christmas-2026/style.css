@@ -13,7 +13,6 @@
   --script: "Charmonman", "Apple Chancery", "Snell Roundhand", cursive;
 }
 
-html { background: #0b1027; }
 
 body {
   min-height: 100vh;
@@ -25,24 +24,23 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Night sky (the homepage palette) with a warm candle glow along the horizon. */
-.sky {
+/* Night sky: the homepage's own (/custom_css/starry-sky.css draws .sky-glow at z-index -2;
+   /script/starry-sky.js draws the stars into #particles-bg). This rule is copied from
+   /custom_css/style.css, which this page doesn't load. */
+#particles-bg {
   position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background:
-    radial-gradient(100% 70% at 50% -15%, rgba(70, 92, 170, 0.35) 0%, transparent 60%),
-    radial-gradient(70% 45% at 15% 105%, rgba(214, 120, 70, 0.20) 0%, transparent 70%),
-    radial-gradient(90% 50% at 60% 115%, rgba(150, 90, 160, 0.30) 0%, transparent 65%),
-    linear-gradient(180deg, #0b1027 0%, #121a38 45%, #1a1b3c 80%, #241d3f 100%);
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
 }
 
 /* ---------- Falling decorations: behind everything, never interactive ---------- */
-.decor {
+.decor {                 /* above the sky, below the content */
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   overflow: hidden;
   pointer-events: none;
 }
@@ -79,6 +77,8 @@ body {
   .fall, .fall > i { animation: none; }
   .fall { transform: translate3d(0, var(--rest), 0); }
   .fall > i { transform: rotate(var(--tilt)); }
+  /* starry-sky.css's own reduced-motion rule loses to its :nth-child rules */
+  body .sky-glow span:nth-child(n) { animation: none; }
 }
 
 /* ---------- Page ---------- */
@@ -120,6 +120,14 @@ body {
   font-size: clamp(1.25rem, 3vw, 1.5rem);
   color: var(--gold);
   white-space: nowrap;
+}
+
+.date {
+  margin-top: 0.15rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
 }
 
 h2 {
@@ -364,6 +372,28 @@ h2::after {
   font-size: 0.92rem;
   color: #c3cddb;
 }
+
+/* ---------- Closing wish ---------- */
+.wish {
+  margin: clamp(2.5rem, 6vw, 3.5rem) auto 0;
+  max-width: 34rem;
+  text-align: center;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: #d3dbe7;
+  text-wrap: balance;
+}
+
+.wish a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-decoration-color: rgba(243, 210, 122, 0.55);
+  text-underline-offset: 0.2em;
+  border-radius: 0.2rem;
+}
+
+.wish a:hover { text-decoration-color: var(--gold); }
+.wish a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
 /* ---------- Footer ---------- */
 .foot {
