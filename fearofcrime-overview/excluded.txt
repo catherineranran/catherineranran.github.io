@@ -1,0 +1,15 @@
+# OpenAlex IDs reviewed and rejected (off-topic or duplicate). gather/update skip them.
+W2045938752  # costs of urban property crime (economics, not perceptions)
+W2133062599  # online routines and identity theft victimisation (no fear outcome)
+W1988496095  # psychological distress after victimisation (clinical)
+W2114698194  # school violent crime and academic achievement
+W4221071710  # crime and consumer behaviour
+W4383314932  # restitution rights of crime victims, Indonesia
+W7224184462  # Portuguese-language article
+W1995726646  # functions of crime (not fear)
+W2112038595  # neutralizing the impact of crime (victim coping)
+W2088047416  # 2010 reprint of Cohen & Felson 1979 (duplicate of W4249855545)
+W7097654328  # record without year or DOI (Warr 2000 chapter); cannot verify
+W7211899574  # ResearchGate copy of the CrimRxiv meta-analysis W7226014647
+W7225992227  # ResearchGate upload without venue
+W7213132566  # ResearchGate upload without venue

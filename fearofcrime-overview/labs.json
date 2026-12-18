@@ -1,0 +1,194 @@
+{
+ "checked": "2026-12-18",
+ "note": "Each page below was opened on the date above. Coordinates are city centres, for the map only.",
+ "labs": [
+  {
+   "name": "MAXLab Freiburg",
+   "pi": "Jean-Louis van Gelder (director, Department of Criminology); lab director Peter Wozniak",
+   "institution": "Max Planck Institute for the Study of Crime, Security and Law",
+   "city": "Freiburg",
+   "country": "Germany",
+   "lat": 47.995,
+   "lon": 7.85,
+   "focus": "VR lab; the CRIPS project tests how street lighting, CCTV and guardians change crime decisions and fear of crime in virtual urban areas.",
+   "url": "https://csl.mpg.de/en/maxlab",
+   "maxlab": true
+  },
+  {
+   "name": "Space, Contexts and Crime research group",
+   "pi": "Dietrich Oberwittler",
+   "institution": "Max Planck Institute for the Study of Crime, Security and Law",
+   "city": "Freiburg",
+   "country": "Germany",
+   "lat": 47.995,
+   "lon": 7.85,
+   "focus": "Neighbourhood contexts, victimisation and fear of crime; cross-national surveys.",
+   "url": "https://csl.mpg.de/en/dietrich-oberwittler"
+  },
+  {
+   "name": "Urban & Community Safety Research Group",
+   "pi": "Vania Ceccato",
+   "institution": "KTH Royal Institute of Technology",
+   "city": "Stockholm",
+   "country": "Sweden",
+   "lat": 59.347,
+   "lon": 18.073,
+   "focus": "Safety and fear in transit environments, rural areas and for women and minorities.",
+   "url": "https://www.kth.se/en/som/avdelningar/urbana-studier/forskning/urban-community-sa"
+  },
+  {
+   "name": "The geography of fear (project)",
+   "pi": "Manne Gerell, Karl Kronkvist",
+   "institution": "Malmö University",
+   "city": "Malmö",
+   "country": "Sweden",
+   "lat": 55.609,
+   "lon": 12.994,
+   "focus": "Which micro-places feel unsafe, when and why; surveys and GIS methods in Malmö, Uppsala and smaller municipalities.",
+   "url": "https://mau.se/en/research/projects/the-geography-of-fear/"
+  },
+  {
+   "name": "Jonathan Jackson",
+   "pi": "Jonathan Jackson",
+   "institution": "London School of Economics and Political Science",
+   "city": "London",
+   "country": "United Kingdom",
+   "lat": 51.514,
+   "lon": -0.117,
+   "focus": "Measuring worry about crime; functional and dysfunctional fear; trust in police.",
+   "url": "https://www.lse.ac.uk/people/jonathan-jackson"
+  },
+  {
+   "name": "Stephen Farrall",
+   "pi": "Stephen Farrall",
+   "institution": "University of Nottingham",
+   "city": "Nottingham",
+   "country": "United Kingdom",
+   "lat": 52.938,
+   "lon": -1.195,
+   "focus": "Experience and expression in the fear of crime; social order and political change.",
+   "url": "https://www.nottingham.ac.uk/sociology/people/stephen.farrall"
+  },
+  {
+   "name": "Rachel Pain",
+   "pi": "Rachel Pain",
+   "institution": "Newcastle University",
+   "city": "Newcastle upon Tyne",
+   "country": "United Kingdom",
+   "lat": 54.98,
+   "lon": -1.615,
+   "focus": "Feminist geographies of fear, violence and trauma.",
+   "url": "https://www.ncl.ac.uk/gps/staff/profile/rachelpain.html"
+  },
+  {
+   "name": "Jelle Brands",
+   "pi": "Jelle Brands",
+   "institution": "Leiden University, Institute of Criminal Law and Criminology",
+   "city": "Leiden",
+   "country": "Netherlands",
+   "lat": 52.157,
+   "lon": 4.485,
+   "focus": "Situational fear of crime in VR, fear of cybercrime, surveillance and experienced safety.",
+   "url": "https://www.universiteitleiden.nl/en/staffmembers/jelle-brands"
+  },
+  {
+   "name": "Lieven Pauwels",
+   "pi": "Lieven Pauwels",
+   "institution": "Ghent University",
+   "city": "Ghent",
+   "country": "Belgium",
+   "lat": 51.046,
+   "lon": 3.727,
+   "focus": "Neighbourhood disorder, collective efficacy and fear of crime.",
+   "url": "https://research.ugent.be/web/person/lieven-pauwels-0/en"
+  },
+  {
+   "name": "Centre for Criminology",
+   "pi": "Helmut Hirtenlehner",
+   "institution": "Johannes Kepler University Linz",
+   "city": "Linz",
+   "country": "Austria",
+   "lat": 48.336,
+   "lon": 14.32,
+   "focus": "Fear of crime as generalised insecurity; welfare states and crime-related anxieties.",
+   "url": "https://www.jku.at/zentrum-fuer-kriminologie/"
+  },
+  {
+   "name": "Crímina Centre",
+   "pi": "Fernando Miró-Llinares; Francisco J. Castro-Toledo",
+   "institution": "Miguel Hernández University",
+   "city": "Elche",
+   "country": "Spain",
+   "lat": 38.274,
+   "lon": -0.687,
+   "focus": "Experimental and physiological measures of fear of crime.",
+   "url": "https://crimina.umh.es/en/"
+  },
+  {
+   "name": "Inês Guedes",
+   "pi": "Inês Guedes",
+   "institution": "University of Porto, School of Criminology",
+   "city": "Porto",
+   "country": "Portugal",
+   "lat": 41.147,
+   "lon": -8.611,
+   "focus": "Fear of crime, personality and emotion; fear of cybercrime and identity theft.",
+   "url": "https://www.cienciavitae.pt/portal/en/B91C-5751-08F8"
+  },
+  {
+   "name": "Nicole Rader",
+   "pi": "Nicole Rader",
+   "institution": "Mississippi State University",
+   "city": "Starkville",
+   "country": "United States",
+   "lat": 33.455,
+   "lon": -88.789,
+   "focus": "Gender and fear of crime; how fear is learned from families, schools and media.",
+   "url": "https://www.sociology.msstate.edu/directory/nr91"
+  },
+  {
+   "name": "Anastasia Loukaitou-Sideris",
+   "pi": "Anastasia Loukaitou-Sideris",
+   "institution": "UCLA Luskin School of Public Affairs",
+   "city": "Los Angeles",
+   "country": "United States",
+   "lat": 34.072,
+   "lon": -118.442,
+   "focus": "Transit safety and sexual harassment in public transport.",
+   "url": "https://luskin.ucla.edu/profile/anastasia-loukaitou-sideris/"
+  },
+  {
+   "name": "Charles Branas",
+   "pi": "Charles Branas",
+   "institution": "Columbia University Mailman School of Public Health",
+   "city": "New York",
+   "country": "United States",
+   "lat": 40.842,
+   "lon": -73.942,
+   "focus": "Trials of vacant-lot greening and their effects on violence and perceived safety.",
+   "url": "https://www.publichealth.columbia.edu/profile/charles-branas-phd"
+  },
+  {
+   "name": "Michael Chataway",
+   "pi": "Michael Chataway",
+   "institution": "Queensland University of Technology, School of Justice",
+   "city": "Brisbane",
+   "country": "Australia",
+   "lat": -27.477,
+   "lon": 153.028,
+   "focus": "Momentary, app-based measures of fear of crime and perceived disorder.",
+   "url": "https://www.qut.edu.au/about/our-people/academic-profiles/michael.chataway"
+  },
+  {
+   "name": "Murray Lee",
+   "pi": "Murray Lee",
+   "institution": "University of Sydney Law School",
+   "city": "Sydney",
+   "country": "Australia",
+   "lat": -33.888,
+   "lon": 151.187,
+   "focus": "The politics of fear of crime; functional and dysfunctional fear.",
+   "url": "https://profiles.sydney.edu.au/murray.lee"
+  }
+ ]
+}

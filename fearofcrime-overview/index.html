@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fear of crime and perceived safety: a literature map | Ranran Li</title>
+<meta name="description" content="An interactive map of research on fear of crime and perceived safety in criminology, environmental psychology and geography, with methods from surveys to virtual reality: knowledge map, timeline, a searchable table of papers and a world map of research groups.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fear of crime and perceived safety: a literature map">
+<meta property="og:description" content="Three lines of research, one question: when, where and for whom does a place feel unsafe? Papers mapped by theme, year and citation links, plus a world map of research groups.">
+<meta property="og:url" content="https://ranranli.net/fearofcrime-overview/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://ranranli.net/fearofcrime-overview/">
+<link rel="icon" href="../assets/icons/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="wrap">
+  <nav class="toplinks" aria-label="Site">
+    <a href="/">← Ranran Li</a>
+    <span class="atlases"><a href="/bystander-overview/">Bystander &amp; guardianship map →</a><a href="/crim-journals/">Criminology Journal Atlas →</a><a href="/research-landscape/">Research landscape →</a></span>
+  </nav>
+
+  <header>
+    <span class="eyebrow" id="eyebrow">Literature map · fear of crime · perceived safety</span>
+    <h1>Fear of crime and perceived safety</h1>
+    <p id="lede">Loading papers…</p>
+  </header>
+
+  <section class="story" aria-labelledby="story-h">
+    <h2 id="story-h">How the field developed</h2>
+    <p class="sub">Criminologists began measuring fear of crime in the victim surveys of the late 1960s and soon found that it tracks actual risk only loosely. Environmental psychologists and geographers asked which features of a place make people feel unsafe. Newer methods (smartphone sampling, street-view ratings, virtual reality) now measure fear in the situation rather than in a general survey question. Click a milestone to open the paper.</p>
+    <div class="strands">
+      <div class="strand s-crim">
+        <h3><span class="dot"></span>Fear of crime in criminology <small>concept, measurement, victimisation, disorder</small></h3>
+        <ol class="miles" data-strand="crim"></ol>
+      </div>
+      <div class="strand s-env">
+        <h3><span class="dot"></span>Environment, place and emotion <small>environmental psychology, geography, health</small></h3>
+        <ol class="miles" data-strand="env"></ol>
+      </div>
+      <div class="strand s-tech">
+        <h3><span class="dot"></span>Methods and technology <small>experiments, images, experience sampling, VR</small></h3>
+        <ol class="miles" data-strand="tech"></ol>
+      </div>
+    </div>
+    <div class="converge" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="question">
+      <span class="eyebrow">Shared open question</span>
+      <p>When, where and for whom does a place feel unsafe, and how much of that momentary fear comes from the <strong>setting</strong> (lighting, disorder, other people) and how much from the <strong>person</strong> (dispositions, vulnerability, past victimisation)?</p>
+      <p class="bridge-note"><span class="dot s-maxlab-dot"></span><strong>Bridges:</strong> MAXLab at the Max Planck Institute for the Study of Crime, Security and Law builds virtual urban areas to test crime-prevention interventions. Its project <a href="https://csl.mpg.de/en/projects/crips">CRIPS</a> includes fear of crime as an outcome. In one VR study, dynamic street lighting did not change feelings of safety, and a "watching eyes" sign raised fear through feeling watched (<button class="inl" data-id="W4391558174">McClanahan et al., 2024</button>). A meta-analysis from the same group finds small to medium effects of physical-environment interventions on fear (<button class="inl" data-id="W7226014647">Knabe et al., 2026, preprint</button>). In another VR study, personal fear of crime mediated the link between trait fearfulness and situational fear (<button class="inl" data-id="W7203501747">Brands et al., 2026</button>), a trait–state pattern. Ranran Li's work studies the same trait–state question for bystanders and guardians (see the <a href="/bystander-overview/">bystander and guardianship map</a>). MAXLab work is marked <span class="mx">MAXLab</span> in the lists below.</p>
+    </div>
+    <figure class="trend">
+      <figcaption>Papers in this map per year, by strand (1965–2026)</figcaption>
+      <div id="trend" role="img" aria-label="Line chart of papers per year by strand"></div>
+    </figure>
+  </section>
+
+  <section class="newweek" aria-labelledby="new-h">
+    <h2 id="new-h">New this week</h2>
+    <p class="sub" id="new-sub"></p>
+    <ul id="newlist" class="newlist"></ul>
+  </section>
+
+  <section class="labs" aria-labelledby="labs-h">
+    <h2 id="labs-h">Research groups around the world</h2>
+    <p class="sub">A selection of groups and researchers that publish on fear of crime and perceived safety. It draws on the most frequent authors in this map and on MAXLab's own projects. It is not a ranking and leaves out many active researchers. Click a dot or a name; the list links to each group's own page.</p>
+    <div class="labs-grid">
+      <figure class="labmap">
+        <div id="labmap" role="img" aria-label="World map with one dot per research group; the same groups are listed next to the map."></div>
+        <figcaption><span class="dot" style="background:var(--crim)"></span>Research group <span class="dot" style="background:var(--maxlab);margin-left:12px"></span>MAXLab, Freiburg. Pages checked <span id="labs-checked"></span>.</figcaption>
+      </figure>
+      <ol class="lablist" id="lablist" aria-label="Research groups"></ol>
+    </div>
+  </section>
+
+  <section class="explore" aria-labelledby="map-h">
+    <h2 id="map-h">Explore</h2>
+    <div class="scope chips" role="group" aria-label="Which papers to show">
+      <button class="chip big" id="scope-key" aria-pressed="true">Key literature <span id="n-key"></span></button>
+      <button class="chip big" id="scope-all" aria-pressed="false">All papers <span id="n-all"></span></button>
+      <span class="scope-note" id="scope-note"></span>
+    </div>
+    <div class="filters" role="group" aria-label="Filters for the map and the table">
+      <div class="chips" id="strandchips" aria-label="Strand"></div>
+      <select id="theme" aria-label="Theme"><option value="">All themes</option></select>
+      <select id="ptype" aria-label="Paper type"><option value="">All types</option></select>
+      <label class="yr">Years <input id="y0" type="number" min="1900" max="2026" value="1960" aria-label="From year"> – <input id="y1" type="number" min="1900" max="2026" value="2026" aria-label="To year"></label>
+      <input type="search" id="q" placeholder="Search title, author, journal, findings" aria-label="Search">
+      <button class="chip" id="reset" type="button">Reset</button>
+      <span class="count" id="count"></span>
+    </div>
+    <p class="theme-desc" id="theme-desc" hidden></p>
+
+    <div class="mapbar">
+      <div class="chips" role="group" aria-label="Map view">
+        <button class="chip" data-view="clusters" aria-pressed="true">Knowledge map</button>
+        <button class="chip" data-view="timeline" aria-pressed="false">Timeline (year × theme)</button>
+      </div>
+      <label class="chk">Citation links <select id="links" aria-label="Citation links">
+        <option value="sel">for the selected paper</option>
+        <option value="key">among key papers</option>
+        <option value="all">all (faint)</option>
+      </select></label>
+      <span class="legend" id="legend"></span>
+    </div>
+    <div class="mapwrap">
+      <canvas id="map" aria-label="Knowledge map: papers as dots clustered by theme, sized by citations. Use the table below for an accessible list."></canvas>
+      <div class="tip" id="tip" hidden></div>
+      <p class="maphint">Dot size = citations (OpenAlex). Ringed dots = key literature. Scroll to zoom, drag to pan, click a dot for details.</p>
+    </div>
+
+    <h2 id="table-h" class="th2">Summary table</h2>
+    <p class="sub">Method, sample and findings are taken from each paper's abstract by rule (findings are verbatim sentences); "n/a" means the abstract does not state it or there is no abstract. For key papers the findings were checked by hand. Click a row for details.</p>
+    <div class="ledger">
+      <table id="tbl">
+        <thead><tr>
+          <th data-k="year" aria-sort="descending"><button>Year</button></th>
+          <th data-k="authors"><button>Authors</button></th>
+          <th data-k="title"><button>Title</button></th>
+          <th data-k="journal"><button>Journal</button></th>
+          <th data-k="discipline"><button>Discipline</button></th>
+          <th data-k="type"><button>Type</button></th>
+          <th data-k="method"><button>Method</button></th>
+          <th data-k="sample"><button>Sample</button></th>
+          <th>Key findings</th>
+          <th data-k="theme"><button>Theme</button></th>
+          <th data-k="cites"><button>Cited</button></th>
+          <th data-k="key"><button>Key</button></th>
+          <th>Links</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="pager"><button class="chip" id="prev">← Previous</button><span id="pageinfo"></span><button class="chip" id="next">Next →</button></div>
+  </section>
+
+  <section class="notes" aria-labelledby="notes-h">
+    <h2 id="notes-h">About this map</h2>
+    <p><strong>Sources.</strong> OpenAlex title searches for "fear of crime", "fear of victimisation", "worry about crime" and "crime fear" (the most cited works of all years, the most cited since 2018 and since 2024), and a title-and-abstract search for perceived safety and feelings of safety together with crime, victimisation, violence, harassment or night. Crossref searches added work on virtual reality, experience sampling and smartphones, street lighting, street-view imagery, green space, fear of cybercrime, gendered fear, situational fear, measurement, media, policing, transit and terrorism, plus author searches for researchers known for this topic, including van Gelder and MAXLab. Each Crossref match was then looked up in OpenAlex. Finally, the works most often cited by these papers were added.</p>
+    <p><strong>Filtering.</strong> Rules in <code>extract.py</code> keep a work when fear of crime, worry about crime, perceived risk of victimisation or perceived safety from crime is in its title, or is central to its abstract. They drop works on road, patient or food safety, school climate and bullying, and other uses of "safety" and "insecurity", as well as non-English works and errata. Further hits were removed by hand (<code>excluded.txt</code>). Classics before 2018 needed at least 15 citations (or 3 citations from papers in this map), papers from 2018–2023 at least 3, and papers from 2024 onwards none. Works cited by at least 12 papers in the map are included as foundations even when they are not about fear itself (for example routine activities, collective efficacy and cultivation theory).</p>
+    <p><strong>Themes and key papers.</strong> Each paper sits in one of 13 themes, assigned by keyword rules on the title and abstract; the themes of key papers and of the foundational works were checked by hand. Key literature (<span id="n-key2"></span> papers) comprises founding and agenda-setting works, major reviews and meta-analyses, widely cited studies in each theme, and recent work (2018–2026) that introduced new methods, including MAXLab's VR studies. The DOI, authors, year, title and venue of every key paper were checked against Crossref; three classics without a DOI (Wilson &amp; Kelling 1982, Warr 1984, Skogan 1990) were checked against their OpenAlex records. Citation counts and links come from OpenAlex and are incomplete for books and very recent papers.</p>
+    <p><strong>Research groups.</strong> Groups were chosen from the authors with the most papers in this map since 2010 and from MAXLab's own projects. A group is listed only if its own page opened and it publishes on the topic. Coordinates are city centres.</p>
+    <p id="updated"></p>
+  </section>
+</div>
+
+<aside class="panel" id="panel" hidden aria-labelledby="p-title">
+  <button class="close" id="pclose" aria-label="Close details">×</button>
+  <div id="pbody"></div>
+</aside>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
