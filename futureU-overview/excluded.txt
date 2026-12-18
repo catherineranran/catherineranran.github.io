@@ -1,0 +1,43 @@
+# OpenAlex IDs reviewed by hand and judged off-topic (or duplicates). build_initial.py and update.py skip them.
+W2151463544  # future of criminological inquiry (not about the future self)
+W1764349994  # biomarkers and the future of depression treatment
+W4321368278  # psychobiotics
+W2030232725  # future orientation of video game play (media studies)
+W2225216178  # LatCrit theory
+W2100267999  # technology for independent living
+W4387901128  # assisted-living cameras
+W7247105088  # production records for auditors
+W7118001016  # cyber enhancement and spirituality
+W7238876113  # circular economy education
+W4412088685  # competitive running and fatherhood
+W1974492096  # housing design
+W2139209055  # planning for ageing societies
+W4234272803  # Netflix personalisation
+W2774651013  # library design
+W3194586434  # architecture
+W4401061148  # post-truth commentary
+W4404665012  # community service report
+W4404611339  # sociology students' career views
+W7131220819  # visionary leadership review
+W7125705501  # vegan advertising
+W7171299374  # consumer investment
+W4407059932  # consumer self-images
+W3009898788  # hashtag speech acts
+W2004734235  # cosmopolitanism
+W2110328521  # VR as a communication medium (1995)
+W2008886117  # respiratory self-treatment
+W1988173227  # advance directives (bioethics)
+W2997198505  # medical treatment decisions (bioethics)
+W3201074429  # moral epistemology
+W4213237938  # elicitation mechanisms (economics theory)
+W4392030444  # diachronic agency (philosophy)
+W3042290810  # non-identity problem (philosophy)
+W2153030075  # delinquency prevention projects ("future" in the generic sense)
+W2098301588  # formal processing and later delinquency ("future" in the generic sense)
+W1991670169  # past and later delinquency ("future" in the generic sense)
+W2161841562  # old criminal records ("future" in the generic sense)
+W2153724765  # bullying victimisation and later delinquency ("future" in the generic sense)
+W2009784910  # IQ and delinquency
+W4416755854  # decision letter
+W4416755867  # author response
+W7106011740  # duplicate figshare record of W4416298542
