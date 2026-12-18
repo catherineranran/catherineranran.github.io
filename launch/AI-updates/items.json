@@ -1,15 +1,60 @@
 {
   "version": 1,
   "baseline": "2026-10-24",
-  "checked": "2026-12-17T10:50:51Z",
+  "checked": "2026-12-18T13:40:00Z",
   "status": {
     "state": "ok"
   },
-  "noteCount": 130,
+  "noteCount": 132,
   "schedule": "Claude checks your RedNote likes, collections and “AI prompts” board once a week, through its browser on your computer, installs new agent skills it has read and found safe, and keeps the Learn skills and Coordinate agents guides up to date.",
   "everyDays": 7,
   "scan": "most recent 790 likes and all 170 collected notes on 24 October 2026; showcases, news and general lists are left out",
   "items": [
+    {
+      "id": "opentv",
+      "name": "OpenTV",
+      "kind": "open-source",
+      "summary": "Local AI studio for short dramas: infinite canvas, agents, dubbing, lip-sync, and MCP control.",
+      "link": "https://github.com/nexu-io/opentv",
+      "site": "https://open-design.ai",
+      "install": "Download the desktop app for macOS or Windows from the repo's Releases, or from source: `git clone https://github.com/nexu-io/opentv.git`, then `npm install && npm run build && npm start`; `npm run setup -- --host claude` connects Claude Code",
+      "note": "Free and open source with your own API keys, but video models cost money per clip; the README pushes the paid OpenDesign Go plan. The '1/10 cost' claim is the project's own. Name came from a comment.",
+      "confidence": "high",
+      "found": "2026-12-18",
+      "img": "/launch/AI-updates/img/opentv.webp",
+      "sources": [
+        {
+          "id": "6b23fd39000000000902c90c",
+          "title": "AI 短剧成本砍到十分之一，开源工作台来了",
+          "author": "赛博山治",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "id": "astra-rules-checkup",
+      "name": "Rules check-up for GPT-6.3 Astra",
+      "kind": "prompts",
+      "summary": "Prompt that audits your old rules, skills and memory, keeping real needs, cutting crutches.",
+      "link": "",
+      "note": "Prompt text from the post, translated; the post says the last part is in its comments. The video also covers two settings in ChatGPT.",
+      "prompts": [
+        "For this conversation only, judge independently from the goal and material I give you this turn. Don't call any optional skill, and don't carry over past work habits, memories or optional rules. Read old rules and skills only as material to audit. Platform, permission and environment rules still apply.",
+        "I've built up many rules, skills and memories. Some express what I really need; some were written to make up for an older model's weaknesses. Help me tell them apart. The goal is fewer repeated steps and needless pauses, while keeping genuinely useful experience, business standards and permission limits.",
+        "Step 1 - read-only inventory. Find every source that affects your behaviour and give exact paths or setting locations: rule files (global and per-project AGENTS.md, AGENTS.override.md, CLAUDE.md, .cursorrules and similar); skills (every SKILL.md you can reach and the documents it references); config (hard-coded model IDs, reasoning levels, run modes, service_tier); custom instructions, memories and project notes (list the ones you can't see or change and tell me where to look); and anything else: MCP and tool configs, prompt templates, prompts in hooks and automations. This first round is read-only: report in this chat only. Don't touch files, settings, memories, skills or automations, and don't write a report file to disk. Name where sensitive config lives, but never paste keys or credentials.",
+        "Step 2 - judge each rule. Ask of every rule: is it patching an old model's weakness, or stating what I really want? (1) Outdated mandatory steps: turn 'always read all these docs' or 'always run every test' into task-triggered rules that say when to read or run. (2) Over-braking: for steps you can handle yourself, say what counts as done; keep confirmation for payments, publishing, deleting and other irreversible actions. (3) Over-detailed recipes: keep goals, constraints, acceptance criteria and steps with real dependencies. (4) Vague skill triggers: say when to use each; SKILL.md should point the way and keep details in sub-documents read on demand."
+      ],
+      "confidence": "medium",
+      "found": "2026-12-18",
+      "sources": [
+        {
+          "id": "6b229da6000000001300463a",
+          "title": "6.3Astra降智？一定要做对这两个动作！",
+          "author": "小刀进化论（ai版）",
+          "date": "2026-12-16"
+        }
+      ]
+    },
     {
       "id": "motionsites-web-builder",
       "name": "MotionSites Web Builder",
@@ -4203,6 +4248,12 @@
       "title": "vibecoding新年礼物｜“把回忆装进时间胶囊”",
       "author": "布鲁布鲁托Pluto",
       "date": "2026-12-12"
+    },
+    {
+      "id": "6b13dbcf0000000014018730",
+      "title": "快2027了，以前这些软件真该换AI了",
+      "author": "橘某人（AI 版）",
+      "date": "2026-12-05"
     }
   ]
 }
