@@ -73,8 +73,6 @@
     const byS = (s) => P.filter((p) => p.strand === s).length;
     $("#lede").innerHTML = `${fmt(n)} papers: ${fmt(cl)} classics (before 2018) and ${fmt(n - cl)} recent papers (2018–2026), ${key} flagged as key literature. ` +
       `${fmt(byS("crim"))} come from criminology, ${fmt(byS("env"))} from environmental psychology, geography and health, and ${fmt(byS("tech"))} from work on methods and technology. Search, filter, and click any paper for its findings and DOI.`;
-    $("#n-key2").textContent = key;
-    $("#updated").textContent = `Data last updated ${d.meta.updated}. Sources: ${d.meta.source}.`;
     $("#eyebrow").textContent = `Literature map · updated ${d.meta.updated}`;
 
     buildStory(); buildTrend(); buildNew(); buildMap(); buildControls();

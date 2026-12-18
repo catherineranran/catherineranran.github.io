@@ -1,4 +1,4 @@
-/* Partners-in-crime literature map. Renders papers.json; no build step. Same code as bystander-overview/app.js, adapted. */
+/* Partners-in-crime literature map. Renders papers.json; no build step. */
 (function () {
   "use strict";
   const NA = "n/a";
@@ -70,7 +70,6 @@
     const byS = (s) => P.filter((p) => p.strand === s).length;
     $("#lede").innerHTML = `${fmt(n)} papers: ${fmt(cl)} classics (before 2018) and ${fmt(n - cl)} recent papers (2018–2026), ${key} flagged as key literature. ` +
       `${fmt(byS("psy"))} come from social psychology, ${fmt(byS("cheat"))} from research on cheating and dishonesty, ${fmt(byS("crim"))} from criminology and ${fmt(byS("bridge"))} from bridge topics. Search, filter, and click any paper for its findings and DOI.`;
-    $("#updated").textContent = `Data last updated ${d.meta.updated}. Sources: ${d.meta.source}.`;
     $("#eyebrow").textContent = `Literature map · updated ${d.meta.updated}`;
 
     buildStory(); buildTrend(); buildNew(); buildMap(); buildControls();

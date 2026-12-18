@@ -1,4 +1,4 @@
-/* FutureU literature map (copy of the bystander map styles). Tokens follow the journal atlases on ranranli.net. */
+/* FutureU literature map. Tokens follow the journal atlases on ranranli.net. */
 :root{
   --bg:#F3F2F6; --surface:#FFFFFF; --fg:#17161C; --muted:#4A4857; --line:#E0DEE7;
   --accent:#3A32C2; --accent-soft:#ECEAFA;
@@ -141,9 +141,6 @@ td .na{color:var(--muted);opacity:.7}
 .panel ul button{all:unset;cursor:pointer;color:var(--accent)}
 .panel ul button:hover{text-decoration:underline}
 
-.notes{display:grid;gap:8px;max-width:80ch;font-size:13.5px;color:var(--muted)}
-.notes h2{color:var(--fg);font-size:19px}
-.notes p{margin:0}
 
 @media (max-width:900px){
   .strands{grid-template-columns:1fr}

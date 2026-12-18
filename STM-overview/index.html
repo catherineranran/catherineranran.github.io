@@ -15,13 +15,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div class="wrap">
   <nav class="toplinks" aria-label="Site">
     <a href="/">← Ranran Li</a>
-    <span class="atlases"><a href="/bystander-overview/">Bystander literature map →</a><a href="/crim-journals/">Criminology Journal Atlas →</a><a href="/research-landscape/">Research landscape →</a></span>
+    <span class="atlases"><a href="/crim-journals/">Criminology Journal Atlas →</a><a href="/research-landscape/">Research landscape →</a></span>
   </nav>
 
   <header>
@@ -126,14 +126,6 @@
     <div class="pager"><button class="chip" id="prev">← Previous</button><span id="pageinfo"></span><button class="chip" id="next">Next →</button></div>
   </section>
 
-  <section class="notes" aria-labelledby="notes-h">
-    <h2 id="notes-h">About this map</h2>
-    <p><strong>Sources.</strong> Papers come from four sources: (1) 15 OpenAlex title and abstract searches, each run for all years and for 2018 onwards, sorted by citations; (2) 12 Semantic Scholar searches, whose hits were then fetched as OpenAlex records; (3) about 125 named classics, looked up by DOI in Crossref and checked against title, first author and year; and (4) the 700 works most often cited by the relevant papers. Authors, citation year and the journal DOI of key papers and of papers first filed as preprints were checked against Crossref. The search ran on 18 December 2026.</p>
-    <p><strong>Search terms.</strong> Short-term mindset(s); future orientation; consideration of future consequences; time perspective, temporal orientation and temporal focus; delay, temporal and time discounting; time preference; present bias and hyperbolic discounting; intertemporal choice; scarcity and poverty with cognitive function, bandwidth or decision-making; self-control, impulsivity and low self-control with crime, delinquency or life outcomes; the general theory of crime; life-history strategy; harsh and unpredictable environments and childhood adversity; delay of gratification and the marshmallow test; subjective life expectancy and anticipated early death; the future self, future self-continuity and episodic future thinking.</p>
-    <p><strong>Filtering.</strong> Rules in <code>extract.py</code> keep papers that name a time-orientation construct in the title, or that name a broader construct (self-control, impulsivity, life history, scarcity) together with a behavioural outcome or antecedent. They drop "STM" in the sense of short-term memory, working memory, animal and plant life-history research, corporate short-termism, clinical drug trials and non-English records. Papers before 2018 need at least 50 citations; papers from 2018 to 2024 need at least 8; papers from 2025–2026 need at least 2. Named classics and all short-term-mindset papers are kept regardless. Records with the same title are merged, and journal versions replace preprints.</p>
-    <p><strong>Themes and key papers.</strong> Themes are assigned by keyword rules on titles and abstracts; a paper sits in one theme only, and the themes of all key papers were checked by hand. Key literature is the founding work of each theme, the main meta-analyses and reviews, highly cited studies in core journals, and the short-term-mindsets work of van Gelder, Frankenhuis and colleagues. Method, sample and findings are taken from the abstract by rule; findings are verbatim sentences, and "n/a" means the abstract does not state it or OpenAlex has no abstract. Citation counts and links come from OpenAlex and are incomplete for books and very recent papers.</p>
-    <p id="updated"></p>
-  </section>
 </div>
 
 <aside class="panel" id="panel" hidden aria-labelledby="p-title">
@@ -142,6 +134,6 @@
 </aside>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* FutureU literature map. Renders papers.json; no build step. Adapted from /bystander-overview/app.js. */
+/* FutureU literature map. Renders papers.json; no build step. */
 (function () {
   "use strict";
   const NA = "n/a";
@@ -80,7 +80,6 @@
     const byS = (s) => P.filter((p) => p.strand === s).length;
     $("#lede").innerHTML = `${fmt(n)} papers: ${fmt(cl)} classics (before 2018) and ${fmt(n - cl)} recent papers (2018–2026), ${key} flagged as key literature. ` +
       `${fmt(byS("self"))} are about the future self, ${fmt(byS("reg"))} about self-regulation and goal pursuit, ${fmt(byS("out"))} about mental health and criminological outcomes, and ${fmt(byS("bridge"))} about bridge topics. Search, filter, and click any paper for its findings and DOI.`;
-    $("#updated").textContent = `Data last updated ${d.meta.updated}. Sources: ${d.meta.source}.`;
     $("#eyebrow").textContent = `Literature map · updated ${d.meta.updated}`;
 
     buildStory(); buildTrend(); buildNew(); buildMap(); buildControls();

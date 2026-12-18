@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div class="wrap">
@@ -51,7 +51,7 @@
     <div class="question">
       <span class="eyebrow">Shared open question</span>
       <p>When people take risks, cheat or offend together, how much of their similarity comes from <strong>choosing</strong> like-minded partners (selection) and how much from what partners <strong>do to each other</strong> in the moment (influence), and which people are most open to that influence?</p>
-      <p class="bridge-note"><span class="dot s-bridge-dot"></span><strong>Bridges:</strong> network studies can separate selection from influence over months, and laboratory games show dishonesty rising in pairs, but neither observes peer influence on real delinquent choices as it happens. The <a href="https://csl.mpg.de/en/projects/peer-dynamics-project">Peer Dynamics (Partners in Crime) project</a> of van Gelder's MAXLab at MPI-CSL builds virtual-reality situations for this (Yikang Zhang, Linda Rosar, Wade Jacobsen, and Frank Weerman and Evelien Hoeben of the NSCR; VR studies preregistered in 2025). Related online and vignette experiments by Zhang and van Gelder already show that people cheat more next to a dishonest peer and pick peers who behave like themselves, and that co-offending history and power in a friendship, more than closeness, predict giving in to a friend's deviant request. A second bridge is the person: self-control, short-term mindsets (van Gelder and Frankenhuis) and susceptibility to peer influence decide who follows the group. Ranran's trait–state work on <a href="/bystander-overview/">bystander intervention</a> asks the same person-by-situation question about intervening; here it would ask who resists or joins a partner's rule-breaking.</p>
+      <p class="bridge-note"><span class="dot s-bridge-dot"></span><strong>Bridges:</strong> network studies can separate selection from influence over months, and laboratory games show dishonesty rising in pairs, but neither observes peer influence on real delinquent choices as it happens. The <a href="https://csl.mpg.de/en/projects/peer-dynamics-project">Peer Dynamics (Partners in Crime) project</a> of van Gelder's MAXLab at MPI-CSL builds virtual-reality situations for this (Yikang Zhang, Linda Rosar, Wade Jacobsen, and Frank Weerman and Evelien Hoeben of the NSCR; VR studies preregistered in 2025). Related online and vignette experiments by Zhang and van Gelder already show that people cheat more next to a dishonest peer and pick peers who behave like themselves, and that co-offending history and power in a friendship, more than closeness, predict giving in to a friend's deviant request. A second bridge is the person: self-control, short-term mindsets (van Gelder and Frankenhuis) and susceptibility to peer influence decide who follows the group.</p>
     </div>
     <figure class="trend">
       <figcaption>Papers in this map per year, by strand (1960–2026)</figcaption>
@@ -126,13 +126,6 @@
     <div class="pager"><button class="chip" id="prev">← Previous</button><span id="pageinfo"></span><button class="chip" id="next">Next →</button></div>
   </section>
 
-  <section class="notes" aria-labelledby="notes-h">
-    <h2 id="notes-h">About this map</h2>
-    <p><strong>Sources.</strong> OpenAlex searches (titles, or titles and abstracts) on peer influence and peer selection, homophily, peer pressure and peer presence, deviant peers and peer contagion, conformity and social norms in rule-breaking, friendships and romantic partners in delinquency, collaborative and group dishonesty, cheating with peers, partners or groups, academic cheating and peers, co-offending and accomplices, delinquent peers and peer effects, differential association and social learning, unstructured socializing, network studies of selection and influence, gangs and group processes, and virtual-reality or experimental studies of peers. To these were added the 250 works most often cited by the relevant search hits, MAXLab and MPI-CSL publications on peers, and classics located through Crossref and fetched by DOI. Two planned searches (online peers; self-control and peers) could not run because the free OpenAlex quota was used up; their topics are covered by the other searches and the named works.</p>
-    <p><strong>Filtering.</strong> Keyword rules (in <code>extract.py</code>) remove other senses of the search words, such as "peer review", "Lie groups", biomedical "partners in crime" and "accomplices", and health-only peer research (smoking, drinking, diet) unless it concerns delinquency. About 260 further hits were removed by hand (<code>excluded.txt</code>). Papers before 2018 need at least 30 citations and papers from 2018–2023 at least 8; papers from 2024 onward and works added by name have no citation floor. Classics are papers before 2018; recent papers are 2018–2026.</p>
-    <p><strong>Themes and key papers.</strong> Themes are assigned by keyword rules on titles and abstracts and corrected by hand for the key papers and for classics without abstracts; a paper sits in one theme only. Key literature means founding works of each theme, meta-analyses and major reviews, field-defining studies in core journals, and the MAXLab and NSCR work this map is built around. Each key paper's DOI, authors, year, title and venue were checked against Crossref. Findings are verbatim sentences from the abstract; "n/a" means the abstract does not state them or there is no abstract. Citation counts and links come from OpenAlex and are incomplete for books and very recent papers.</p>
-    <p id="updated"></p>
-  </section>
 </div>
 
 <aside class="panel" id="panel" hidden aria-labelledby="p-title">
@@ -141,6 +134,6 @@
 </aside>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

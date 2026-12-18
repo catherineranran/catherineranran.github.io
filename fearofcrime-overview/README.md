@@ -25,6 +25,8 @@ The page also has a world map of research groups (`labs.json`). MAXLab work is f
 
 All scripts use only the Python standard library. Run them from the repository root, for example `python3 fearofcrime-overview/update.py`. No script sends an e-mail address or any personal detail to an API.
 
+**Page rules (Ranran, 18 Dec 2026).** The page has no "About this map" section, and nothing on it (page text, Bridges note, nav links, text rendered by `app.js`, `papers.json` meta) may link to, cite or mention the bystander map. Weekly updates must keep it that way; papers that study bystanders are fine.
+
 ## Weekly procedure ("New this week")
 
 The page works like the bystander page: it compares `meta.updated` with `meta.baseline` (18 Dec 2026, the first build). If they differ, "New this week" lists the papers whose `added` equals `meta.updated`; if they are equal, it lists the 12 most recently published papers. The steps mirror the bystander README; only the differences are noted. Touch nothing outside `fearofcrime-overview/`.

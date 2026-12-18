@@ -27,6 +27,8 @@ To rebuild from scratch: `python3 STM-overview/harvest.py --cache /tmp/stm-overv
 
 ---
 
+**Page rules (Ranran, 18 Dec 2026).** The page has no "About this map" section, and nothing on it (page text, Bridges note, nav links, text rendered by `app.js`, `papers.json` meta) may link to, cite or mention the bystander map. Weekly updates must keep it that way; papers that study bystanders are fine.
+
 ## Weekly procedure
 
 This section is written for a weekly automated worker. It starts on a fresh checkout of `main` and has only this file to go on. Do the steps in order. Touch nothing outside `STM-overview/`.

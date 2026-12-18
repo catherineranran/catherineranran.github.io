@@ -15,13 +15,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div class="wrap">
   <nav class="toplinks" aria-label="Site">
     <a href="/">← Ranran Li</a>
-    <span class="atlases"><a href="/bystander-overview/">Bystander &amp; guardianship map →</a><a href="/crim-journals/">Criminology Journal Atlas →</a><a href="/research-landscape/">Research landscape →</a></span>
+    <span class="atlases"><a href="/crim-journals/">Criminology Journal Atlas →</a><a href="/research-landscape/">Research landscape →</a></span>
   </nav>
 
   <header>
@@ -51,7 +51,7 @@
     <div class="question">
       <span class="eyebrow">Shared open question</span>
       <p>When, where and for whom does a place feel unsafe, and how much of that momentary fear comes from the <strong>setting</strong> (lighting, disorder, other people) and how much from the <strong>person</strong> (dispositions, vulnerability, past victimisation)?</p>
-      <p class="bridge-note"><span class="dot s-maxlab-dot"></span><strong>Bridges:</strong> MAXLab at the Max Planck Institute for the Study of Crime, Security and Law builds virtual urban areas to test crime-prevention interventions. Its project <a href="https://csl.mpg.de/en/projects/crips">CRIPS</a> includes fear of crime as an outcome. In one VR study, dynamic street lighting did not change feelings of safety, and a "watching eyes" sign raised fear through feeling watched (<button class="inl" data-id="W4391558174">McClanahan et al., 2024</button>). A meta-analysis from the same group finds small to medium effects of physical-environment interventions on fear (<button class="inl" data-id="W7226014647">Knabe et al., 2026, preprint</button>). In another VR study, personal fear of crime mediated the link between trait fearfulness and situational fear (<button class="inl" data-id="W7203501747">Brands et al., 2026</button>), a trait–state pattern. Ranran Li's work studies the same trait–state question for bystanders and guardians (see the <a href="/bystander-overview/">bystander and guardianship map</a>). MAXLab work is marked <span class="mx">MAXLab</span> in the lists below.</p>
+      <p class="bridge-note"><span class="dot s-maxlab-dot"></span><strong>Bridges:</strong> MAXLab at the Max Planck Institute for the Study of Crime, Security and Law builds virtual urban areas to test crime-prevention interventions. Its project <a href="https://csl.mpg.de/en/projects/crips">CRIPS</a> includes fear of crime as an outcome. In one VR study, dynamic street lighting did not change feelings of safety, and a "watching eyes" sign raised fear through feeling watched (<button class="inl" data-id="W4391558174">McClanahan et al., 2024</button>). A meta-analysis from the same group finds small to medium effects of physical-environment interventions on fear (<button class="inl" data-id="W7226014647">Knabe et al., 2026, preprint</button>). In another VR study, personal fear of crime mediated the link between trait fearfulness and situational fear (<button class="inl" data-id="W7203501747">Brands et al., 2026</button>), a trait–state pattern. MAXLab work is marked <span class="mx">MAXLab</span> in the lists below.</p>
     </div>
     <figure class="trend">
       <figcaption>Papers in this map per year, by strand (1965–2026)</figcaption>
@@ -138,14 +138,6 @@
     <div class="pager"><button class="chip" id="prev">← Previous</button><span id="pageinfo"></span><button class="chip" id="next">Next →</button></div>
   </section>
 
-  <section class="notes" aria-labelledby="notes-h">
-    <h2 id="notes-h">About this map</h2>
-    <p><strong>Sources.</strong> OpenAlex title searches for "fear of crime", "fear of victimisation", "worry about crime" and "crime fear" (the most cited works of all years, the most cited since 2018 and since 2024), and a title-and-abstract search for perceived safety and feelings of safety together with crime, victimisation, violence, harassment or night. Crossref searches added work on virtual reality, experience sampling and smartphones, street lighting, street-view imagery, green space, fear of cybercrime, gendered fear, situational fear, measurement, media, policing, transit and terrorism, plus author searches for researchers known for this topic, including van Gelder and MAXLab. Each Crossref match was then looked up in OpenAlex. Finally, the works most often cited by these papers were added.</p>
-    <p><strong>Filtering.</strong> Rules in <code>extract.py</code> keep a work when fear of crime, worry about crime, perceived risk of victimisation or perceived safety from crime is in its title, or is central to its abstract. They drop works on road, patient or food safety, school climate and bullying, and other uses of "safety" and "insecurity", as well as non-English works and errata. Further hits were removed by hand (<code>excluded.txt</code>). Classics before 2018 needed at least 15 citations (or 3 citations from papers in this map), papers from 2018–2023 at least 3, and papers from 2024 onwards none. Works cited by at least 12 papers in the map are included as foundations even when they are not about fear itself (for example routine activities, collective efficacy and cultivation theory).</p>
-    <p><strong>Themes and key papers.</strong> Each paper sits in one of 13 themes, assigned by keyword rules on the title and abstract; the themes of key papers and of the foundational works were checked by hand. Key literature (<span id="n-key2"></span> papers) comprises founding and agenda-setting works, major reviews and meta-analyses, widely cited studies in each theme, and recent work (2018–2026) that introduced new methods, including MAXLab's VR studies. The DOI, authors, year, title and venue of every key paper were checked against Crossref; three classics without a DOI (Wilson &amp; Kelling 1982, Warr 1984, Skogan 1990) were checked against their OpenAlex records. Citation counts and links come from OpenAlex and are incomplete for books and very recent papers.</p>
-    <p><strong>Research groups.</strong> Groups were chosen from the authors with the most papers in this map since 2010 and from MAXLab's own projects. A group is listed only if its own page opened and it publishes on the topic. Coordinates are city centres.</p>
-    <p id="updated"></p>
-  </section>
 </div>
 
 <aside class="panel" id="panel" hidden aria-labelledby="p-title">
@@ -155,6 +147,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
