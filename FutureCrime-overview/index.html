@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The future of crime: AI-enabled crime, machines as agents of harm and how people judge them. A literature map | Ranran Li</title>
+<meta name="description" content="An interactive map of research on the future of crime: AI and new technology as offenders' instruments, AI systems as agents of harm in law and philosophy, how people blame and punish machines, and methods for studying crime before it arises. Knowledge map, timeline and a searchable table of papers.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The future of crime: a literature map">
+<meta property="og:description" content="Three lines of work, one question: as AI moves from an instrument of human offenders to an agent that may cause harm itself, how will crime, blame and deterrence change, and how can we study crime situations before they arise? Papers mapped by theme, year and citation links.">
+<meta property="og:url" content="https://ranranli.net/FutureCrime-overview/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://ranranli.net/FutureCrime-overview/">
+<link rel="icon" href="../assets/icons/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<div class="wrap">
+  <nav class="toplinks" aria-label="Site">
+    <a href="/">← Ranran Li</a>
+    <span class="atlases"><a href="/crim-journals/">Criminology Journal Atlas →</a></span>
+  </nav>
+
+  <header>
+    <span class="eyebrow" id="eyebrow">Literature map · AI and crime · machines as agents of harm · blame and deterrence</span>
+    <h1>The future of crime: AI as instrument and as agent</h1>
+    <p id="lede">Loading papers…</p>
+  </header>
+
+  <section class="story" aria-labelledby="story-h">
+    <h2 id="story-h">How the field developed</h2>
+    <p class="sub">Crime is changing as AI moves from an instrument that human offenders use to an agent that may carry out harmful acts itself; Topalli (2026, preprint) calls this the next phase of "crime exponentiation". Three lines of work approach this change from different sides. Criminology, crime science and computer security map how offenders use <em>AI and other new technology</em>: deepfakes, generated phishing and fraud, automated cybercrime. Law and philosophy ask who is <em>responsible when a machine causes harm</em>, and whether criminal law and deterrence can reach AI systems at all. Psychology and human–robot interaction ask how <em>people judge harm done by machines</em>: which norms they apply, and when they blame or punish a robot or an AI agent rather than a person. Because many of these crime situations do not exist yet, a fourth group of methods (foresight, simulation and virtual reality) lets researchers study them before they arise. Click a milestone to open the paper.</p>
+    <div class="strands">
+      <div class="strand s-tool">
+        <h3><span class="dot"></span>AI-enabled &amp; emerging crime <small>AI and new technology as offenders' instruments</small></h3>
+        <ol class="miles" data-strand="tool"></ol>
+      </div>
+      <div class="strand s-agent">
+        <h3><span class="dot"></span>Machines as agents of harm <small>law, responsibility and deterrence</small></h3>
+        <ol class="miles" data-strand="agent"></ol>
+      </div>
+      <div class="strand s-judge">
+        <h3><span class="dot"></span>How people judge machines <small>norms, blame, punishment and intent</small></h3>
+        <ol class="miles" data-strand="judge"></ol>
+      </div>
+    </div>
+    <div class="converge" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="question">
+      <span class="eyebrow">Shared open question</span>
+      <p>When AI systems act as <strong>agents</strong> rather than instruments of crime, how will offending, victimisation, blame and deterrence change, and how can criminologists study these crime situations <strong>before they arise</strong>?</p>
+      <p class="bridge-note"><span class="dot s-bridge-dot"></span><strong>Bridges:</strong> <em>virtual reality and scenario methods</em>, which let researchers study criminal decisions in situations that cannot be staged safely: the VR scenario method (van Gelder et al., 2019), virtual burglary (van Gelder et al., 2017; McClanahan, Wozniak &amp; van Gelder, 2025) and the MAXLab aggression and bystander intervention scenario set (van Gelder, Barnum, Herman &amp; Wozniak, 2026), all from Jean-Louis van Gelder's MAXLab at the Max Planck Institute for the Study of Crime, Security and Law; <em>futures and foresight methods</em>, from horizon scanning and expert sandpits (Caldwell et al., 2020) to the science fiction science method, which runs experiments on technologies that do not exist yet (Rahwan et al., 2025); and <em>simulation</em>, from agent-based models of crime to large language model agents that stand in for offenders and residents (Zeng et al., 2025, preprint; Campedelli et al., 2026). The moral-psychology strand supplies the outcome measures these methods need: how people blame, punish and attribute intent to machines that cause harm.</p>
+    </div>
+    <figure class="trend">
+      <figcaption>Papers in this map per year, by strand (1980–2026; earlier papers are not drawn)</figcaption>
+      <div id="trend" role="img" aria-label="Line chart of papers per year by strand"></div>
+    </figure>
+  </section>
+
+  <section class="newweek" aria-labelledby="new-h">
+    <h2 id="new-h">New this week</h2>
+    <p class="sub" id="new-sub"></p>
+    <ul id="newlist" class="newlist"></ul>
+  </section>
+
+  <section class="explore" aria-labelledby="map-h">
+    <h2 id="map-h">Explore</h2>
+    <div class="scope chips" role="group" aria-label="Which papers to show">
+      <button class="chip big" id="scope-key" aria-pressed="true">Key literature <span id="n-key"></span></button>
+      <button class="chip big" id="scope-all" aria-pressed="false">All papers <span id="n-all"></span></button>
+      <span class="scope-note" id="scope-note"></span>
+    </div>
+    <div class="filters" role="group" aria-label="Filters for the map and the table">
+      <div class="chips" id="strandchips" aria-label="Strand"></div>
+      <select id="theme" aria-label="Theme"><option value="">All themes</option></select>
+      <select id="ptype" aria-label="Paper type"><option value="">All types</option></select>
+      <label class="yr">Years <input id="y0" type="number" min="1900" max="2026" value="1970" aria-label="From year"> – <input id="y1" type="number" min="1900" max="2026" value="2026" aria-label="To year"></label>
+      <input type="search" id="q" placeholder="Search title, author, journal, findings" aria-label="Search">
+      <button class="chip" id="reset" type="button">Reset</button>
+      <span class="count" id="count"></span>
+    </div>
+    <p class="theme-desc" id="theme-desc" hidden></p>
+
+    <div class="mapbar">
+      <div class="chips" role="group" aria-label="Map view">
+        <button class="chip" data-view="clusters" aria-pressed="true">Knowledge map</button>
+        <button class="chip" data-view="timeline" aria-pressed="false">Timeline (year × theme)</button>
+      </div>
+      <label class="chk">Citation links <select id="links" aria-label="Citation links">
+        <option value="sel">for the selected paper</option>
+        <option value="key">among key papers</option>
+        <option value="all">all (faint)</option>
+      </select></label>
+      <span class="legend" id="legend"></span>
+    </div>
+    <div class="mapwrap">
+      <canvas id="map" aria-label="Knowledge map: papers as dots clustered by theme, sized by citations. Use the table below for an accessible list."></canvas>
+      <div class="tip" id="tip" hidden></div>
+      <p class="maphint">Dot size = citations (OpenAlex). Ringed dots = key literature. Scroll to zoom, drag to pan, click a dot for details.</p>
+    </div>
+
+    <h2 id="table-h" class="th2">Summary table</h2>
+    <p class="sub">Method, sample and findings are taken from each paper's abstract by rule (findings are verbatim sentences); "n/a" means the abstract does not state it or OpenAlex has no abstract. Click a row for details.</p>
+    <div class="ledger">
+      <table id="tbl">
+        <thead><tr>
+          <th data-k="year" aria-sort="descending"><button>Year</button></th>
+          <th data-k="authors"><button>Authors</button></th>
+          <th data-k="title"><button>Title</button></th>
+          <th data-k="journal"><button>Journal</button></th>
+          <th data-k="discipline"><button>Discipline</button></th>
+          <th data-k="type"><button>Type</button></th>
+          <th data-k="method"><button>Method</button></th>
+          <th data-k="sample"><button>Sample</button></th>
+          <th>Key findings</th>
+          <th data-k="theme"><button>Theme</button></th>
+          <th data-k="cites"><button>Cited</button></th>
+          <th data-k="key"><button>Key</button></th>
+          <th>Links</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="pager"><button class="chip" id="prev">← Previous</button><span id="pageinfo"></span><button class="chip" id="next">Next →</button></div>
+  </section>
+
+</div>
+
+<aside class="panel" id="panel" hidden aria-labelledby="p-title">
+  <button class="close" id="pclose" aria-label="Close details">×</button>
+  <div id="pbody"></div>
+</aside>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="app.js?v=3"></script>
+</body>
+</html>

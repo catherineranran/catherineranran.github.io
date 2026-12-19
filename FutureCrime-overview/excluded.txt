@@ -1,0 +1,187 @@
+# OpenAlex IDs reviewed by hand and judged off-topic (or duplicates). build_initial.py and update.py skip them.
+# off-topic hits of the keyword rules, checked by hand (19 Dec 2026)
+W7108607311  # court fact extraction (legal NLP)
+W4394771033  # AI in cybersecurity regulation (defence)
+W4413279526  # zero-day attack detection review
+W7133189861  # LLM safety dataset (defence)
+W4415799204  # moderation tools (defence)
+W4387436631  # jailbreak defence
+W4391766701  # prompt-injection defence
+W4386436506  # jailbreak defence
+W4318466533  # AI-based cybersecurity practices
+W4417065331  # retrieval "hacking" (not crime)
+W4417071108  # "LLM hacking" in research methods
+W4225783800  # federated-learning privacy attack
+W4400970562  # secure software development
+W4404534381  # typographic vulnerability of vision models
+W4412877234  # trustworthy LLM agents survey
+W7133223293  # agent security framework
+W4392564446  # student attitudes to ChatGPT
+W4399428124  # LLM hostility preprint
+W4389519449  # LLM interpretability (lying detection)
+W2065358442  # wine fermentation ("synthetic media")
+W2972473628  # speech synthesis
+W3158878203  # deepfake geography
+W2913838456  # theatre studies
+W4389363808  # voice cloning model
+W2963192573  # voice cloning model
+W3022024046  # fake news detection
+W4396741066  # deepfake detection model
+W4391854724  # deepfake detection
+W2980375208  # distributed ledger and fake news
+W4402917263  # deepfake detection with LLMs
+W4386928847  # deepfake detection
+W3164861235  # deepfake overview (conference)
+W3023887666  # deepfake detection
+W3159459378  # deepfake review (low quality)
+W4411143673  # payment fraud detection
+W4387672129  # deepfake detection proceedings
+W3113824005  # speaker authentication
+W3158734383  # deepfake detection
+W4285604433  # deepfake disruption attack (technical)
+W4365420523  # adversarial attack on face swapping (technical)
+W3185067909  # anti-forensics (technical)
+W4394617057  # audio deepfake detection
+W4210595036  # deepfake forensics model
+W4210699789  # face manipulation detection handbook
+W4387609212  # face swap review (technical)
+W3138202081  # deepfake detection
+W4399418483  # deepfake detection
+W4399048893  # deepfake forensics survey
+W4393150389  # deepfake detection
+W4386071484  # deepfake detection
+W4386065949  # deepfake detection
+W3110828385  # deepfake detection
+W4225966148  # deepfake detection
+W3015087080  # detector evasion (technical)
+W3036644531  # deepfake detection
+W2987809008  # deepfake detection
+W3101239181  # detector attacks (technical)
+W4387874311  # deepfake attack survey (technical)
+W4403955716  # speaker-verification spoofing dataset
+W4410815513  # speaker-verification spoofing dataset
+W4415956062  # cybercrime and law (low quality)
+W4290075713  # cyber security trends
+W4406713839  # cybercrime awareness
+W3210549613  # cybercrime in one country
+W4399191368  # cybercrime and emerging technology (low quality)
+W2899063343  # labeling theory and cybercrime sanctions
+W2497540128  # bio-based economy horizon scan
+W2155558603  # policy horizon scanning (not crime)
+W2575058584  # horizon scanning models (not crime)
+W3134111219  # trust in AI
+W4308072840  # VR police training
+W4410312426  # LLM police training
+W2480826664  # recidivism simulation (corrections)
+W2068523484  # neighbourhood networks
+W3108092031  # interactive media
+W3191173452  # police training embodiment
+W3033094275  # trust and AI ethics
+W1986112535  # social laws for agent societies (computer science)
+W2011551706  # social laws for agent societies (computer science)
+W7130615426  # agent reliability
+W7213419707  # research papers as AI agents
+W4412886733  # legal-domain agent benchmark
+W7123695262  # agent reliability benchmark
+W4387405016  # medical AI liability
+W4391925187  # clinicians and liability
+W2921072211  # medical tort liability
+W4414565388  # AI in deliberation
+W4402703524  # personhood credentials (privacy)
+W2157898375  # search engine autocomplete
+W4404120797  # anthropomorphism in services
+W4205855981  # algorithms in criminal justice
+W3207556697  # algorithms in criminal justice
+W2905265880  # algorithmic discrimination liability
+W4384072911  # LLM understanding
+W4401042270  # LLM moral reasoning
+W3212830866  # commentary on LLM ethics model
+W4400374550  # reinforcement learning ethics review
+W4411426697  # literary criticism
+W4396664204  # international relations
+W2891563899  # machine ethics essay (low quality)
+W2525936901  # AV safety statistics
+W2086124410  # AV engineering
+W2752286137  # AV traffic-law engineering
+W4313563570  # AV testing
+W2980133010  # AV safety rules
+W4390725789  # AV legal-driving monitoring
+W3032008066  # AV decision platform
+W3014031421  # AV decision-making engineering
+W3120029483  # AV decision-making engineering
+W3181902122  # AV crash rules
+W3042413852  # trust in AVs
+W4281753185  # AV behaviour standards
+W3017236326  # AV liability review (low quality)
+W4393386279  # self-regulated learning
+W2613568213  # dairy cows ("lying")
+W4399604220  # student cheating
+W2000657155  # physics ("low-lying")
+W4387461693  # AI trust framework
+W4309622644  # digital archives
+W4410543775  # student cheating
+W4413329030  # LLM hallucinations
+W2890388262  # game AI
+W4403345932  # benchmark gaming
+W1605637365  # matching algorithms
+W3199861974  # animal sensors ("lying")
+W3126371695  # animal sensors ("lying")
+W3088351652  # chemistry ("low-lying")
+W4416054711  # code generation
+W4280625263  # game cheating bots
+W4284961114  # platform work
+W4411116282  # workplace algorithms
+W2896833840  # welfare algorithms
+W4404782219  # agent safety benchmark
+W4406334158  # LLM moral judgement model
+W2799638175  # emotion perception
+W649822682   # human error and accidents
+W4401878796  # 6G networks
+W4293216819  # adaptive agents in teams
+W2992944139  # voice and trust
+W2335299818  # doomsday machine (deterrence philosophy, not AI)
+W2911101174  # actuarial justice
+W4366550018  # workplace algorithms
+W2104235002  # human-robot teamwork
+W2795921402  # reinforcement learning
+W4413041880  # AI disclosure
+W2972185115  # sentencing prediction
+W2605574087  # Confucian punishment
+W2910351654  # crimmigration
+W2149739369  # robot soccer
+W3032476473  # traffic simulation
+W3008464053  # low quality
+W2792753967  # low quality
+W4416054073  # LLM alignment preprint
+W4404518676  # LLM moral preferences
+W4410574007  # LLM moral preferences
+W4409482369  # LLM travel decisions
+W2893425640  # word-embedding bias
+W3157200701  # service AI
+W2794343903  # robot appearance
+W2909344576  # robot human-likeness
+W3125650202  # anthropomorphism review (technology design)
+W4392561702  # AI Act risk assessment (regulation)
+W4384025135  # AI Act risk assessment (regulation)
+W4313583800  # fraud detection model
+W3202649742  # cybercrime economy analytics
+W3011183763  # blockchain and terrorism
+W2893320608  # green mobility law
+W3128640023  # AV sociotechnical system
+W4402647855  # cybercrime in one country
+W4387010079  # image quality database
+W4402916469  # image quality database
+W4396833271  # AI privacy risks
+W2920877282  # blockchain and deepfakes
+W2997517962  # deepfake detection
+W4410109745  # LLM moral decision review
+W4288083726  # AI advice and moral judgement (not about machines as agents)
+W4400390625  # scenario planning with AI (business)
+W4315628699  # Delphi item set (unrelated)
+W3123348931  # AI in organisations Delphi
+W3041968715  # decolonial AI
+W4309244557  # replication in criminology
+W4400525295  # recommender agents
+W2999951129  # smart policing
+W2005465726  # crime scene reconstruction
+W2018906499  # crime scene reconstruction
