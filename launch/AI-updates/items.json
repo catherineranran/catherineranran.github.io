@@ -1,15 +1,35 @@
 {
   "version": 1,
   "baseline": "2026-10-24",
-  "checked": "2026-12-18T13:40:00Z",
+  "checked": "2026-12-19T08:41:47Z",
   "status": {
     "state": "ok"
   },
-  "noteCount": 132,
+  "noteCount": 133,
   "schedule": "Claude checks your RedNote likes, collections and “AI prompts” board once a week, through its browser on your computer, installs new agent skills it has read and found safe, and keeps the Learn skills and Coordinate agents guides up to date.",
   "everyDays": 7,
   "scan": "most recent 790 likes and all 170 collected notes on 24 October 2026; showcases, news and general lists are left out",
   "items": [
+    {
+      "id": "sensenova-6-9",
+      "name": "SenseNova 6.9 Flash",
+      "kind": "web-tool",
+      "summary": "SenseTime's multimodal model for coding, 3D creation and code-generated video.",
+      "link": "https://www.sensetime.com/",
+      "install": "Try it in SenseTime's SenseNova chat app or call it through the SenseNova API platform (sign-up needed)",
+      "note": "The post pairs it with Blender to build an interactive Three.js lighthouse site; mostly a China-focused service.",
+      "confidence": "medium",
+      "found": "2026-12-19",
+      "img": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fwww.sensetime.com%2F?w=960&h=540",
+      "sources": [
+        {
+          "id": "6b238073000000000e00058e",
+          "title": "Blender × SenseNova｜来灯塔码头整点薯条~",
+          "author": "Yeo_pyecheon",
+          "date": "2026-12-17"
+        }
+      ]
+    },
     {
       "id": "opentv",
       "name": "OpenTV",
