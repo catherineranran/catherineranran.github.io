@@ -1,11 +1,11 @@
 {
   "version": 1,
   "baseline": "2026-10-24",
-  "checked": "2026-12-19T08:41:47Z",
+  "checked": "2026-12-20T08:50:00Z",
   "status": {
     "state": "ok"
   },
-  "noteCount": 133,
+  "noteCount": 135,
   "schedule": "Claude checks your RedNote likes, collections and “AI prompts” board once a week, through its browser on your computer, installs new agent skills it has read and found safe, and keeps the Learn skills and Coordinate agents guides up to date.",
   "everyDays": 7,
   "scan": "most recent 790 likes and all 170 collected notes on 24 October 2026; showcases, news and general lists are left out",
@@ -2138,6 +2138,12 @@
           "title": "Showcase｜和梵高一起喝杯咖啡",
           "author": "Tripo AI",
           "date": "2026-10-13"
+        },
+        {
+          "id": "6b2520b3000000000f02846b",
+          "title": "这是我们送给你的圣诞礼物🎄",
+          "author": "Tripo AI",
+          "date": "2026-12-18"
         }
       ],
       "img": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fwww.tripo3d.ai?w=960&h=540"
@@ -3970,6 +3976,26 @@
           "title": "Chat老师让我无痛拥有高智证件照😝",
           "author": "只是一个地球人",
           "date": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "mvp-lab-spatial",
+      "name": "MVP Lab Spatial AI worlds",
+      "kind": "web-tool",
+      "summary": "Real UK places captured as 3D Gaussian splat worlds you can explore in the browser.",
+      "link": "https://www.mvp-lab.ai/research/spatial/",
+      "install": "Open the page; switch to Explore mode and fly with W/A/S/D",
+      "note": "Research project: depth, normals and camera poses for digital twins and world models.",
+      "confidence": "high",
+      "found": "2026-12-20",
+      "img": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fwww.mvp-lab.ai%2Fresearch%2Fspatial%2F?w=960&h=540",
+      "sources": [
+        {
+          "id": "6b26bea3000000000b0390c9",
+          "title": "我们把伦敦和爱丁堡变成了世界模拟器",
+          "author": "除了撸猫什么都不会",
+          "date": "2026-12-19"
         }
       ]
     }
