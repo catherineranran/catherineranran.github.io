@@ -1,11 +1,11 @@
 {
   "version": 1,
   "baseline": "2026-10-24",
-  "checked": "2026-12-20T08:50:00Z",
+  "checked": "2026-12-21T12:58:13Z",
   "status": {
     "state": "ok"
   },
-  "noteCount": 135,
+  "noteCount": 138,
   "schedule": "Claude checks your RedNote likes, collections and “AI prompts” board once a week, through its browser on your computer, installs new agent skills it has read and found safe, and keeps the Learn skills and Coordinate agents guides up to date.",
   "everyDays": 7,
   "scan": "most recent 790 likes and all 170 collected notes on 24 October 2026; showcases, news and general lists are left out",
@@ -1997,6 +1997,12 @@
           "title": "AI 圈彻底炸锅了，港大开源了终身学习系统",
           "author": "AI 珂珂",
           "date": "2026-10-02"
+        },
+        {
+          "id": "6b2681d10000000013005869",
+          "title": "港大开源个人学习工作台，学霸果然不一样",
+          "author": "brizer",
+          "date": "2026-12-20"
         }
       ],
       "img": "/launch/AI-updates/img/deeptutor.webp"
@@ -2500,6 +2506,12 @@
           "title": "Vibe Coding 必备六个宝藏网站！",
           "author": "顾澄野",
           "date": "2026-09-08"
+        },
+        {
+          "id": "6b2628a9000000001203aebe",
+          "title": "让Vibe Coding审美开挂的宝藏网站",
+          "author": "罗勒耶（AI版）",
+          "date": "2026-12-19"
         }
       ],
       "img": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Freactbits.dev?w=960&h=540"
@@ -2524,6 +2536,12 @@
           "title": "Vibe Coding 必备六个宝藏网站！",
           "author": "顾澄野",
           "date": "2026-09-08"
+        },
+        {
+          "id": "6b2628a9000000001203aebe",
+          "title": "让Vibe Coding审美开挂的宝藏网站",
+          "author": "罗勒耶（AI版）",
+          "date": "2026-12-19"
         }
       ],
       "img": "https://s.wordpress.com/mshots/v1/https%3A%2F%2F21st.dev?w=960&h=540"
@@ -2566,6 +2584,12 @@
           "title": "Vibe Coding 必备六个宝藏网站！",
           "author": "顾澄野",
           "date": "2026-09-08"
+        },
+        {
+          "id": "6b2628a9000000001203aebe",
+          "title": "让Vibe Coding审美开挂的宝藏网站",
+          "author": "罗勒耶（AI版）",
+          "date": "2026-12-19"
         }
       ],
       "img": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fwww.awwwards.com?w=960&h=540"
@@ -3995,6 +4019,67 @@
           "id": "6b26bea3000000000b0390c9",
           "title": "我们把伦敦和爱丁堡变成了世界模拟器",
           "author": "除了撸猫什么都不会",
+          "date": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "humanoit",
+      "name": "Humanoit",
+      "kind": "open-source",
+      "summary": "Browser 3D character editor: sculpt faces, hands, hair and clothes, then export a rigged model.",
+      "link": "https://github.com/azakhary/humanoit",
+      "site": "https://humanoit.dev",
+      "stars": 4900,
+      "install": "Open humanoit.dev in desktop Chrome or Edge and choose New Project",
+      "note": "Running it locally needs a separate asset package. AI assistants can connect through MCP. Bundled assets have their own licences.",
+      "confidence": "high",
+      "found": "2026-12-21",
+      "img": "/launch/AI-updates/img/humanoit.webp",
+      "sources": [
+        {
+          "id": "6b280937000000000c00e812",
+          "title": "Three.js开源3D捏人，精细到手指",
+          "author": "未来奇点",
+          "date": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "framer-marketplace",
+      "name": "Framer Marketplace",
+      "kind": "design-resource",
+      "summary": "Designer-made website templates, many free, with full previews to use as design references.",
+      "link": "https://www.framer.com/marketplace/templates/",
+      "install": "Preview a template, then give your AI the link or a screen recording as a reference",
+      "note": "Check the template licence before copying one closely.",
+      "confidence": "high",
+      "found": "2026-12-21",
+      "img": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fwww.framer.com%2Fmarketplace%2Ftemplates%2F?w=960&h=540",
+      "sources": [
+        {
+          "id": "6b2628a9000000001203aebe",
+          "title": "让Vibe Coding审美开挂的宝藏网站",
+          "author": "罗勒耶（AI版）",
+          "date": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "codrops",
+      "name": "Codrops",
+      "kind": "design-resource",
+      "summary": "Creative web effects (3D, image transitions, scroll) with live demos, tutorials and source code.",
+      "link": "https://tympanus.net/codrops/",
+      "install": "Open a demo you like and give its source code to your AI",
+      "confidence": "high",
+      "found": "2026-12-21",
+      "img": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Ftympanus.net%2Fcodrops%2F?w=960&h=540",
+      "sources": [
+        {
+          "id": "6b2628a9000000001203aebe",
+          "title": "让Vibe Coding审美开挂的宝藏网站",
+          "author": "罗勒耶（AI版）",
           "date": "2026-12-19"
         }
       ]
