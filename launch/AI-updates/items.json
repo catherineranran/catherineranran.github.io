@@ -1,15 +1,76 @@
 {
   "version": 1,
   "baseline": "2026-10-24",
-  "checked": "2026-12-21T12:58:13Z",
+  "checked": "2026-12-22T09:53:21Z",
   "status": {
     "state": "ok"
   },
-  "noteCount": 138,
+  "noteCount": 141,
   "schedule": "Claude checks your RedNote likes, collections and “AI prompts” board once a week, through its browser on your computer, installs new agent skills it has read and found safe, and keeps the Learn skills and Coordinate agents guides up to date.",
   "everyDays": 7,
   "scan": "most recent 790 likes and all 170 collected notes on 24 October 2026; showcases, news and general lists are left out",
   "items": [
+    {
+      "id": "nvidia-noca",
+      "name": "NOCA (NVIDIA Open Computer Agent)",
+      "kind": "open-source",
+      "summary": "NVIDIA research toolkit that runs computer-use agents across many desktops from one terminal.",
+      "link": "https://github.com/NVIDIA/NOCA",
+      "install": "Follow the repo's Quick Start; on an Apple silicon Mac it starts with `brew install docker colima cosign` and `brew install --cask multipass`",
+      "note": "Experimental research toolkit; agents run in NVIDIA OpenShell sandboxes against separate target VMs. Ships a noca-cli agent skill.",
+      "confidence": "high",
+      "found": "2026-12-22",
+      "img": "https://opengraph.githubassets.com/1/NVIDIA/NOCA",
+      "sources": [
+        {
+          "id": "6b2917e40000000014022e76",
+          "title": "英伟达开源了一款能操作八台电脑的AI",
+          "author": "小王说科技",
+          "date": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "google-gnm",
+      "name": "GNM (Generative aNthropometric Model)",
+      "kind": "open-source",
+      "summary": "Google's open parametric 3D head and body model, with tools turning face video into heads.",
+      "link": "https://github.com/google/GNM",
+      "site": "https://google.github.io/GNM/",
+      "install": "`git clone https://github.com/google/gnm.git`, then `cd gnm` and `pip install -e \".[all]\"` (needs LLVM 15 or newer)",
+      "note": "The post compares it with Humanoit and GPT-6.3 Astra + Blender for making 3D faces.",
+      "confidence": "high",
+      "found": "2026-12-22",
+      "img": "/launch/AI-updates/img/google-gnm.webp",
+      "sources": [
+        {
+          "id": "6b2916be0000000028021380",
+          "title": "离谱！还有什么是Astra不能干的",
+          "author": "千弦",
+          "date": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "gpt-ada",
+      "name": "GPT-Ada",
+      "kind": "web-tool",
+      "summary": "OpenAI's new research model, offered to invited partners through the Voyager programme.",
+      "link": "https://openai.com/index/gpt-ada-physics/",
+      "install": "Not generally available yet: access is by invitation through OpenAI Voyager",
+      "note": "Link is OpenAI's physics write-up on GPT-Ada; the post shows a video made with it.",
+      "confidence": "medium",
+      "found": "2026-12-22",
+      "img": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fopenai.com%2Findex%2Fgpt-ada-physics%2F?w=960&h=540",
+      "sources": [
+        {
+          "id": "6b29550b000000000f030ffa",
+          "title": "OpenAI 深夜刚发布了 GPT-Ada！太离谱了🤯",
+          "author": "Holly-崔好好AI教学",
+          "date": "2026-12-21"
+        }
+      ]
+    },
     {
       "id": "sensenova-6-9",
       "name": "SenseNova 6.9 Flash",
@@ -3980,6 +4041,12 @@
           "title": "GPT6.3 Astra简直是个视频模型啊啊啊！",
           "author": "林可link",
           "date": "2026-12-12"
+        },
+        {
+          "id": "6b2916be0000000028021380",
+          "title": "离谱！还有什么是Astra不能干的",
+          "author": "千弦",
+          "date": "2026-12-21"
         }
       ]
     },
@@ -4041,6 +4108,12 @@
           "id": "6b280937000000000c00e812",
           "title": "Three.js开源3D捏人，精细到手指",
           "author": "未来奇点",
+          "date": "2026-12-21"
+        },
+        {
+          "id": "6b2916be0000000028021380",
+          "title": "离谱！还有什么是Astra不能干的",
+          "author": "千弦",
           "date": "2026-12-21"
         }
       ]
