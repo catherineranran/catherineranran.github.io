@@ -1,9 +1,10 @@
 {
   "version": 1,
   "baseline": "2026-10-24",
-  "checked": "2026-12-22T09:53:21Z",
+  "checked": "2026-12-23T09:52:00Z",
   "status": {
-    "state": "ok"
+    "state": "offline",
+    "message": "Claude's browser on your computer went offline during today's check (the Mac seemed asleep or the Claude desktop app closed). Leave the app open and online; the next check catches up."
   },
   "noteCount": 141,
   "schedule": "Claude checks your RedNote likes, collections and “AI prompts” board once a week, through its browser on your computer, installs new agent skills it has read and found safe, and keeps the Learn skills and Coordinate agents guides up to date.",
