@@ -1,12 +1,11 @@
 {
   "version": 1,
   "baseline": "2026-10-24",
-  "checked": "2026-12-23T09:52:00Z",
+  "checked": "2026-12-25T00:25:01Z",
   "status": {
-    "state": "offline",
-    "message": "Claude's browser on your computer went offline during today's check (the Mac seemed asleep or the Claude desktop app closed). Leave the app open and online; the next check catches up."
+    "state": "ok"
   },
-  "noteCount": 141,
+  "noteCount": 144,
   "schedule": "Claude checks your RedNote likes, collections and “AI prompts” board once a week, through its browser on your computer, installs new agent skills it has read and found safe, and keeps the Learn skills and Coordinate agents guides up to date.",
   "everyDays": 7,
   "scan": "most recent 790 likes and all 170 collected notes on 24 October 2026; showcases, news and general lists are left out",
@@ -48,6 +47,12 @@
           "id": "6b2916be0000000028021380",
           "title": "离谱！还有什么是Astra不能干的",
           "author": "千弦",
+          "date": "2026-12-21"
+        },
+        {
+          "id": "6b291f08000000000a03f192",
+          "title": "GitHub热榜第一，这次连庄了",
+          "author": "GitHub日榜局",
           "date": "2026-12-21"
         }
       ]
@@ -1398,6 +1403,12 @@
           "title": "配音界的天花板，支持646种国家语言",
           "author": "硬核网站",
           "date": "2026-11-26"
+        },
+        {
+          "id": "6b291f08000000000a03f192",
+          "title": "GitHub热榜第一，这次连庄了",
+          "author": "GitHub日榜局",
+          "date": "2026-12-21"
         }
       ],
       "img": "/launch/AI-updates/img/voicestudio.webp"
@@ -3754,6 +3765,12 @@
           "title": "一张AI图片，竟然可以变成一个三维世界？",
           "author": "麦当当之当",
           "date": "2026-11-28"
+        },
+        {
+          "id": "6a983ae5000000002b01e97e",
+          "title": "李飞飞发布全球首个多模态世界模型Atlas",
+          "author": "硅谷大脑 成长计划",
+          "date": "2026-09-02"
         }
       ]
     },
@@ -4155,6 +4172,176 @@
           "title": "让Vibe Coding审美开挂的宝藏网站",
           "author": "罗勒耶（AI版）",
           "date": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "cinetic",
+      "name": "Cinetic",
+      "kind": "skill",
+      "summary": "Motion design skill: your coding agent scripts, animates, scores and renders launch films.",
+      "link": "https://github.com/Leonxlnx/cinetic",
+      "stars": 1919,
+      "install": "`npx skills add Leonxlnx/cinetic --skill cinetic-studio`, or in Claude Code `/plugin marketplace add Leonxlnx/cinetic` then `/plugin install cinetic@cinetic`",
+      "note": "Rendering needs Node 22+, ffmpeg and Python; it downloads licensed music, sound effects and logos.",
+      "confidence": "high",
+      "found": "2026-12-25",
+      "img": "/launch/AI-updates/img/cinetic.webp",
+      "sources": [
+        {
+          "id": "6b291f08000000000a03f192",
+          "title": "GitHub热榜第一，这次连庄了",
+          "author": "GitHub日榜局",
+          "date": "2026-12-21"
+        }
+      ],
+      "review": "Reviewed 2026-12-25: no red flags found (its project setup runs npm install and fetches licensed media)",
+      "plugin": "2026-12-25"
+    },
+    {
+      "id": "anarlog",
+      "name": "anarlog",
+      "kind": "open-source",
+      "summary": "Local-first, open-source AI meeting notepad; no bot joins, notes stay on your computer.",
+      "link": "https://github.com/fastrepl/anarlog",
+      "site": "https://anarlog.so",
+      "stars": 791,
+      "install": "`brew install --cask anarlog` (macOS 15+), or download from anarlog.so/download",
+      "confidence": "high",
+      "found": "2026-12-25",
+      "img": "/launch/AI-updates/img/anarlog.webp",
+      "sources": [
+        {
+          "id": "6b291f08000000000a03f192",
+          "title": "GitHub热榜第一，这次连庄了",
+          "author": "GitHub日榜局",
+          "date": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "agentic-awesome-skills",
+      "name": "Agentic Awesome Skills",
+      "kind": "skill",
+      "summary": "Library of nearly 4,000 installable agent skills for Claude Code, Codex, Cursor and more.",
+      "link": "https://github.com/sickn33/agentic-awesome-skills",
+      "stars": 752,
+      "install": "Browse the catalog and follow the README's \"Install selected skills directly\" section for the ones you want",
+      "confidence": "high",
+      "found": "2026-12-25",
+      "img": "https://opengraph.githubassets.com/1/sickn33/agentic-awesome-skills",
+      "review": "Collection of 3946 skills: ask Claude to package the ones you want",
+      "sources": [
+        {
+          "id": "6b291f08000000000a03f192",
+          "title": "GitHub热榜第一，这次连庄了",
+          "author": "GitHub日榜局",
+          "date": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ecc",
+      "name": "ECC (Everything Claude Code)",
+      "kind": "open-source",
+      "summary": "Agent harness system: hundreds of skills, agents, commands and hooks for coding agents.",
+      "link": "https://github.com/affaan-m/everything-claude-code",
+      "stars": 630,
+      "install": "`npx ecc-universal@2.2.3 setup`",
+      "note": "Large system that changes your agent setup; preview what it installs first.",
+      "confidence": "high",
+      "found": "2026-12-25",
+      "img": "/launch/AI-updates/img/ecc.webp",
+      "sources": [
+        {
+          "id": "6b291f08000000000a03f192",
+          "title": "GitHub热榜第一，这次连庄了",
+          "author": "GitHub日榜局",
+          "date": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "mengto-skills",
+      "name": "MengTo Skills",
+      "kind": "skill",
+      "summary": "Designer Meng To's open-source skills for 3D landing pages, games and tutorial films.",
+      "link": "https://github.com/MengTo/Skills",
+      "stars": 462,
+      "install": "Give a linked SKILL.md from the README to Claude Code or Codex with the page you want to build",
+      "confidence": "high",
+      "found": "2026-12-25",
+      "img": "/launch/AI-updates/img/mengto-skills.webp",
+      "review": "Collection of 310 skills: ask Claude to package the ones you want",
+      "sources": [
+        {
+          "id": "6b291f08000000000a03f192",
+          "title": "GitHub热榜第一，这次连庄了",
+          "author": "GitHub日榜局",
+          "date": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "garak",
+      "name": "garak",
+      "kind": "open-source",
+      "summary": "NVIDIA's LLM vulnerability scanner with 190+ probes for jailbreaks, leaks and prompt injection.",
+      "link": "https://github.com/NVIDIA/garak",
+      "site": "https://garak.ai",
+      "stars": 647,
+      "install": "`python -m pip install -U garak`",
+      "note": "Only scan models and apps you own or are authorised to test.",
+      "confidence": "high",
+      "found": "2026-12-25",
+      "img": "https://opengraph.githubassets.com/1/NVIDIA/garak",
+      "sources": [
+        {
+          "id": "6b291f08000000000a03f192",
+          "title": "GitHub热榜第一，这次连庄了",
+          "author": "GitHub日榜局",
+          "date": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "openhack",
+      "name": "OpenHack",
+      "kind": "open-source",
+      "summary": "Local AI security scanner: reviews source code and pentests web apps you're authorised to test.",
+      "link": "https://github.com/openhackai/openhack",
+      "stars": 511,
+      "install": "`curl -fsSL https://install.openhack.com | sh`, then run `openhack`",
+      "note": "Only scan your own systems or ones you have written permission to test.",
+      "confidence": "high",
+      "found": "2026-12-25",
+      "img": "/launch/AI-updates/img/openhack.webp",
+      "sources": [
+        {
+          "id": "6b291f08000000000a03f192",
+          "title": "GitHub热榜第一，这次连庄了",
+          "author": "GitHub日榜局",
+          "date": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "oiioii",
+      "name": "OiiOii",
+      "kind": "web-tool",
+      "summary": "AI animation agent that turns a script or idea into animated explainer videos.",
+      "link": "https://www.google.com/search?q=OiiOii%20AI%20animation%20agent",
+      "linkKind": "search",
+      "install": "Open the OiiOii website and describe the animation you want",
+      "note": "Named only in the note's tags; official site not confirmed.",
+      "confidence": "medium",
+      "found": "2026-12-25",
+      "sources": [
+        {
+          "id": "6b28f3850000000029011020",
+          "title": "这是普通人真正值得学的AI技能",
+          "author": "瑞克ColorAddict",
+          "date": "2026-12-22"
         }
       ]
     }
