@@ -655,6 +655,14 @@ button:focus-visible {
     transform: translateY(-2px);
 }
 
+/* figures of unpublished work: not clickable, no image context menu or drag */
+.research-paper-figure-static {
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
 .research-paper-figure.research-dissertation-cover {
     width: auto;
     max-height: 16rem;
