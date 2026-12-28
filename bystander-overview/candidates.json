@@ -82,5 +82,33 @@
   "status": "pending",
   "query": "AI crime",
   "found": "2026-12-21"
+ },
+ {
+  "id": "W7253265067",
+  "doi": "10.13140/rg.2.2.13806.04167",
+  "url": "https://doi.org/10.13140/rg.2.2.13806.04167",
+  "title": "The Algorithm Has Entered the Crime Scene: Artificial Intelligence, the Industrialisation of Cybercrime, and the Coming Security Crisis of 2027",
+  "year": 2026,
+  "date": "2026-12-20",
+  "authors": "Othman",
+  "authors_full": "Azizi Othman",
+  "author_sort": "othman",
+  "journal": "n/a",
+  "discipline": "Social sciences",
+  "type": "n/a",
+  "method": "n/a",
+  "sample": "n/a",
+  "findings": "n/a",
+  "summary": "n/a",
+  "theme": "aicrime",
+  "strand": "foc",
+  "era": "recent",
+  "cites": 0,
+  "key": false,
+  "zotero": null,
+  "refs": [],
+  "status": "pending",
+  "query": "AI crime",
+  "found": "2026-12-28"
  }
 ]
