@@ -602,6 +602,31 @@ button:focus-visible {
     outline-offset: 3px;
 }
 
+/* A project card that also holds a DOI link: the project link covers the whole
+   card and the links in the reference sit above it */
+article.research-paper-project-link {
+    position: relative;
+    isolation: isolate;
+}
+
+article.research-paper-project-link p a {
+    position: relative;
+    z-index: 1;
+}
+
+.research-paper-cover-link {
+    position: absolute;
+    inset: -1px;
+    grid-column: auto;
+    border-radius: 0.5rem;
+}
+
+.research-paper-cover-link:focus-visible {
+    outline: 2px solid var(--strand-accent);
+    outline-offset: 3px;
+    background: rgba(var(--strand-rgb), 0.08);
+}
+
 .research-tags {
     display: flex;
     flex-wrap: wrap;
