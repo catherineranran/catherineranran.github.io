@@ -954,6 +954,127 @@ button:focus-visible {
     }
 }
 
+/* Updates: four floating cards of equal height, 2x2 on wide screens, one column
+   below 1024px. The heading stays put; the table scrolls inside the card. */
+.updates-grid {
+    --updates-card-height: 21rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+}
+
+.updates-block {
+    display: flex;
+    flex-direction: column;
+    height: var(--updates-card-height);
+    padding: 1rem 0 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 0.85rem;
+    background: rgba(255, 255, 255, 0.02); /* nearly clear, no blur: the stars show through */
+    box-shadow: 0 10px 30px rgba(5, 10, 25, 0.12);
+}
+
+.updates-block > h3 {
+    flex: none;
+    padding: 0 1rem 0.25rem;
+    color: #fff;
+}
+
+.updates-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin-right: 0.3rem;
+    padding: 0 0.7rem 0 1rem;
+    overflow-y: auto;
+}
+
+/* Soft fade while there is more below; the right-hand strip keeps the scrollbar crisp */
+.updates-scroll.has-more {
+    -webkit-mask: linear-gradient(#000 calc(100% - 3rem), transparent) left / calc(100% - 8px) 100% no-repeat,
+        linear-gradient(#000, #000) right / 8px 100% no-repeat;
+    mask: linear-gradient(#000 calc(100% - 3rem), transparent) left / calc(100% - 8px) 100% no-repeat,
+        linear-gradient(#000, #000) right / 8px 100% no-repeat;
+}
+
+/* Styled WebKit scrollbars stay visible on macOS; scrollbar-color would switch
+   them off in Chrome, so it is only for browsers without them (Firefox). */
+.updates-scroll::-webkit-scrollbar {
+    width: 4px;
+}
+
+.updates-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.updates-scroll::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(104, 211, 145, 0.32);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    .updates-scroll {
+        scrollbar-color: rgba(104, 211, 145, 0.32) transparent;
+        scrollbar-width: thin;
+    }
+}
+
+/* Focus ring on the whole card, where the fade cannot clip it */
+@supports selector(:has(a)) {
+    .updates-scroll:focus-visible {
+        outline: none;
+    }
+
+    .updates-block:has(> .updates-scroll:focus-visible) {
+        outline: 2px solid rgba(104, 211, 145, 0.8);
+        outline-offset: 3px;
+    }
+}
+
+/* Link colours: the accent of the Research strand each item belongs to */
+.updates-link-personality {
+    color: #68d391;
+}
+
+.updates-link-action {
+    color: #93c5fd;
+}
+
+.updates-link-methods {
+    color: #c4b5fd;
+}
+
+.updates-grid table {
+    min-width: 0;
+}
+
+.updates-grid tr:last-child {
+    border-bottom: 0;
+}
+
+.updates-grid tr:last-child > td {
+    padding-bottom: 0.125rem;
+}
+
+.updates-grid td {
+    overflow-wrap: break-word;
+}
+
+.updates-grid td:last-child {
+    width: 100%;
+    vertical-align: top; /* first line level with the emoji */
+}
+
+@media (min-width: 1024px) {
+    .updates-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .updates-scroll {
+        padding-left: 1.25rem;
+        padding-right: 0.95rem;
+    }
+}
+
 .exhibition-main {
     /* Wide enough for all four columns (the first at ~1.47 width) at their original width */
     max-width: 118.5rem;

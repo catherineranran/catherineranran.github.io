@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Charmonman:wght@400;700&display=swap">
-    <link rel="stylesheet" type="text/css" href="./custom_css/style.css?v=20260831tulip">
+    <link rel="stylesheet" type="text/css" href="./custom_css/style.css?v=20261229cards5">
     <link rel="stylesheet" type="text/css" href="./custom_css/starry-sky.css?v=20261012">
     <link rel="stylesheet" type="text/css" href="./custom_css/liquid-glass.css?v=20261031f">
 
@@ -138,248 +138,321 @@
 
 
 
-<!-- Updates Section -->
+<!-- Updates Section: 2x2 floating cards of equal height; the table scrolls inside each card (styles in custom_css/style.css).
+     Newest first within each card.
+     Link colours follow the Research strands, so give a new paper the class of its strand:
+     updates-link-personality (01), updates-link-action (02) or updates-link-methods (03). -->
 <section id="Updates" class="py-12">
-  <div class="container max-w-4xl mx-auto px-4">
+  <div class="container max-w-6xl mx-auto px-4">
 
     <h2 class="text-2xl text-center text-gray-100 font-bold mb-8">Updates</h2>
 
-    <div class="overflow-x-auto">
-      <table class="w-full border-collapse">
-        <tbody>
+    <div class="updates-grid">
 
-          <!-- Pinned: stays at the top whatever its date (13.11.2026) -->
-          <tr class="border-b border-gray-700">
-            <td class="text-gray-400 text-sm pr-6 align-top whitespace-nowrap py-3">
-              13.11.2026
-              <div class="text-xs text-gray-500 mt-1">📌 Pinned</div>
-            </td>
-            <td class="text-lg pr-4 align-top py-3 whitespace-nowrap">
-              🌅
-            </td>
-            <td class="text-gray-300 text-base py-3">
-              “After all, the sun still rises.”
-            </td>
-          </tr>
+      <div class="updates-block">
+        <h3 id="updates-milestones" class="text-base font-normal text-center">Milestones</h3>
+        <div class="updates-scroll" tabindex="0" role="region" aria-labelledby="updates-milestones">
+        <table class="w-full border-collapse">
+          <tbody>
 
-          <!-- 26.11.2026 -->
-          <tr class="border-b border-gray-700">
-            <td class="text-gray-400 text-sm pr-6 align-top whitespace-nowrap py-3">
-              26.11.2026
-            </td>
-            <td class="text-lg pr-4 align-top py-3 whitespace-nowrap">
-              🎉
-            </td>
-            <td class="text-gray-300 text-base py-3 pl-10">
-              Last PhD paper accepted at <em>Personality Science</em>.
-              <div class="mt-1 text-gray-400 italic">
+            <!-- 20.08.2026 -->
+            <tr class="border-b border-gray-700">
+              <td class="text-gray-400 text-xs pr-6 align-top whitespace-nowrap py-3">
+                20.08.2026
+              </td>
+              <td class="text-base pr-4 align-top py-3 whitespace-nowrap">
+                🎉
+              </td>
+              <td class="text-gray-300 text-sm py-3">
+                Ranran received the
+                <a href="https://csl.mpg.de/1078800/award-for-ranran-li?c=113543"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="updates-link-personality hover:underline">2026 Tanaka Dissertation Award</a>
+                from the Association for Research in Personality!
+              </td>
+            </tr>
+
+            <!-- 11.11.2025 -->
+            <tr class="border-b border-gray-700">
+              <td class="text-gray-400 text-xs pr-6 align-top whitespace-nowrap py-3">
+                11.11.2025
+              </td>
+              <td class="text-base pr-4 align-top py-3 whitespace-nowrap">
+                🎉
+              </td>
+              <td class="text-gray-300 text-sm py-3">
+                Ranran was awarded the
+                <a href="https://www.humboldt-foundation.de/en/connect/explore-the-humboldt-network/singleview/1249790/dr-ranran-li"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="updates-link-personality hover:underline">Humboldt Postdoc Fellowship</a>.
+              </td>
+            </tr>
+
+            <!-- 27.10.2025 -->
+            <tr class="border-b border-gray-700">
+              <td class="text-gray-400 text-xs pr-6 align-top whitespace-nowrap py-3">
+                27.10.2025
+              </td>
+              <td class="text-base pr-4 align-top py-3 whitespace-nowrap">
+                🎓
+              </td>
+              <td class="text-gray-300 text-sm py-3">
+                Ranran defended her PhD!
+                <div class="mt-1 text-gray-400 italic">
+                  A journey of 4.5 yrs, dissertation submitted on Valentine’s Day, signaling her love for science.
+                </div>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <div class="updates-block">
+        <h3 id="updates-new-publications" class="text-base font-normal text-center">New Publications</h3>
+        <div class="updates-scroll" tabindex="0" role="region" aria-labelledby="updates-new-publications">
+        <table class="w-full border-collapse">
+          <tbody>
+
+            <!-- 28.12.2026 -->
+            <tr class="border-b border-gray-700">
+              <td class="text-gray-400 text-xs pr-6 align-top whitespace-nowrap py-3">
+                28.12.2026
+              </td>
+              <td class="text-base pr-4 align-top py-3 whitespace-nowrap">
+                🎉
+              </td>
+              <td class="text-gray-300 text-sm py-3">
+                Two new preprints online!<br>
+                <a href="https://doi.org/10.31234/gtpqb"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="italic updates-link-methods hover:underline">“Generative Immersion for Behavioral Sciences: A scoping review and frameworks for design and evaluation”</a>
+                and<br>
+                <a href="https://doi.org/10.31234/vb83e"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="italic updates-link-methods hover:underline">“Scalable Immersion? Validating AI-Generated Video Scenarios”</a>
+              </td>
+            </tr>
+
+            <!-- 26.11.2026 -->
+            <tr class="border-b border-gray-700">
+              <td class="text-gray-400 text-xs pr-6 align-top whitespace-nowrap py-3">
+                26.11.2026
+              </td>
+              <td class="text-base pr-4 align-top py-3 whitespace-nowrap">
+                🎉
+              </td>
+              <td class="text-gray-300 text-sm py-3">
+                Last PhD paper accepted at <em>Personality Science</em>.
                 <a href="https://doi.org/10.1177/27000710261515376"
                    target="_blank"
                    rel="noopener noreferrer"
-                   class="text-green-400 hover:underline">
-                  “Situational strength meets situational affordances: Personality trait expression when dishonesty pays off”
-                </a>
-              </div>
-            </td>
-          </tr>
+                   class="italic updates-link-personality hover:underline">“Situational strength meets situational affordances: Personality trait expression when dishonesty pays off”</a>
+              </td>
+            </tr>
 
-          <!-- 17.11.2026 -->
-          <tr class="border-b border-gray-700">
-            <td class="text-gray-400 text-sm pr-6 align-top whitespace-nowrap py-3">
-              17.11.2026
-            </td>
-            <td class="text-lg pr-4 align-top py-3 whitespace-nowrap">
-              🎤
-            </td>
-            <td class="text-gray-300 text-base py-3">
-              Ranran gave an invited guest lecture at the TUM Kolloquium, Chair of Psychology.
-            </td>
-          </tr>
-
-          <!-- 08.11.2026 -->
-          <tr class="border-b border-gray-700">
-            <td class="text-gray-400 text-sm pr-6 align-top whitespace-nowrap py-3">
-              08.11.2026
-            </td>
-            <td class="text-lg pr-4 align-top py-3 whitespace-nowrap">
-              🎉
-            </td>
-            <td class="text-gray-300 text-base py-3">
-              Ranran joined the Falling Walls Science Summit and gave an inspiration stage talk at the Berlin Science Week!
-            </td>
-          </tr>
-
-          <!-- 10.09.2026 -->
-          <tr class="border-b border-gray-700">
-            <td class="text-gray-400 text-sm pr-6 align-top whitespace-nowrap py-3">
-              10.09.2026
-            </td>
-            <td class="text-lg pr-4 align-top py-3 whitespace-nowrap">
-              📍
-            </td>
-            <td class="text-gray-300 text-base py-3">
-              Ranran co-organized the panel
-              <a href="https://maxlab-freiburg.de/"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 class="text-green-400 hover:underline">
-                <em>“Virtual Reality as a Window into Crime”</em>
-              </a>
-              at the EuroCrim conference in Warsaw.
-            </td>
-          </tr>
-
-          <!-- 20.08.2026 -->
-          <tr class="border-b border-gray-700">
-            <td class="text-gray-400 text-sm pr-6 align-top whitespace-nowrap py-3">
-              20.08.2026
-            </td>
-            <td class="text-lg pr-4 align-top py-3 whitespace-nowrap">
-              🎉
-            </td>
-            <td class="text-gray-300 text-base py-3">
-              Ranran received the
-              <a href="https://csl.mpg.de/1078800/award-for-ranran-li?c=113543"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 class="text-green-400 hover:underline">2026 Tanaka Dissertation Award</a>
-              from the Association for Research in Personality!
-            </td>
-          </tr>
-
-          <!-- 18.06.2026 -->
-          <tr class="border-b border-gray-700">
-            <td class="text-gray-400 text-sm pr-6 align-top whitespace-nowrap py-3">
-              18.06.2026
-            </td>
-            <td class="text-lg pr-4 align-top py-3 whitespace-nowrap">
-              📝
-            </td>
-            <td class="text-gray-300 text-base py-3">
-              “The future already exists. We are walking toward it to see it unfold.”
-            </td>
-          </tr>
-
-          <!-- 18.06.2026 -->
-          <tr class="border-b border-gray-700">
-            <td class="text-gray-400 text-sm pr-6 align-top whitespace-nowrap py-3">
-              18.06.2026
-            </td>
-            <td class="text-lg pr-4 align-top py-3 whitespace-nowrap">
-              🎉
-            </td>
-            <td class="text-gray-300 text-base py-3 pl-10">
-              New paper accepted at <em>Journal of Experimental Social Psychology</em>!
-              <div class="mt-1 text-gray-400 italic">
+            <!-- 18.06.2026 -->
+            <tr class="border-b border-gray-700">
+              <td class="text-gray-400 text-xs pr-6 align-top whitespace-nowrap py-3">
+                18.06.2026
+              </td>
+              <td class="text-base pr-4 align-top py-3 whitespace-nowrap">
+                🎉
+              </td>
+              <td class="text-gray-300 text-sm py-3">
+                New paper accepted at <em>Journal of Experimental Social Psychology</em>!
                 <a href="https://doi.org/10.1016/j.jesp.2026.104966"
                    target="_blank"
-                   class="text-green-400 hover:underline">
-                  “People feel but don’t tell: Fortunes-of-others' emotions (FOEs)”
-                </a>
-              </div>
-            </td>
-          </tr>
+                   class="italic updates-link-action hover:underline">“People feel but don’t tell: Fortunes-of-others' emotions (FOEs)”</a>
+              </td>
+            </tr>
 
-<!-- 15.05.2026 -->
-<tr class="border-b border-gray-700">
-  <td class="text-gray-400 text-sm pr-6 align-top whitespace-nowrap py-3">
-    15.05.2026
-  </td>
-  <td class="text-lg pr-4 align-top py-3 whitespace-nowrap">
-    🎉
-  </td>
-  <td class="text-gray-300 text-base py-3 pl-10">
-    New paper accepted at <em>Zeitschrift für Psychologie</em>!
-    <div class="mt-1 text-gray-400 italic">
-      <a href="https://doi.org/10.1027/2151-2604/a000629"
-         target="_blank"
-         class="text-green-400 hover:underline">
-        “Entangled pathways to delinquency”
-      </a>
-    </div>
-  </td>
-</tr>
+            <!-- 15.05.2026 -->
+            <tr class="border-b border-gray-700">
+              <td class="text-gray-400 text-xs pr-6 align-top whitespace-nowrap py-3">
+                15.05.2026
+              </td>
+              <td class="text-base pr-4 align-top py-3 whitespace-nowrap">
+                🎉
+              </td>
+              <td class="text-gray-300 text-sm py-3">
+                New paper accepted at <em>Zeitschrift für Psychologie</em>!
+                <a href="https://doi.org/10.1027/2151-2604/a000629"
+                   target="_blank"
+                   class="italic updates-link-personality hover:underline">“Entangled pathways to delinquency”</a>
+              </td>
+            </tr>
 
-          <!-- 22.04.2026 -->
-          <tr class="border-b border-gray-700">
-            <td class="text-gray-400 text-sm pr-6 align-top whitespace-nowrap py-3">
-              22.04.2026
-            </td>
-            <td class="text-lg pr-4 align-top py-3 whitespace-nowrap">
-              💛
-            </td>
-            <td class="text-gray-300 text-base py-3">
-              Ranran hosted Alina, a 10th-grade student, for a one-week internship exploring her future study and career paths.
-            </td>
-          </tr>
-
-          <!-- 20.12.2025 -->
-          <tr class="border-b border-gray-700">
-            <td class="text-gray-400 text-sm pr-6 align-top whitespace-nowrap py-3">
-              20.12.2025
-            </td>
-            <td class="text-lg pr-4 align-top py-3 whitespace-nowrap">
-              📝
-            </td>
-            <td class="text-gray-300 text-base py-3">
-              “The future shall be bright.”
-            </td>
-          </tr>
-
-          <!-- 11.12.2025 -->
-          <tr class="border-b border-gray-700">
-            <td class="text-gray-400 text-sm pr-6 align-top whitespace-nowrap py-3">
-              11.12.2025
-            </td>
-            <td class="text-lg pr-4 align-top py-3 whitespace-nowrap">
-              🎉
-            </td>
-            <td class="text-gray-300 text-base py-3 pl-10">
-              New paper online at <em>Journal of Research in Personality</em>.
-              <div class="mt-1 text-gray-400 italic">
+            <!-- 11.12.2025 -->
+            <tr class="border-b border-gray-700">
+              <td class="text-gray-400 text-xs pr-6 align-top whitespace-nowrap py-3">
+                11.12.2025
+              </td>
+              <td class="text-base pr-4 align-top py-3 whitespace-nowrap">
+                🎉
+              </td>
+              <td class="text-gray-300 text-sm py-3">
+                New paper online at <em>Journal of Research in Personality</em>.
                 <a href="https://doi.org/10.1016/j.jrp.2025.104689"
                    target="_blank"
-                   class="text-green-400 hover:underline">
-                  “Trait activation in daily life”
+                   class="italic updates-link-personality hover:underline">“Trait activation in daily life”</a>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <div class="updates-block">
+        <h3 id="updates-activities" class="text-base font-normal text-center">Activities</h3>
+        <div class="updates-scroll" tabindex="0" role="region" aria-labelledby="updates-activities">
+        <table class="w-full border-collapse">
+          <tbody>
+
+            <!-- 17.11.2026 -->
+            <tr class="border-b border-gray-700">
+              <td class="text-gray-400 text-xs pr-6 align-top whitespace-nowrap py-3">
+                17.11.2026
+              </td>
+              <td class="text-base pr-4 align-top py-3 whitespace-nowrap">
+                🎤
+              </td>
+              <td class="text-gray-300 text-sm py-3">
+                Ranran gave an invited guest lecture at the TUM Kolloquium, Chair of Psychology.
+              </td>
+            </tr>
+
+            <!-- 08.11.2026 -->
+            <tr class="border-b border-gray-700">
+              <td class="text-gray-400 text-xs pr-6 align-top whitespace-nowrap py-3">
+                08.11.2026
+              </td>
+              <td class="text-base pr-4 align-top py-3 whitespace-nowrap">
+                🎉
+              </td>
+              <td class="text-gray-300 text-sm py-3">
+                Ranran joined the Falling Walls Science Summit and gave an
+                <a href="https://berlinscienceweek.com/foundation/people/ranran-li"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="updates-link-personality hover:underline">inspiration stage talk at the Berlin Science Week</a>!
+              </td>
+            </tr>
+
+            <!-- 10.09.2026 -->
+            <tr class="border-b border-gray-700">
+              <td class="text-gray-400 text-xs pr-6 align-top whitespace-nowrap py-3">
+                10.09.2026
+              </td>
+              <td class="text-base pr-4 align-top py-3 whitespace-nowrap">
+                📍
+              </td>
+              <td class="text-gray-300 text-sm py-3">
+                Ranran co-organized the panel
+                <a href="https://maxlab-freiburg.de/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="updates-link-methods hover:underline">
+                  <em>“Virtual Reality as a Window into Crime”</em>
                 </a>
-              </div>
-            </td>
-          </tr>
+                at the EuroCrim conference in Warsaw.
+              </td>
+            </tr>
 
-          <!-- 11.11.2025 -->
-          <tr class="border-b border-gray-700">
-            <td class="text-gray-400 text-sm pr-6 align-top whitespace-nowrap py-3">
-              11.11.2025
-            </td>
-            <td class="text-lg pr-4 align-top py-3 whitespace-nowrap">
-              🎉
-            </td>
-            <td class="text-gray-300 text-base py-3">
-              Ranran was awarded the Humboldt Postdoc Fellowship.
-            </td>
-          </tr>
+            <!-- 22.04.2026 -->
+            <tr class="border-b border-gray-700">
+              <td class="text-gray-400 text-xs pr-6 align-top whitespace-nowrap py-3">
+                22.04.2026
+              </td>
+              <td class="text-base pr-4 align-top py-3 whitespace-nowrap">
+                💛
+              </td>
+              <td class="text-gray-300 text-sm py-3">
+                Ranran hosted Alina, a 10th-grade student, for a one-week internship exploring her future study and career paths.
+              </td>
+            </tr>
 
-          <!-- 27.10.2025 -->
-          <tr class="border-b border-gray-700">
-            <td class="text-gray-400 text-sm pr-6 align-top whitespace-nowrap py-3">
-              27.10.2025
-            </td>
-            <td class="text-lg pr-4 align-top py-3 whitespace-nowrap">
-              🎓
-            </td>
-            <td class="text-gray-300 text-base py-3">
-              Ranran defended her PhD!
-              <div class="mt-1 text-gray-400 italic">
-                A journey of 4.5 yrs, dissertation submitted on Valentine’s Day, signaling her love for science.
-              </div>
-            </td>
-          </tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
 
-        </tbody>
-      </table>
+      <div class="updates-block">
+        <h3 id="updates-personal-notes" class="text-base font-normal text-center">Personal notes</h3>
+        <div class="updates-scroll" tabindex="0" role="region" aria-labelledby="updates-personal-notes">
+        <table class="w-full border-collapse">
+          <tbody>
+
+            <!-- 13.11.2026 -->
+            <tr class="border-b border-gray-700">
+              <td class="text-gray-400 text-xs pr-6 align-top whitespace-nowrap py-3">
+                13.11.2026
+              </td>
+              <td class="text-base pr-4 align-top py-3 whitespace-nowrap">
+                🌅
+              </td>
+              <td class="text-gray-300 text-sm py-3">
+                “After all, the sun still rises.”
+              </td>
+            </tr>
+
+            <!-- 18.06.2026 -->
+            <tr class="border-b border-gray-700">
+              <td class="text-gray-400 text-xs pr-6 align-top whitespace-nowrap py-3">
+                18.06.2026
+              </td>
+              <td class="text-base pr-4 align-top py-3 whitespace-nowrap">
+                📝
+              </td>
+              <td class="text-gray-300 text-sm py-3">
+                “The future already exists. We are walking toward it to see it unfold.”
+              </td>
+            </tr>
+
+            <!-- 20.12.2025 -->
+            <tr class="border-b border-gray-700">
+              <td class="text-gray-400 text-xs pr-6 align-top whitespace-nowrap py-3">
+                20.12.2025
+              </td>
+              <td class="text-base pr-4 align-top py-3 whitespace-nowrap">
+                📝
+              </td>
+              <td class="text-gray-300 text-sm py-3">
+                “The future shall be bright.”
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+        </div>
+      </div>
+
     </div>
 
   </div>
+
+  <script>
+    // Updates cards: fade the bottom edge while more rows are below, and only
+    // keep cards that actually scroll in the keyboard tab order.
+    document.querySelectorAll('.updates-scroll').forEach(function (box) {
+      function update() {
+        var hidden = box.scrollHeight - box.clientHeight;
+        box.classList.toggle('has-more', hidden - box.scrollTop > 2);
+        if (hidden > 1) box.setAttribute('tabindex', '0');
+        else box.removeAttribute('tabindex');
+      }
+      box.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      window.addEventListener('load', update);
+      update();
+    });
+  </script>
 </section>
 
 
