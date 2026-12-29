@@ -690,6 +690,7 @@ article.research-paper-project-link p a {
 
 /* transparent figures with light lines: straight on the card */
 .research-paper-figure-clear {
+    width: 200px;
     border-radius: 0;
     background: none;
     box-shadow: none;
