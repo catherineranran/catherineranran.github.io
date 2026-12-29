@@ -688,10 +688,8 @@ article.research-paper-project-link p a {
     -webkit-touch-callout: none;
 }
 
-/* transparent figures with light lines: straight on the card, as wide as the reference */
+/* transparent figures with light lines: straight on the card */
 .research-paper-figure-clear {
-    width: 100%;
-    max-height: none;
     border-radius: 0;
     background: none;
     box-shadow: none;
