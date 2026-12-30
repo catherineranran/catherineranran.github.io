@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Charmonman:wght@400;700&display=swap">
-    <link rel="stylesheet" type="text/css" href="./custom_css/style.css?v=20261229guardianship3">
+    <link rel="stylesheet" type="text/css" href="./custom_css/style.css?v=20261229strands2">
     <link rel="stylesheet" type="text/css" href="./custom_css/starry-sky.css?v=20261012">
     <link rel="stylesheet" type="text/css" href="./custom_css/liquid-glass.css?v=20261031f">
 
@@ -676,6 +676,40 @@
 
     </div>
   </div>
+
+  <script>
+    // Research strands: open at the middle strand (or the one the link names) and
+    // keep it in place while the layout changes, until the visitor scrolls the strands.
+    // The strand is centred, or starts at its left edge if it is wider than the window.
+    (function () {
+      var wrap = document.querySelector('.research-board-wrap');
+      var linked = document.getElementById(location.hash.slice(1));
+      var strand = (linked && wrap.contains(linked) && linked.closest('.research-strand')) ||
+        document.getElementById('strand-social-action');
+      var width, observer;
+      function offset() {
+        var a = strand.getBoundingClientRect(), b = wrap.getBoundingClientRect();
+        if (a.width > b.width) return a.left - b.left - parseFloat(getComputedStyle(wrap).scrollPaddingLeft);
+        return a.left + a.width / 2 - b.left - b.width / 2;
+      }
+      function place() {
+        width = wrap.clientWidth;
+        wrap.scrollLeft += offset();
+      }
+      function onScroll() {
+        // a new width means the browser moved the strands, not the visitor
+        if (wrap.clientWidth !== width || Math.abs(offset()) < 3) return;
+        wrap.removeEventListener('scroll', onScroll);
+        if (observer) observer.disconnect();
+      }
+      place();
+      wrap.addEventListener('scroll', onScroll, { passive: true });
+      if (window.ResizeObserver) {
+        observer = new ResizeObserver(place);
+        observer.observe(wrap);
+      }
+    })();
+  </script>
 
   <aside class="research-dissertation-feature">
     <p class="research-dissertation-intro">
